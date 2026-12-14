@@ -1,9 +1,5 @@
 ---
-// For developers: quick start, concepts, webhooks and the event catalog. The event list is read from the public
-// OpenAPI document at build time, so this page never drifts from the API reference.
-import fs from 'node:fs';
-import path from 'node:path';
-import {parse} from 'yaml';
+// For developers: a short start here; the full developer documentation lives on Ino Hub (hub.inoloyalty.com/developers).
 import Base from '../layouts/Base.astro';
 import InoNav from '../components/InoNav.astro';
 import {href, type Lang} from '../i18n';
@@ -13,12 +9,6 @@ interface Props {
 }
 const {lang} = Astro.props;
 
-const SPEC = '/developers/openapi/ino-loyalty-v1.yaml';
-const spec = parse(fs.readFileSync(path.join(process.cwd(), 'public', SPEC), 'utf8'));
-const events: {type: string; summary: string}[] = Object.entries(spec.webhooks as Record<string, {post: {summary?: string}}>)
-  .filter(([type]) => type !== 'webhook.test')
-  .map(([type, op]) => ({type, summary: op.post.summary ?? ''}));
-const groups = [...new Set(events.map((e) => e.type.split('.')[0]))];
 
 const copy = {
   en: {
@@ -34,42 +24,20 @@ const copy = {
       ['Sign the request', 'Every call carries X-Api-Key, X-Timestamp (Unix seconds, within 5 minutes), X-Nonce (new for every request), X-Signature-Version: 2 and X-Signature: the lowercase hex HMAC-SHA256 of "v2.{timestamp}.{nonce}.{METHOD}.{path}.{raw body}" with your secret. The method, the path and the one-time nonce are signed, so a captured request cannot be replayed or sent elsewhere. Sign the exact bytes you send.'],
       ['Record a purchase', 'Call transaction.create with the order and list prices. Ino Loyalty evaluates campaigns, earns or spends points and returns the result.'],
     ],
-    conceptsTitle: 'Good to know',
-    concepts: [
-      ['Channels and operations', 'One endpoint per channel: POST /api/v1/{channelCode}/{operation}, for example transaction.create, campaign.inquiry or voucher.redeem.'],
-      ['Authentication', 'API key with HMAC signature, or an OAuth2 client-credentials bearer token. Chosen per channel.'],
-      ['Idempotency', 'requestId is your idempotency key: the same request within 24 hours returns the original response; a duplicate never earns points twice.'],
-      ['Errors', 'A standard error catalog with HTTP status, a machine-readable code and whether it is safe to retry.'],
-      ['Rate limits', '600 requests a minute per channel by default. Over the limit you get 429 with Retry-After.'],
-      ['Versioning', 'v1 only changes in additive ways. A breaking change ships as v2, with a sunset timeline for v1.'],
-      ['Correlation', 'Send X-Correlation-Id to tie a call to your logs; it is echoed back on every response.'],
-      ['Checkout safety', 'Use a short timeout for inquiries and never block checkout: on failure, show list prices and retry the transaction later with the same requestId.'],
+    hub: 'Developer docs on Ino Hub',
+    hubTitle: 'The full documentation is on Ino Hub',
+    hubLead: 'Guides and reference for the API, webhooks and partner apps are kept in one place, next to the app marketplace.',
+    hubCards: [
+      ['Getting started', 'Credentials, a test channel and your first signed request.', '/developers/getting-started'],
+      ['Channel API', 'Operations, authentication, idempotency, errors and rate limits.', '/developers/channel-api'],
+      ['Webhooks', 'Signed events, delivery and retries, and the event catalog.', '/developers/webhooks'],
+      ['Asynchronous jobs', 'Bulk operations as jobs, with per-row results.', '/developers/async-jobs'],
+      ['POS offline', 'Store and forward when the till loses its connection.', '/developers/offline-pos'],
+      ['The ino command line', 'Set up and check an environment from your terminal.', '/developers/cli'],
     ],
-    webhooksTitle: 'Webhooks',
-    webhooksLead: 'Receive loyalty events as signed HTTP POSTs. Ino Loyalty follows the Standard Webhooks specification, so the official libraries verify our requests in one call.',
-    headers: [
-      ['webhook-id', 'Delivery id, the same on every retry. Use it to deduplicate.'],
-      ['webhook-timestamp', 'Unix seconds the request was signed at. Reject anything older than 5 minutes.'],
-      ['webhook-signature', 'v1,<base64 HMAC-SHA256> over "{id}.{timestamp}.{raw body}". During a secret rotation two signatures are sent; accept either.'],
-    ],
-    delivery: [
-      'At-least-once delivery, in order per subscription (best effort)',
-      '10-second timeout; only 2xx counts as success',
-      'Retries for about six and a half days, up to 20 attempts',
-      'Paused or suspended subscriptions keep queuing events',
-      'Suspended only after 24 hours of failures, never for a short outage',
-    ],
-    catalogTitle: 'Event catalog',
-    catalogLead: 'Every event is a CloudEvents 1.0 envelope with a versioned data payload. Example payloads are in the API reference.',
-    moreTitle: 'More ways to integrate',
-    more: [
-      ['Event stream', 'Pull events with a cursor when polling suits you better than webhooks.'],
-      ['Async jobs', 'Bulk operations run as jobs; poll status and download results with per-row errors.'],
-      ['Batch file import', 'Drop CSV files of transactions or point corrections for legacy POS and end-of-day runs.'],
-      ['Offline POS', 'Store and forward: send the real sale time and reconcile when the connection returns.'],
-      ['Apache Kafka', 'Receive events on your own broker or push transactions through it.'],
-      ['Data exports', 'Incremental Parquet exports of transactions and customer facts for your data lake.'],
-    ],
+    partnerTitle: 'Building an app for Ino Loyalty customers?',
+    partnerText: 'Join the partner program on Ino Hub and publish your app in the marketplace.',
+    partnerCta: 'Partner program',
     helpTitle: 'Need a sandbox or a hand?',
     helpText: 'We set up a test channel for your team and answer integration questions.',
     helpMail: 'Write to support@tryino.com',
@@ -87,42 +55,20 @@ const copy = {
       ['İsteği imzalayın', 'Her çağrı X-Api-Key, X-Timestamp (Unix saniye, 5 dakika içinde), X-Nonce (her istekte yeni), X-Signature-Version: 2 ve X-Signature taşır: gizli anahtarla "v2.{timestamp}.{nonce}.{YÖNTEM}.{yol}.{ham gövde}" üzerinden HMAC-SHA256, küçük harf hex. Yöntem, yol ve tek kullanımlık değer de imzalandığı için ele geçen bir istek tekrar ya da başka yere gönderilemez. Tam olarak gönderdiğiniz baytları imzalayın.'],
       ['Bir alışveriş kaydedin', 'Sipariş ve liste fiyatlarıyla transaction.create çağırın. Ino Loyalty kampanyaları değerlendirir, puan kazandırır ya da harcatır ve sonucu döner.'],
     ],
-    conceptsTitle: 'Bilmeniz gerekenler',
-    concepts: [
-      ['Kanallar ve işlemler', 'Kanal başına tek uç: POST /api/v1/{channelCode}/{operation}; örneğin transaction.create, campaign.inquiry ya da voucher.redeem.'],
-      ['Kimlik doğrulama', 'HMAC imzalı API anahtarı ya da OAuth2 client-credentials bearer token. Kanal bazında seçilir.'],
-      ['İdempotent istekler', 'requestId tekrar anahtarınızdır: 24 saat içinde aynı istek ilk yanıtı döner; tekrar gönderim asla iki kez puan kazandırmaz.'],
-      ['Hatalar', 'HTTP durumu, makinenin okuyacağı bir kod ve yeniden denemenin güvenli olup olmadığıyla standart hata kataloğu.'],
-      ['İstek sınırı', 'Varsayılan olarak kanal başına dakikada 600 istek. Sınırı aşınca Retry-After ile 429 alırsınız.'],
-      ['Sürümleme', 'v1 yalnız ekleme yoluyla değişir. Uyumu bozan bir değişiklik v2 olarak gelir; v1 için kapanış takvimi verilir.'],
-      ['İzleme', 'Bir çağrıyı kendi kayıtlarınıza bağlamak için X-Correlation-Id gönderin; her yanıtta geri döner.'],
-      ['Ödeme güvenliği', 'Sorgularda kısa bir zaman aşımı kullanın ve ödemeyi asla engellemeyin: hata olursa liste fiyatlarını gösterin, işlemi sonra aynı requestId ile yeniden deneyin.'],
+    hub: 'Ino Hub\'daki belgeler',
+    hubTitle: 'Belgelerin tamamı Ino Hub\'da',
+    hubLead: 'API, webhook\'lar ve partner uygulamaları için rehberler ve referans, uygulama pazarının yanında tek yerde duruyor.',
+    hubCards: [
+      ['Başlarken', 'Kimlik bilgileri, test kanalı ve ilk imzalı isteğiniz.', '/developers/getting-started'],
+      ['Kanal API', 'İşlemler, kimlik doğrulama, tekrar anahtarı, hatalar ve istek sınırı.', '/developers/channel-api'],
+      ['Webhook\'lar', 'İmzalı olaylar, teslim ve yeniden deneme, olay kataloğu.', '/developers/webhooks'],
+      ['Asenkron işler', 'Toplu işlemler iş olarak, satır satır sonuçla.', '/developers/async-jobs'],
+      ['Çevrimdışı kasa', 'Kasanın bağlantısı kesilince biriktir ve gönder.', '/developers/offline-pos'],
+      ['ino komut satırı', 'Bir ortamı terminalden kurun ve denetleyin.', '/developers/cli'],
     ],
-    webhooksTitle: 'Webhook\'lar',
-    webhooksLead: 'Sadakat olaylarını imzalı HTTP POST olarak alın. Ino Loyalty Standard Webhooks belirtimini izler; resmi kütüphaneler isteklerimizi tek çağrıyla doğrular.',
-    headers: [
-      ['webhook-id', 'Gönderim kimliği; her yeniden denemede aynıdır. Tekrarları ayıklamak için kullanın.'],
-      ['webhook-timestamp', 'İsteğin imzalandığı Unix saniye. 5 dakikadan eski olanları reddedin.'],
-      ['webhook-signature', '"{id}.{timestamp}.{ham gövde}" üzerinden v1,<base64 HMAC-SHA256>. Gizli anahtar yenilenirken iki imza gelir; herhangi birini kabul edin.'],
-    ],
-    delivery: [
-      'En az bir kez teslim; abonelik içinde sıralı (elden geldiğince)',
-      '10 saniyelik zaman aşımı; yalnız 2xx başarı sayılır',
-      'Yaklaşık altı buçuk gün boyunca, en çok 20 deneme',
-      'Durdurulan ya da askıya alınan abonelikler olayları biriktirmeye devam eder',
-      'Kısa bir kesintide değil, ancak 24 saat boyunca hata alınırsa askıya alınır',
-    ],
-    catalogTitle: 'Olay kataloğu',
-    catalogLead: 'Her olay, sürümlü bir veri içeriğine sahip bir CloudEvents 1.0 zarfıdır. Örnek içerikler API referansında.',
-    moreTitle: 'Bağlanmanın diğer yolları',
-    more: [
-      ['Olay akışı', 'Webhook yerine sorgulamayı tercih ederseniz olayları bir imleçle çekin.'],
-      ['Asenkron işler', 'Toplu işlemler iş olarak çalışır; durumu sorgulayın, satır hatalarıyla sonucu indirin.'],
-      ['Dosyayla toplu aktarım', 'Eski kasalar ve gün sonu işlemleri için işlem ya da puan düzeltmesi CSV\'leri bırakın.'],
-      ['Çevrimdışı kasa', 'Biriktir ve gönder: gerçek satış zamanını gönderin, bağlantı gelince mutabakat yapın.'],
-      ['Apache Kafka', 'Olayları kendi sunucunuzda alın ya da işlemleri onun üzerinden gönderin.'],
-      ['Veri aktarımı', 'Veri gölünüz için alışveriş ve müşteri verisinin artımlı Parquet aktarımı.'],
-    ],
+    partnerTitle: 'Ino Loyalty müşterileri için uygulama mı geliştiriyorsunuz?',
+    partnerText: 'Ino Hub\'da partner programına katılın, uygulamanızı pazarda yayınlayın.',
+    partnerCta: 'Partner programı',
     helpTitle: 'Test ortamı ya da yardım mı lazım?',
     helpText: 'Ekibiniz için bir test kanalı kuruyor, entegrasyon sorularınızı yanıtlıyoruz.',
     helpMail: 'support@tryino.com adresine yazın',
@@ -216,17 +162,8 @@ request.Headers.Add("X-Timestamp", timestamp);
 request.Headers.Add("X-Nonce", nonce);
 request.Headers.Add("X-Signature-Version", "2");
 request.Headers.Add("X-Signature", signature);`,
-  verify: `import {Webhook} from 'standardwebhooks'; // npm i standardwebhooks (also for Python, .NET, Go, Java…)
-
-const wh = new Webhook(process.env.INO_WEBHOOK_SECRET); // whsec_…
-
-app.post('/ino-webhook', express.raw({type: 'application/json'}), (req, res) => {
-  // Throws if the signature does not match or the timestamp is older than 5 minutes.
-  const event = wh.verify(req.body, req.headers);
-  // event.type, e.g. "points.earned"; deduplicate with req.headers['webhook-id']
-  res.sendStatus(204);
-});`,
 };
+const HUB = 'https://hub.inoloyalty.com';
 const tabs = [
   ['node', 'Node.js'],
   ['python', 'Python'],
@@ -244,7 +181,8 @@ const tabs = [
         <h1 data-reveal>{copy.h1}</h1>
         <p class="lead" data-reveal>{copy.lead}</p>
         <div class="ctas" data-reveal>
-          <a class="btn btn-primary" href={href(lang, 'apiReference')}>{copy.ref} <span class="arrow">→</span></a>
+          <a class="btn btn-primary" href={`${HUB}/developers`}>{copy.hub} <span class="arrow">→</span></a>
+          <a class="btn btn-glass" href={href(lang, 'apiReference')}>{copy.ref}</a>
         </div>
       </div>
       <div class="terminal" data-reveal aria-hidden="true">
@@ -287,76 +225,26 @@ const tabs = [
     </div>
   </section>
 
-  <section class="section concepts">
-    <div class="container">
-      <div class="section-head left" data-reveal>
-        <h2>{copy.conceptsTitle}</h2>
-      </div>
-      <div class="concept-grid">
-        {copy.concepts.map(([t, d], i) => (
-          <article class="concept" data-reveal style={`transition-delay:${(i % 4) * 60}ms`}>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container wh-grid">
-      <div class="wh-text" data-reveal>
-        <h2>{copy.webhooksTitle}</h2>
-        <p class="lead">{copy.webhooksLead}</p>
-        <dl class="headers">
-          {copy.headers.map(([h, d]) => (
-            <div><dt><code>{h}</code></dt><dd>{d}</dd></div>
-          ))}
-        </dl>
-        <ul class="delivery">
-          {copy.delivery.map((d) => <li>{d}</li>)}
-        </ul>
-      </div>
-      <div class="code-card" data-reveal>
-        <div class="tabs"><span class="tab-static">verify-webhook.js</span></div>
-        <pre><code>{code.verify}</code></pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="section catalog">
-    <div class="container">
-      <div class="section-head left" data-reveal>
-        <h2>{copy.catalogTitle}</h2>
-        <p class="lead">{copy.catalogLead}</p>
-      </div>
-      <div class="cat-grid" data-reveal>
-        {groups.map((g) => (
-          <div class="cat">
-            <p class="cat-name">{g}</p>
-            <ul>
-              {events.filter((e) => e.type.startsWith(`${g}.`)).map((e) => (
-                <li><code>{e.type}</code><span>{e.summary}</span></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="section more">
     <div class="container">
       <div class="section-head left" data-reveal>
-        <h2>{copy.moreTitle}</h2>
+        <h2>{copy.hubTitle}</h2>
+        <p class="lead">{copy.hubLead}</p>
       </div>
       <div class="more-grid">
-        {copy.more.map(([t, d], i) => (
-          <article class="more-card" data-reveal style={`transition-delay:${(i % 3) * 60}ms`}>
-            <h3>{t}</h3>
+        {copy.hubCards.map(([t, d, p], i) => (
+          <a class="more-card" href={`${HUB}${p}`} data-reveal style={`transition-delay:${(i % 3) * 60}ms`}>
+            <h3>{t} <span class="arrow">→</span></h3>
             <p>{d}</p>
-          </article>
+          </a>
         ))}
+      </div>
+      <div class="help" data-reveal>
+        <div>
+          <h3>{copy.partnerTitle}</h3>
+          <p>{copy.partnerText}</p>
+        </div>
+        <a class="btn btn-dark" href={`${HUB}/partners`}>{copy.partnerCta} <span class="arrow">→</span></a>
       </div>
       <div class="help" data-reveal>
         <div>
@@ -540,126 +428,6 @@ const tabs = [
     color: #fff;
   }
 
-  .concepts {
-    background: #fff;
-  }
-  .concept-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  .concept {
-    padding: 22px;
-    border-radius: var(--r);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    display: grid;
-    gap: 8px;
-    align-content: start;
-  }
-  .concept h3 {
-    font-size: 18px;
-  }
-  .concept p {
-    font-size: 15px;
-    color: var(--ink-2);
-  }
-
-  .wh-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: start;
-  }
-  .wh-text {
-    display: grid;
-    gap: 20px;
-  }
-  .headers {
-    margin: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .headers div {
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: #fff;
-    border: 1px solid var(--line);
-  }
-  .headers dt code {
-    font: 600 14px/1 ui-monospace, 'SF Mono', Menlo, monospace;
-    color: var(--indigo);
-  }
-  .headers dd {
-    margin: 6px 0 0;
-    font-size: 14.5px;
-    color: var(--ink-2);
-  }
-  .delivery {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 8px;
-  }
-  .delivery li {
-    position: relative;
-    padding-left: 24px;
-    font-size: 15px;
-    color: var(--ink-2);
-  }
-  .delivery li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: var(--grad);
-  }
-
-  .catalog {
-    background: #fff;
-  }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .cat {
-    padding: 20px;
-    border-radius: var(--r);
-    background: var(--bg);
-    border: 1px solid var(--line);
-  }
-  .cat-name {
-    font: 600 12.5px/1 var(--font-text);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .cat ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 10px;
-  }
-  .cat li {
-    display: grid;
-    gap: 2px;
-  }
-  .cat code {
-    font: 600 13.5px/1.3 ui-monospace, 'SF Mono', Menlo, monospace;
-    color: var(--indigo);
-  }
-  .cat span {
-    font-size: 14px;
-    color: var(--ink-2);
-  }
-
   .more-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -672,6 +440,15 @@ const tabs = [
     border: 1px solid var(--line);
     display: grid;
     gap: 8px;
+  }
+  a.more-card {
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  a.more-card:hover {
+    border-color: var(--ink-2);
+    transform: translateY(-1px);
   }
   .more-card h3 {
     font-size: 19px;
@@ -696,14 +473,9 @@ const tabs = [
   }
   @media (max-width: 1000px) {
     .d-hero-grid,
-    .quick,
-    .wh-grid {
+    .quick {
       grid-template-columns: minmax(0, 1fr);
     }
-    .concept-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .cat-grid,
     .more-grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -713,8 +485,6 @@ const tabs = [
     }
   }
   @media (max-width: 600px) {
-    .concept-grid,
-    .cat-grid,
     .more-grid {
       grid-template-columns: 1fr;
     }
