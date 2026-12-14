@@ -11,3 +11,7 @@
 /solutions/contact-center.html /services/crm-implementation 301
 /solutions/teams-telephony.html /services/crm-implementation 301
 /solutions/* /services/crm-implementation 301
+# The API reference moved to Ino Hub (2026-12-14).
+/ino-loyalty/developers/api https://hub.inoloyalty.com/developers/api-reference 301
+/tr/ino-loyalty/developers/api https://hub.inoloyalty.com/developers/api-reference 301
+/developers/openapi/ino-loyalty-v1.yaml https://hub.inoloyalty.com/developers/openapi/ino-loyalty-v1.yaml 301

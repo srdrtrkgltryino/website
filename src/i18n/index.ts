@@ -12,7 +12,7 @@ export const routes = {
   integrations: '/ino-loyalty/integrations',
   shopify: '/ino-loyalty/shopify',
   developers: '/ino-loyalty/developers',
-  apiReference: '/ino-loyalty/developers/api',
+  apiReference: 'https://hub.inoloyalty.com/developers/api-reference', // on Ino Hub (English only)
   crm: '/services/crm-implementation',
   browserping: '/products/browserping',
   about: '/about',
@@ -35,8 +35,8 @@ export type RouteKey = keyof typeof routes;
 
 /** Localised URL for a route ('/tr' prefix for Turkish). */
 export const href = (lang: Lang, key: RouteKey) => {
-  const p = routes[key];
-  if (lang === 'en') return p;
+  const p: string = routes[key];
+  if (lang === 'en' || p.startsWith('https://')) return p;
   const [path, hash] = p.split('#');
   return (path === '/' ? '/tr' : `/tr${path}`) + (hash ? `#${hash}` : '');
 };
