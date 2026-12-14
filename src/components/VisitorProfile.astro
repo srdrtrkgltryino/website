@@ -169,7 +169,7 @@ const links = {
       {key: 'tour', done: s.done.includes('tour'), progress: [tourDone, V.TOUR.length], xp: V.RULES.page * 4 + V.RULES.tourBonus, link: links.ino},
       {key: 'game', done: s.game.plays > 0, xp: V.RULES.gamePerRound, upTo: true, link: links.play},
       {key: 'video', done: s.done.includes('video'), xp: V.RULES.video, link: `${links.home}#video`},
-      {key: 'apiReference', done: s.done.includes('apiReference'), xp: V.RULES.apiReference, link: links.apiReference},
+      {key: 'apiReference', done: s.done.includes('apiReference'), xp: V.RULES.apiReference, link: links.apiReference, ext: 'page:apiReference'},
       {key: 'linkedin', done: s.done.includes('linkedin'), xp: V.RULES.linkedin, link: links.linkedin, ext: 'linkedin'},
       ...(links.linkedinProduct
         ? [{key: 'linkedinProduct', done: s.done.includes('linkedinProduct'), xp: V.RULES.linkedinProduct, link: links.linkedinProduct, ext: 'linkedinProduct'}]
