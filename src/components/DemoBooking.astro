@@ -26,11 +26,6 @@ const c = {
     topics: ['Ino Loyalty demo', 'Ino Loyalty for Shopify or ikas', 'Developer and API questions', 'CRM implementation (Dynamics 365)', 'Something else'],
     message: 'Anything we should know? (optional)',
     messagePh: 'Number of stores, channels, current loyalty program…',
-    liButton: 'Fill in with LinkedIn',
-    liNote: 'Fills in your name and e-mail address. LinkedIn does not share your company or phone number. Nothing is posted on your profile.',
-    liDone: 'Your name and e-mail came from LinkedIn. Please add your company. If the e-mail is a personal address, change it to your work e-mail.',
-    liNoEmail: 'Your name came from LinkedIn. Please add your work e-mail and company.',
-    liError: 'We could not get your details from LinkedIn. Please fill in the form yourself.',
     notice: 'We use these details only to reply and arrange the demo.',
     privacy: 'Privacy policy',
     submit: 'Request this time',
@@ -70,11 +65,6 @@ const c = {
     topics: ['Ino Loyalty demosu', 'Shopify ya da ikas için Ino Loyalty', 'Geliştirici ve API soruları', 'CRM implementasyonu (Dynamics 365)', 'Başka bir konu'],
     message: 'Bilmemiz gereken bir şey var mı? (isteğe bağlı)',
     messagePh: 'Mağaza sayısı, kanallar, mevcut sadakat programı…',
-    liButton: 'LinkedIn ile doldur',
-    liNote: 'Adınızı ve e-posta adresinizi doldurur. LinkedIn şirket ve telefon bilgisini vermez. Profilinizde bir şey paylaşılmaz.',
-    liDone: 'Adınız ve e-posta adresiniz LinkedIn\'den geldi. Lütfen şirketinizi ekleyin. E-posta kişisel adresinizse iş e-postanızla değiştirin.',
-    liNoEmail: 'Adınız LinkedIn\'den geldi. Lütfen iş e-postanızı ve şirketinizi ekleyin.',
-    liError: 'Bilgilerinizi LinkedIn\'den alamadık. Lütfen formu kendiniz doldurun.',
     notice: 'Bu bilgileri yalnızca size dönmek ve demoyu planlamak için kullanırız.',
     privacy: 'Gizlilik politikası',
     submit: 'Bu saati talep et',
@@ -120,13 +110,6 @@ const copy = {...c, lang, mailto: co.infoEmail};
 
     <fieldset class="b-step">
       <legend><span class="n">2</span>{c.step2}</legend>
-      <div class="b-li" data-li hidden>
-        <a class="b-li-btn" href={`/api/linkedin/start?lang=${lang}`} rel="nofollow" data-li-start>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          {c.liButton}
-        </a>
-        <p data-li-note role="status">{c.liNote}</p>
-      </div>
       <div class="b-grid">
         <label><span>{c.name}</span><input name="name" autocomplete="name" required /></label>
         <label><span>{c.email}</span><input name="email" type="email" autocomplete="email" required /></label>
@@ -242,51 +225,6 @@ const copy = {...c, lang, mailto: co.infoEmail};
     const form = q<HTMLFormElement>('[data-form]');
     const error = q('[data-error]');
     const field = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
-
-    // "Fill in with LinkedIn" (functions/api/linkedin): the button appears only when the server is set up for it. Going to
-    // LinkedIn leaves this page, so what was already chosen or typed waits in sessionStorage and comes back.
-    const DRAFT = 'tryino-demo-draft';
-    const FIELDS = ['name', 'email', 'company', 'phone', 'topic', 'message'];
-    const result = new URLSearchParams(location.search).get('linkedin');
-    if (result) history.replaceState(null, '', `${location.pathname}#demo`);
-    q('[data-li-start]').addEventListener('click', () => {
-      try {
-        sessionStorage.setItem(DRAFT, JSON.stringify({fields: Object.fromEntries(FIELDS.map((n) => [n, field(n)])), day: day?.getTime(), slot}));
-      } catch {}
-    });
-    (async () => {
-      const set = (n: string, v?: string) => v && ((form.elements.namedItem(n) as HTMLInputElement).value = v);
-      if (result)
-        try {
-          const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null');
-          sessionStorage.removeItem(DRAFT);
-          FIELDS.forEach((n) => set(n, d?.fields?.[n]));
-          const i = days.findIndex((x) => x.getTime() === d?.day);
-          if (i >= 0) {
-            day = days[i];
-            slot = d.slot;
-            page = i < DAYS_SHOWN ? 0 : 1;
-            renderDays();
-            renderSlots();
-          }
-        } catch {}
-      let li: {enabled?: boolean; profile?: {name: string; email: string}} = {};
-      try {
-        const res = await fetch('/api/linkedin/profile');
-        if (res.ok) li = await res.json();
-      } catch {}
-      if (!li.enabled) return;
-      const box = q('[data-li]');
-      box.hidden = false;
-      if (li.profile) {
-        set('name', li.profile.name);
-        if (!field('email')) set('email', li.profile.email);
-        q('[data-li-note]').textContent = li.profile.email ? c.liDone : c.liNoEmail;
-        q('[data-li-start]').hidden = true;
-        (form.elements.namedItem(li.profile.email ? 'company' : 'email') as HTMLElement).focus({preventScroll: true});
-        analytics('linkedin_fill');
-      } else if (result === 'error') q('[data-li-note]').textContent = c.liError;
-    })();
 
     const L =
       c.lang === 'tr'
@@ -605,38 +543,6 @@ const copy = {...c, lang, mailto: co.infoEmail};
     outline: none;
     border-color: var(--blue);
     box-shadow: 0 0 0 4px rgba(0, 164, 228, 0.15);
-  }
-  .b-li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 16px;
-    margin-bottom: 18px;
-  }
-  .b-li-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 12px;
-    background: #0a66c2;
-    color: #fff;
-    font: 600 15px/1 var(--font-text);
-    text-decoration: none;
-  }
-  .b-li-btn:hover {
-    background: #004182;
-  }
-  .b-li-btn svg {
-    width: 18px;
-    height: 18px;
-  }
-  .b-li p {
-    flex: 1 1 220px;
-    font-size: 13.5px;
-    line-height: 1.45;
-    color: var(--muted);
   }
   .b-notice {
     font-size: 13.5px;
