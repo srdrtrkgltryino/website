@@ -1,0 +1,88 @@
+---
+// A shortened e-commerce definition file (same fields as the skeleton on Ino Hub) and what each part does.
+import type {Lang} from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const {lang} = Astro.props;
+const code = `{
+  "id": "local_my-shop",
+  "category": "ECOMMERCE",
+  "settings": [
+    { "key": "baseUrl", "type": "url" }
+  ],
+  "inbound": {
+    "routes": [{
+      "topics": ["orders/paid"],
+      "operation": "transaction.create",
+      "payload": {
+        "order_number": { "from": "order.code" }
+      }
+    }]
+  }
+}`;
+const c = {
+  en: {
+    label: 'Part of a definition file for an online shop',
+    rows: [
+      ['baseUrl', 'The address of your shop. You enter it when you install the file.'],
+      ['orders/paid', 'The message your shop sends when an order is paid.'],
+      ['transaction.create', 'What Ino does with it: it records the sale and works out the points.'],
+      ['order.code', 'Where the order number is found in that message.'],
+    ],
+  },
+  tr: {
+    label: 'Bir online mağazanın tanım dosyasından bölüm',
+    rows: [
+      ['baseUrl', 'Mağazanızın adresi. Dosyayı kurarken siz girersiniz.'],
+      ['orders/paid', 'Sipariş ödendiğinde mağazanızın gönderdiği bildirim.'],
+      ['transaction.create', 'Ino\'nun yapacağı iş. Satışı kaydeder ve puanı hesaplar.'],
+      ['order.code', 'Sipariş numarasının bildirimde bulunduğu yer.'],
+    ],
+  },
+}[lang];
+---
+
+<figure>
+  <pre class="codebox" tabindex="0"><code>{code}</code></pre>
+  <figcaption>{c.label}</figcaption>
+  <dl>
+    {c.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  dl {
+    margin: 18px 0 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-2);
+    font-size: 15.5px;
+  }
+  dt {
+    font: 600 14px/1.6 ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 560px) {
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

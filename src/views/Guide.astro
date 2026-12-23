@@ -1,0 +1,184 @@
+---
+// One guide: the short answer first, then sections, questions and the other guides.
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import EndCta from '../components/EndCta.astro';
+import {guideDate, guides, guideSlugs, type GuideSlug} from '../data/guides';
+import {consoleShot} from '../lib/shots';
+import {guideHref, href, t, type Lang} from '../i18n';
+
+interface Props {
+  lang: Lang;
+  slug: GuideSlug;
+}
+const {lang, slug} = Astro.props;
+const g = guides[lang][slug];
+const site = 'https://www.tryino.com';
+const copy = {
+  en: {
+    updated: 'Written by the Tryino team, last updated',
+    faq: 'Common questions',
+    others: 'Other guides',
+    endTitle: 'See it in Ino Loyalty',
+    endText: 'We can go through this topic with an example from your own business in a 30 minute demo.',
+  },
+  tr: {
+    updated: 'Tryino ekibi yazdı, son güncelleme',
+    faq: 'Sık sorulan sorular',
+    others: 'Diğer rehberler',
+    endTitle: 'Ino Loyalty\'de görün',
+    endText: 'Bu konuyu 30 dakikalık bir demoda kendi işinizden bir örnekle gösterebiliriz.',
+  },
+}[lang];
+const date = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(guideDate));
+const others = guideSlugs.filter((s) => s !== slug);
+---
+
+<Base
+  lang={lang}
+  title={/Ino Loyalty/.test(g.title) ? g.title : `${g.title} · Ino Loyalty`}
+  description={g.description}
+  ogType="article"
+  crumbs={[['Tryino', href(lang, 'home')], [t(lang).nav.guides, href(lang, 'guides')], [g.h1, guideHref(lang, slug)]]}
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: g.h1,
+        description: g.description,
+        inLanguage: lang,
+        about: {'@type': 'SoftwareApplication', name: 'Ino Loyalty', applicationCategory: 'BusinessApplication', url: new URL(href(lang, 'ino'), site).href},
+        datePublished: guideDate,
+        dateModified: guideDate,
+        mainEntityOfPage: new URL(guideHref(lang, slug), site).href,
+        author: {'@type': 'Organization', name: 'Tryino', url: site},
+        publisher: {'@type': 'Organization', '@id': `${site}/#organization`, name: 'Tryino', url: site},
+      },
+      {'@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))},
+    ],
+  }}
+>
+  <article class="container guide">
+    <a class="back" href={href(lang, 'guides')}>{t(lang).nav.guides}</a>
+    <h1>{g.h1}</h1>
+    <p class="date">{copy.updated} <time datetime={guideDate}>{date}</time></p>
+    <p class="answer">{g.answer}</p>
+    {g.sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.blocks.map((b) => (
+          <>
+            {'p' in b && <p>{b.p}</p>}
+            {'ul' in b && <ul>{b.ul.map((i) => <li>{i}</li>)}</ul>}
+            {'ol' in b && <ol>{b.ol.map((i) => <li>{i}</li>)}</ol>}
+            {'code' in b && <pre class="codebox" tabindex="0"><code>{b.code}</code></pre>}
+            {'shot' in b && <div class="shot-wrap"><Shot src={consoleShot(lang, b.shot)} alt={b.alt} /></div>}
+            {'table' in b && (
+              <table class="tbl">
+                <thead><tr>{b.table.head.map((h) => (h ? <th scope="col">{h}</th> : <td></td>))}</tr></thead>
+                <tbody>
+                  {b.table.rows.map(([first, ...rest]) => (
+                    <tr><th scope="row">{first}</th>{rest.map((c, i) => <td data-label={b.table.head[i + 1]}>{c}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        ))}
+      </section>
+    ))}
+    <section>
+      <h2>{copy.faq}</h2>
+      {g.faq.map(([q, a]) => (
+        <div class="qa"><h3>{q}</h3><p>{a}</p></div>
+      ))}
+    </section>
+    <nav aria-label={copy.others}>
+      <h2>{copy.others}</h2>
+      <ul class="others">{others.map((s) => <li><a href={guideHref(lang, s)}>{guides[lang][s].h1}</a></li>)}</ul>
+    </nav>
+  </article>
+  <EndCta lang={lang} title={copy.endTitle} text={copy.endText} />
+</Base>
+
+<style>
+  .guide {
+    max-width: 824px;
+    padding-top: 150px;
+    padding-bottom: 88px;
+  }
+  .back {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  h1 {
+    margin-top: 18px;
+    font-size: clamp(34px, 4.6vw, 52px);
+    line-height: 1.12;
+  }
+  .date {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .answer {
+    margin-top: 28px;
+    padding: 24px 0;
+    border-block: 1px solid var(--line-2);
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  section,
+  nav {
+    margin-top: 52px;
+  }
+  h2 {
+    font-size: clamp(25px, 2.8vw, 32px);
+    line-height: 1.2;
+  }
+  section p,
+  section > ul,
+  section > ol {
+    margin-top: 16px;
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  section > ul,
+  section > ol {
+    padding-left: 24px;
+  }
+  section li + li {
+    margin-top: 8px;
+  }
+  .codebox,
+  .shot-wrap {
+    margin-top: 22px;
+  }
+  .qa {
+    margin-top: 24px;
+  }
+  .qa h3 {
+    font-size: 20px;
+  }
+  .qa p {
+    margin-top: 8px;
+  }
+  .others {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .others a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .others a:hover {
+    color: var(--accent);
+  }
+</style>

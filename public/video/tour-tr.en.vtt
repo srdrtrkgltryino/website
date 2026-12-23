@@ -1,58 +1,55 @@
 WEBVTT
 
-00:00:00.333 --> 00:00:02.033
-Meet Ino Loyalty.
+00:00:00.333 --> 00:00:01.433
+This is Ino Loyalty.
 
-00:00:02.767 --> 00:00:08.067
-Decide how points are earned, spent, and when they expire.
+00:00:02.433 --> 00:00:06.700
+When you open Ino Console, you see how your program is doing today.
 
-00:00:08.800 --> 00:00:12.800
-Give your best customers tiers with perks of their own.
+00:00:07.433 --> 00:00:10.533
+You can ask Ino AI which customers to look at.
 
-00:00:13.533 --> 00:00:15.333
-Build a campaign in five steps,
+00:00:10.533 --> 00:00:14.933
+Here it found loyal members who have not shopped for ninety days.
 
-00:00:15.333 --> 00:00:18.367
-and test it on a sample basket before anyone sees it.
+00:00:15.667 --> 00:00:19.700
+Describe a campaign in one sentence, and Ino AI prepares the draft.
 
-00:00:27.367 --> 00:00:29.133
-Or just describe it.
+00:00:20.933 --> 00:00:23.867
+You try the draft on a sample basket first.
 
-00:00:29.133 --> 00:00:34.633
-Ino AI turns one sentence into a campaign draft you can check.
+00:00:25.200 --> 00:00:29.433
+The person who approves it sees the expected cost and the campaigns it overlaps with.
 
-00:00:35.367 --> 00:00:40.667
-Say who you want to reach, and see how many members match before you save.
+00:00:31.133 --> 00:00:32.900
+Once the campaign is running,
 
-00:00:41.400 --> 00:00:45.633
-Ino AI also finds campaigns worth running in your own data,
+00:00:32.900 --> 00:00:36.533
+Ino AI tells you how it is going and what you could change.
 
-00:00:45.633 --> 00:00:48.500
-each with a budget and a hold-out group.
+00:00:37.267 --> 00:00:40.567
+When you need a report, you type what you want to see.
 
-00:00:49.233 --> 00:00:54.733
-Before anything goes live, your approver sees the cost and every overlap.
+00:00:41.533 --> 00:00:45.000
+Store and online purchases are on the same member page.
 
-00:00:55.767 --> 00:00:58.800
-Once it's running, ask for a second opinion.
+00:00:45.000 --> 00:00:48.100
+Members can also keep their card in Apple Wallet.
 
-00:00:58.800 --> 00:01:02.633
-Changes go through a draft, so the campaign never stops.
+00:00:50.067 --> 00:00:52.800
+A new system connects with a definition file.
 
-00:01:04.900 --> 00:01:09.133
-Every member in one view, with a wallet card in your brand.
+00:00:52.800 --> 00:00:54.867
+You can download one from Ino Hub,
 
-00:01:11.433 --> 00:01:15.000
-Developers get a plan built on the real API,
+00:00:54.867 --> 00:00:59.867
+or give the system's API document to your AI assistant and have it write the file.
 
-00:01:15.000 --> 00:01:18.433
-and failed calls explained in plain words.
+00:01:00.667 --> 00:01:04.600
+Ino Loyalty can run in our cloud, in an installation of your own,
 
-00:01:19.233 --> 00:01:20.867
-Privacy is built in.
+00:01:04.600 --> 00:01:06.367
+or in your own Azure account.
 
-00:01:20.867 --> 00:01:25.467
-Erasure requests are reviewed, then completed end to end.
-
-00:01:26.233 --> 00:01:28.633
-Ino Loyalty, by Tryino.
+00:01:07.600 --> 00:01:11.833
+To see it with your own examples, book a demo at tryino.com.

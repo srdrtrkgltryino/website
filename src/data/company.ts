@@ -7,6 +7,5 @@ export const company = {
   supportEmail: 'support@tryino.com',
   infoEmail: 'info@tryino.com',
   linkedin: 'https://www.linkedin.com/company/tryino',
-  linkedinProduct: '', // Ino Loyalty product page on LinkedIn; the quest step appears once this is set
   updated: '2026-11-01',
 };

@@ -1,55 +1,49 @@
 WEBVTT
 
-00:00:00.333 --> 00:00:02.033
-Ino Loyalty ile tanışın.
+00:00:00.333 --> 00:00:01.433
+Bu, Ino Loyalty.
 
-00:00:02.767 --> 00:00:08.067
-Puanların nasıl kazanılıp harcanacağına ve ne zaman sona ereceğine siz karar verin.
+00:00:02.433 --> 00:00:06.700
+Ino Console'u açtığınızda programınızın bugünkü durumunu görürsünüz.
 
-00:00:08.800 --> 00:00:12.800
-En iyi müşterilerinize, kendi ayrıcalıkları olan kademeler sunun.
+00:00:07.433 --> 00:00:11.267
+Hangi müşterilere bakmanız gerektiğini Ino AI'a sorabilirsiniz.
 
-00:00:13.533 --> 00:00:18.367
-Beş adımda kampanya kurun; kimse görmeden önce örnek bir sepetle deneyin.
+00:00:11.267 --> 00:00:14.933
+Burada doksan gündür alışveriş yapmayan sadık üyeleri buldu.
 
-00:00:27.367 --> 00:00:28.900
-Ya da sadece anlatın.
+00:00:15.667 --> 00:00:19.700
+Kampanyayı bir cümleyle anlatın, taslağı Ino AI hazırlasın.
 
-00:00:28.900 --> 00:00:34.633
-Ino AI tek bir cümleyi, kontrol edebileceğiniz bir kampanya taslağına çevirir.
+00:00:20.933 --> 00:00:23.867
+Taslağı önce örnek bir sepette denersiniz.
 
-00:00:35.367 --> 00:00:40.667
-Kime ulaşmak istediğinizi söyleyin; kaydetmeden önce kaç üyenin eşleştiğini görün.
+00:00:25.200 --> 00:00:29.433
+Onaylayacak kişi beklenen maliyeti ve çakışan kampanyaları görür.
 
-00:00:41.400 --> 00:00:45.633
-Ino AI, kendi verinizde yapmaya değer kampanyaları da bulur;
+00:00:31.133 --> 00:00:36.533
+Kampanya yayına girince Ino AI nasıl gittiğini ve neyi değiştirebileceğinizi söyler.
 
-00:00:45.633 --> 00:00:48.500
-her biri bütçe ve kontrol grubuyla gelir.
+00:00:37.267 --> 00:00:40.567
+Rapor gerektiğinde ne görmek istediğinizi yazarsınız.
 
-00:00:49.233 --> 00:00:54.733
-Hiçbir şey yayına çıkmadan önce onaylayan kişi maliyeti ve tüm çakışmaları görür.
+00:00:41.533 --> 00:00:45.133
+Mağaza ve internet alışverişleri aynı üye sayfasında durur.
 
-00:00:55.767 --> 00:00:59.000
-Kampanya yayındayken ikinci bir görüş isteyin.
+00:00:45.133 --> 00:00:48.100
+Üyeler kartlarını Apple Wallet'ta da taşıyabilir.
 
-00:00:59.000 --> 00:01:02.633
-Değişiklikler taslakla yapılır, kampanya hiç durmaz.
+00:00:50.067 --> 00:00:52.767
+Yeni bir sistem, tanım dosyasıyla bağlanır.
 
-00:01:04.900 --> 00:01:09.133
-Her üye tek ekranda; markanızı taşıyan bir cüzdan kartıyla.
+00:00:52.767 --> 00:00:59.867
+Dosyayı Ino Hub'dan indirebilir ya da sistemin API belgesini yapay zekâ asistanınıza verip ona yazdırabilirsiniz.
 
-00:01:11.433 --> 00:01:15.467
-Geliştiricileriniz gerçek API üzerine kurulu bir plan alır;
+00:01:00.667 --> 00:01:02.433
+Ino Loyalty bizim bulutumuzda,
 
-00:01:15.467 --> 00:01:18.433
-başarısız çağrılar düz bir dille açıklanır.
+00:01:02.433 --> 00:01:06.367
+size ayrılmış bir kurulumda ya da kendi Azure hesabınızda çalışır.
 
-00:01:19.233 --> 00:01:21.400
-Gizlilik en baştan düşünüldü.
-
-00:01:21.400 --> 00:01:25.467
-Silme talepleri incelenir, sonra uçtan uca tamamlanır.
-
-00:01:26.233 --> 00:01:28.633
-Ino Loyalty, Tryino'dan.
+00:01:07.600 --> 00:01:11.833
+Kendi örneklerinizle görmek için tryino.com'dan demo planlayın.

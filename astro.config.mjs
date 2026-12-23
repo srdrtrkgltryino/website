@@ -16,7 +16,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Hidden pages stay out of the sitemap (they also carry noindex).
-      filter: (page) => !/\/(pricing|play\/badge)/.test(page),
+      filter: (page) => !/\/pricing/.test(page),
       i18n: {defaultLocale: 'en', locales: {en: 'en-US', tr: 'tr-TR'}},
     }),
   ],

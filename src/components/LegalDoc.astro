@@ -10,7 +10,6 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
-  eyebrow: string;
   h1: string;
   intro?: string;
   sections: Section[];
@@ -19,7 +18,7 @@ interface Props {
   /** ISO date of the last change to this document; defaults to the site-wide legal date (company.updated). */
   updated?: string;
 }
-const {lang, title, description, eyebrow, h1, intro, sections, related = [], noindex, updated: updatedIso = company.updated} = Astro.props;
+const {lang, title, description, h1, intro, sections, related = [], noindex, updated: updatedIso = company.updated} = Astro.props;
 const updated = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(updatedIso));
 const t = {
   en: {updated: 'Last updated', toc: 'On this page', related: 'Related'},
@@ -30,7 +29,6 @@ const t = {
 <Base lang={lang} title={title} description={description} noindex={noindex}>
   <header class="doc-hero">
     <div class="container">
-      <span class="pill"><span class="dot"></span>{eyebrow}</span>
       <h1>{h1}</h1>
       {intro && <p class="lead">{intro}</p>}
       <p class="updated">{t.updated}: <time datetime={updatedIso}>{updated}</time></p>

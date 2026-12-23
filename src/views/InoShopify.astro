@@ -4,12 +4,14 @@ import {Image} from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import InoNav from '../components/InoNav.astro';
 import {href, type Lang} from '../i18n';
-import rewardsImg from '../assets/shopify/rewards-panel.jpg';
-import gamesImg from '../assets/shopify/games.jpg';
-import cartImg from '../assets/shopify/product-and-cart.jpg';
-import campaignsImg from '../assets/shopify/campaigns.jpg';
-import membersImg from '../assets/shopify/members.jpg';
-import playImg from '../assets/shopify/play-settings.jpg';
+import rewardsEn from '../assets/shopify/en/rewards-panel.jpg';
+import rewardsTr from '../assets/shopify/tr/rewards-panel.jpg';
+import cartEn from '../assets/shopify/en/product-and-cart.jpg';
+import cartTr from '../assets/shopify/tr/product-and-cart.jpg';
+import campaignsEn from '../assets/shopify/en/campaigns.jpg';
+import campaignsTr from '../assets/shopify/tr/campaigns.jpg';
+import membersEn from '../assets/shopify/en/members.jpg';
+import membersTr from '../assets/shopify/tr/members.jpg';
 
 interface Props {
   lang: Lang;
@@ -23,85 +25,77 @@ type Shot = {img: ImageMetadata; alt: string; title: string; text: string};
 
 const copy = {
   en: {
-    title: 'Ino Loyalty for Shopify · Loyalty points, tiers and games, redeemed in the cart',
-    description: 'Ino Loyalty for Shopify, by Tryino, a Shopify Partner: points, tiers, campaigns and games in your brand, redeemed in the cart with no codes. Works with Shopify POS, customer accounts, Shopify Flow and Klaviyo.',
-    pill: 'Shopify Partner',
+    title: 'Ino Loyalty for Shopify: points and tiers for your store · Tryino',
+    description: 'Ino Loyalty is a loyalty app for Shopify stores. Customers earn points on their orders and spend them in the cart without a code. Works with Shopify POS, Shopify Flow and Klaviyo.',
     h1: 'Ino Loyalty for Shopify',
-    lead: 'Loyalty rewards that look like your store from day one. Customers join with their store account in one tap, earn on every order, climb tiers and spend points right in the cart, with no codes to copy.',
+    lead: 'A loyalty app for Shopify stores. Customers join with their store account, earn points on their orders and use them in the cart without typing a code.',
     badgeAlt: 'Find it on the Shopify App Store',
     demo: 'Book a demo',
-    partner: 'Built by Tryino, a member of the Shopify Partner Program. Install, trial and billing all run through the Shopify App Store.',
+    partner: 'Tryino is a member of the Shopify Partner Program. You install the app, try it and pay for it through the Shopify App Store.',
     facts: [
-      ['In the cart', 'Points become a discount in the cart and at checkout. No codes.'],
-      ['Online and in store', 'The same rewards on Shopify POS: one tap at the till.'],
+      ['In the cart', 'Points are taken off the total in the cart and at checkout.'],
+      ['Online and in store', 'Store staff can use the same points on Shopify POS.'],
       ['Six languages', 'English, Turkish, German, French, Italian and Dutch.'],
     ],
-    shotsTitle: 'What your customers and your team see',
+    shotsTitle: 'Screens from the app',
     shots: [
-      {img: rewardsImg, alt: 'Rewards panel in the store', title: 'A rewards panel in your colors', text: 'Points, a daily check-in, missions and offers. Members see what they have and what comes next.'},
-      {img: cartImg, alt: 'Points on the product page and in the cart', title: 'Points where buying happens', text: 'The product page shows what an item earns; the cart turns points into a discount and shows how close the next tier is.'},
-      {img: gamesImg, alt: 'Games made from store products', title: 'Games made from your products', text: 'This or that, guess the price, fly through and a garden that grows with each order. Results are decided on the server.'},
-      {img: campaignsImg, alt: 'Campaign targeting by product, brand and tier', title: 'Campaigns by product, brand and tier', text: 'Double points, member discounts and free shipping for the products and members you choose.'},
-      {img: membersImg, alt: 'Members overview in the Shopify admin', title: 'Every member at a glance', text: 'Balances, tiers, history and what members are worth, inside your Shopify admin.'},
-      {img: playImg, alt: 'Game settings in the Shopify admin', title: 'You choose the rewards', text: 'Turn games on, set free plays and reward steps, and try each one before customers see it.'},
+      {img: rewardsEn, alt: 'Rewards panel on a phone, with the points balance, the points that expire soon and the offers a member can use', title: 'A rewards panel in your colors', text: 'Members see their points, their tier and the offers they can use.'},
+      {img: cartEn, alt: 'Points a shirt earns on the product page, and a slider in the cart for choosing how many points to spend', title: 'Points on the product page and in the cart', text: 'The product page shows how many points an item earns. In the cart, the customer chooses how many to spend and sees when the order moves them up a tier.'},
+      {img: campaignsEn, alt: 'Double points campaign form with dates, products, brands and tiers', title: 'Campaigns by product, brand and tier', text: 'You can give double points, a member discount or free shipping, and choose the products and members it applies to.'},
+      {img: membersEn, alt: 'A member\'s page with balance, tier, order count and progress to the next tier', title: 'Members in the Shopify admin', text: 'Each member\'s balance, tier, purchases and points history.'},
     ] as Shot[],
-    worksTitle: 'Works with what you already run',
-    works: ['Shopify POS', 'Customer accounts', 'Checkout and thank-you pages', 'Shopify Flow', 'Klaviyo', 'Your theme, with no code'],
-    allTitle: 'Everything in the app',
+    worksTitle: 'Works with',
+    works: ['Shopify POS', 'Customer accounts', 'Checkout and thank-you pages', 'Shopify Flow', 'Klaviyo', 'Your theme, without code changes'],
+    allTitle: 'What the app does',
     all: [
-      'Points on every order, settled automatically on refunds and cancellations',
-      'Tiers with their own earn rates and perks',
-      'Double points, member discounts and shipping rewards that apply by themselves',
-      'Points on the thank-you, order status and customer account pages',
-      'Referral codes: your customer and their friend both earn',
-      'Birthday rewards, daily check-ins and missions',
-      'Five games built from your products',
-      'Loyalty fields and events in Klaviyo for your own flows',
+      'Gives points on orders and corrects them after a refund or cancellation',
+      'Lets each tier have its own earning rate and benefits',
+      'Applies double points, member discounts and shipping rewards without a code',
+      'Shows points on the thank-you, order status and customer account pages',
+      'Gives referral codes that reward both the customer and the friend',
+      'Gives birthday rewards',
+      'Sends loyalty fields and events to Klaviyo for your own flows',
     ],
-    moreTitle: 'Loyalty beyond one store?',
-    moreText: 'For retailers with shops, several sites, apps and their own POS or ERP, the Ino Loyalty platform runs one program across every channel.',
+    moreTitle: 'Do you also sell outside Shopify?',
+    moreText: 'If you have physical stores, several sites or your own till and ERP software, look at the Ino Loyalty platform. It keeps one points balance for all of them.',
     moreCta: 'See the Ino Loyalty platform',
     install: 'Install from the Shopify App Store',
     note: 'Shopify and the Shopify App Store badge are trademarks of Shopify Inc., used under the Shopify Partner Program Agreement.',
   },
   tr: {
-    title: 'Shopify için Ino Loyalty · Sepette kullanılan puan, kademe ve oyunlar',
-    description: 'Shopify Partner\'ı Tryino\'dan Shopify için Ino Loyalty: markanızla puan, kademe, kampanya ve oyunlar; kod olmadan sepette kullanılır. Shopify POS, müşteri hesapları, Shopify Flow ve Klaviyo ile çalışır.',
-    pill: 'Shopify Partner',
+    title: 'Shopify için Ino Loyalty: puan ve kademe uygulaması · Tryino',
+    description: 'Ino Loyalty, Shopify mağazaları için sadakat uygulaması. Müşteriler siparişlerinden puan kazanır, sepette kod girmeden harcar. Shopify POS, Shopify Flow ve Klaviyo ile çalışır.',
     h1: 'Shopify için Ino Loyalty',
-    lead: 'İlk günden mağazanız gibi görünen bir sadakat programı. Müşteriler mağaza hesaplarıyla tek dokunuşla katılır, her siparişte puan kazanır, kademe atlar ve puanlarını kod kopyalamadan doğrudan sepette kullanır.',
+    lead: 'Shopify mağazaları için sadakat uygulaması. Müşteriler mağaza hesaplarıyla programa katılır, siparişlerinden puan kazanır ve sepette kod girmeden harcar.',
     badgeAlt: 'Find it on the Shopify App Store',
     demo: 'Demo planlayın',
-    partner: 'Shopify Partner Programı üyesi Tryino tarafından geliştirildi. Kurulum, deneme süresi ve faturalama Shopify App Store üzerinden yürür.',
+    partner: 'Tryino, Shopify Partner Programı üyesidir. Uygulamayı Shopify App Store\'dan kurar, dener ve ödemesini oradan yaparsınız.',
     facts: [
-      ['Sepette', 'Puan sepette ve ödemede indirime dönüşür. Kod yok.'],
-      ['Online ve mağazada', 'Aynı ödüller Shopify POS\'ta: kasada tek dokunuş.'],
+      ['Sepette', 'Puanın tutarı sepette ve ödeme sayfasında toplamdan düşer.'],
+      ['Online ve mağazada', 'Mağaza ekibi aynı puanları Shopify POS\'ta kullanabilir.'],
       ['Altı dil', 'İngilizce, Türkçe, Almanca, Fransızca, İtalyanca ve Felemenkçe.'],
     ],
-    shotsTitle: 'Müşterilerinizin ve ekibinizin gördüğü',
+    shotsTitle: 'Uygulamadan ekranlar',
     shots: [
-      {img: rewardsImg, alt: 'Mağazada ödül paneli', title: 'Mağazanızın renklerinde ödül paneli', text: 'Puan, günlük giriş, görevler ve teklifler. Üye elindekini ve sıradakini görür.'},
-      {img: cartImg, alt: 'Ürün sayfasında ve sepette puan', title: 'Puan, alışverişin olduğu yerde', text: 'Ürün sayfası kazanılacak puanı gösterir; sepet puanı indirime çevirir ve bir sonraki kademeye ne kaldığını söyler.'},
-      {img: gamesImg, alt: 'Mağaza ürünlerinden oluşan oyunlar', title: 'Ürünlerinizden oluşan oyunlar', text: 'Bu mu şu mu, fiyatı tahmin et, uçuş ve her siparişle büyüyen bir bahçe. Sonuçlar sunucuda belirlenir.'},
-      {img: campaignsImg, alt: 'Ürün, marka ve kademeye göre kampanya hedefleme', title: 'Ürün, marka ve kademeye göre kampanyalar', text: 'Seçtiğiniz ürünler ve üyeler için çift puan, üye indirimi ve ücretsiz kargo.'},
-      {img: membersImg, alt: 'Shopify yönetim panelinde üyeler', title: 'Her üye tek bakışta', text: 'Bakiye, kademe, geçmiş ve üyelerin değeri; Shopify yönetim panelinizin içinde.'},
-      {img: playImg, alt: 'Shopify yönetim panelinde oyun ayarları', title: 'Ödülleri siz seçersiniz', text: 'Oyunları açın, ücretsiz oynama hakkını ve ödül basamaklarını belirleyin, müşteriler görmeden önce her birini deneyin.'},
+      {img: rewardsTr, alt: 'Telefonda ödül paneli: puan bakiyesi, yakında bitecek puan ve üyenin kullanabileceği teklifler', title: 'Mağazanızın renklerinde ödül paneli', text: 'Üye puanını, kademesini ve kullanabileceği teklifleri görür.'},
+      {img: cartTr, alt: 'Ürün sayfasında gömleğin kazandıracağı puan ve sepette kaç puan harcanacağını seçmek için kaydırıcı', title: 'Ürün sayfasında ve sepette puan', text: 'Ürün sayfasında o üründen kaç puan kazanılacağı yazar. Müşteri sepette kaç puan harcayacağını seçer. Sipariş üyeyi bir üst kademeye çıkarıyorsa bu da sepette yazar.'},
+      {img: campaignsTr, alt: 'Çift puan kampanyası formu: tarihler, ürünler, markalar ve kademeler', title: 'Ürün, marka ve kademeye göre kampanyalar', text: 'Çift puan, üye indirimi ya da ücretsiz kargo verebilir, hangi ürün ve üyelerde geçerli olacağını seçebilirsiniz.'},
+      {img: membersTr, alt: 'Bir üyenin sayfası: bakiye, kademe, sipariş sayısı ve sonraki kademeye kalan tutar', title: 'Üyeler Shopify yönetim panelinde', text: 'Her üyenin bakiyesi, kademesi, alışverişleri ve puan geçmişi.'},
     ] as Shot[],
-    worksTitle: 'Kullandıklarınızla birlikte çalışır',
-    works: ['Shopify POS', 'Müşteri hesapları', 'Ödeme ve teşekkür sayfaları', 'Shopify Flow', 'Klaviyo', 'Temanız, kod gerekmeden'],
-    allTitle: 'Uygulamada neler var',
+    worksTitle: 'Birlikte çalıştıkları',
+    works: ['Shopify POS', 'Müşteri hesapları', 'Ödeme ve teşekkür sayfaları', 'Shopify Flow', 'Klaviyo', 'Temanız, kod değişikliği olmadan'],
+    allTitle: 'Uygulama neler yapıyor?',
     all: [
-      'Her siparişte puan; iade ve iptalde kendiliğinden düzeltilir',
-      'Kendi kazanma oranı ve ayrıcalıkları olan kademeler',
-      'Kendiliğinden uygulanan çift puan, üye indirimi ve kargo ödülleri',
-      'Teşekkür, sipariş durumu ve müşteri hesabı sayfalarında puan',
-      'Arkadaşını getir kodu: müşteriniz de arkadaşı da kazanır',
-      'Doğum günü ödülü, günlük giriş ve görevler',
-      'Ürünlerinizden oluşan beş oyun',
-      'Kendi akışlarınız için Klaviyo\'da sadakat alanları ve olayları',
+      'Siparişlerde puan verir, iade ve iptalde puanı düzeltir',
+      'Her kademeye ayrı kazanma oranı ve ayrıcalık tanımlamanızı sağlar',
+      'Çift puanı, üye indirimini ve kargo ödülünü kod istemeden uygular',
+      'Teşekkür, sipariş durumu ve müşteri hesabı sayfalarında puanı gösterir',
+      'Arkadaşını getir koduyla hem müşteriye hem arkadaşına ödül verir',
+      'Doğum günü ödülü verir',
+      'Kendi akışlarınızda kullanmanız için sadakat bilgilerini Klaviyo\'ya gönderir',
     ],
-    moreTitle: 'Tek mağazanın ötesinde sadakat mi?',
-    moreText: 'Fiziki mağazaları, birden çok sitesi, uygulaması ve kendi kasa ya da ERP sistemi olan perakendeciler için Ino Loyalty platformu tüm kanallarda tek bir program yürütür.',
+    moreTitle: 'Shopify dışında da satışınız var mı?',
+    moreText: 'Fiziki mağazalarınız, birden fazla siteniz ya da kendi kasa ve ERP yazılımınız varsa Ino Loyalty platformuna bakın. Hepsinde tek puan hesabı kullanılır.',
     moreCta: 'Ino Loyalty platformunu inceleyin',
     install: 'Shopify App Store\'dan kurun',
     note: 'Shopify ve Shopify App Store rozeti Shopify Inc.\'in ticari markalarıdır; Shopify Partner Programı Sözleşmesi kapsamında kullanılır.',
@@ -109,12 +103,26 @@ const copy = {
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.description}>
+<Base
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  crumbs={[['Tryino', href(lang, 'home')], ['Ino Loyalty', href(lang, 'ino')], ['Shopify', href(lang, 'shopify')]]}
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Ino Loyalty for Shopify',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Shopify',
+    description: copy.description,
+    url: new URL(href(lang, 'shopify'), 'https://www.tryino.com').href,
+    featureList: copy.all,
+    sameAs: APP_STORE_URL,
+    publisher: {'@type': 'Organization', '@id': 'https://www.tryino.com/#organization', name: 'Tryino', url: 'https://www.tryino.com'},
+  }}
+>
   <section class="f-hero">
-    <div class="glow blue" style="width:640px;height:640px;left:-200px;top:-260px" aria-hidden="true"></div>
-    <div class="glow indigo" style="width:640px;height:640px;right:-240px;top:-200px" aria-hidden="true"></div>
     <div class="container f-hero-inner">
-      <span class="pill on-dark" data-reveal><img src="/brand/ino-loyalty-symbol-color-on-dark.svg" alt="" width="16" height="16" />{copy.pill}</span>
       <h1 data-reveal>{copy.h1}</h1>
       <p class="lead" data-reveal>{copy.lead}</p>
       <div class="actions" data-reveal>
@@ -143,7 +151,7 @@ const copy = {
     <div class="shot-grid">
       {copy.shots.map((s) => (
         <figure class="shot" data-reveal>
-          <Image src={s.img} alt={s.alt} widths={[640, 960, 1600]} sizes="(max-width: 900px) 100vw, 560px" />
+          <Image src={s.img} alt={s.alt} widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 560px" />
           <figcaption>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -187,7 +195,7 @@ const copy = {
     position: relative;
     overflow: hidden;
     padding: 160px 0 100px;
-    background: radial-gradient(120% 90% at 85% 10%, #22307a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: var(--navy);
     color: #b9c6d9;
   }
   .f-hero-inner {
@@ -334,21 +342,17 @@ const copy = {
     width: 14px;
     height: 14px;
     border-radius: 4px;
-    background: var(--grad);
+    background: var(--accent);
   }
   .chips {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
   }
   .chips li {
-    padding: 9px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    font-size: 14.5px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line-2);
+    font-size: 15.5px;
     color: var(--ink-2);
   }
   .list-card .badge {

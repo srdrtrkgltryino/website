@@ -1,15 +1,16 @@
 ---
+// Ino Loyalty overview: what it is, connecting, Ino AI, store and online, the member's view, assistants, privacy.
+import {Image} from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import InoNav from '../components/InoNav.astro';
-import RewardsDemo from '../components/RewardsDemo.astro';
 import VideoStage from '../components/VideoStage.astro';
-import {Image} from 'astro:assets';
-import memberImg from '../assets/tiles/member.jpg';
-import campaignImg from '../assets/tiles/campaign.jpg';
-import walletImg from '../assets/tiles/wallet.jpg';
-import aiDraftImg from '../assets/ai/campaign-draft-ai.jpg';
+import RewardsDemo from '../components/RewardsDemo.astro';
 import Shot from '../components/Shot.astro';
-import {href, type Lang} from '../i18n';
+import Faq from '../components/Faq.astro';
+import EndCta from '../components/EndCta.astro';
+import {consoleShot} from '../lib/shots';
+import {tourDuration, tourText} from '../data/tour';
+import {guideHref, href, type Lang} from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -18,156 +19,118 @@ const {lang} = Astro.props;
 
 const copy = {
   en: {
-    title: 'Ino Loyalty — Loyalty and promotion platform for retail and e-commerce',
-    description: 'Points, tiers, campaigns, vouchers and Apple Wallet cards for retail and e-commerce. Apps for Shopify and ikas, connectors for SAP Commerce Cloud and Akinon, and a real-time API.',
-    pill: 'Loyalty and promotion platform',
-    h1a: 'Loyalty your customers',
-    h1b: 'come back for.',
-    lead: 'Points, tiers, campaigns, vouchers and wallet cards that work the same online, in your shops and in your app. Run by your marketing team, connected once by IT.',
+    title: 'Ino Loyalty · Loyalty platform for stores and e-commerce',
+    description: 'Ino Loyalty is a loyalty platform for retailers and online stores. Points earned online and at the till are kept in one account, with campaigns, tiers, vouchers and return rules in the same place.',
+    h1: 'The loyalty platform for stores and online shops',
+    lead: 'Ino Loyalty keeps the points a customer earns online and at the till in one account. Campaigns, tiers, vouchers and return rules are managed in the same place.',
     demo: 'Book a demo',
-    features: 'See all features',
-    stats: [
-      ['5 steps', 'from campaign idea to live, with a test basket'],
-      ['1 engine', 'for web, mobile and in-store'],
-      ['0 code', 'for your team to change the program'],
+    features: 'All features',
+    tourTitle: 'A short tour of Ino Console',
+    baseTitle: 'A loyalty framework for your own connections',
+    baseText: [
+      'The screens for points, tiers and campaigns are ready to use. The framework underneath is open to your team through the API, webhooks and definition files. When you open a new sales channel or change your marketing tool, you add a definition file for it.',
+      'Points, consent checks and records stay in Ino, so adding a connection does not change your points rules.',
     ],
-    builtTitle: 'Built for how you sell',
-    built: [
-      ['Retail chains', 'Shops, POS and an online store under one program. Points earned at the till can be spent online, and the other way round.'],
-      ['E-commerce brands', 'Install the Ino Loyalty app for Shopify or ikas. Rewards and a My Rewards page appear in your store without theme work.'],
-      ['Enterprise commerce', 'Connectors for SAP Commerce Cloud and Akinon, a real-time API, webhooks and offline-tolerant POS flows.'],
+    baseCta: 'How connecting works',
+    baseAlt: 'Program designer in Ino Console: point value, earning and spending rules',
+    aiTitle: 'Ino AI does most of the campaign preparation',
+    aiPoints: [
+      'Looks for customer groups in your sales and suggests a campaign for each',
+      'Writes a campaign draft from the sentence you type',
+      'Gives the approver a summary of the expected cost and overlapping campaigns',
+      'Reviews a running campaign and sends any suggested change to the approver',
+      'Draws the report when you type “monthly sales by tier this year”',
     ],
-    pillarsEyebrow: 'One platform',
-    pillarsTitle: 'Design it, run it, connect it',
-    pillars: [
-      ['Design', 'Your program, your rules', ['Program Designer: points, currency, earning, spending, expiry', 'Tiers with their own rules and perks', 'Points economy: outstanding points, liability, expiry', 'Return policy templates']],
-      ['Engage', 'Campaigns that know your customers', ['Campaigns in five steps with a test basket', 'Segments built from behaviour, explained in plain words', 'Vouchers: generated or imported batches', 'Apple Wallet cards, SMS-verified sign-up, Braze']],
-      ['Connect', 'One engine behind every channel', ['Shopify and ikas apps, SAP Commerce Cloud and Akinon connectors', 'Real-time API, signed webhooks, event catalog', 'Batch file import and offline POS reconciliation', 'Kafka event streaming and Parquet data exports']],
+    aiCta: 'See Ino AI on screen',
+    aiAlt: 'Customer groups suggested by Ino AI in Ino Console',
+    posTitle: 'Points earned at the till can be spent online',
+    posText: 'A customer who buys shoes in the shop can use the points on an online order that evening. If the till loses its connection, selling goes on. The transactions reach Ino with their original sale time once the connection is back.',
+    posCta: 'Guide: one points balance for stores and online',
+    shopperTitle: 'Members see your brand',
+    shopperText: 'The balance, the next tier and the rewards a member can use are shown inside your shop, in your colours. The card in Apple Wallet carries your logo.',
+    shopperPoints: ['A rewards panel in your online shop', 'Paying with points at checkout', 'An Apple Wallet card that updates when the balance changes'],
+    tryIt: 'You can click through this example.',
+    askTitle: 'You can also run the program from your AI assistant',
+    askText: [
+      'Connect an assistant such as Claude to Ino Loyalty and ask it to show how last month’s campaigns did, or to prepare a draft. Starting a campaign in the live environment still needs a person with approval rights.',
+      'Your developers can keep tiers, rules and channels in files and set them up from the command line. They see a list of changes before anything is applied.',
     ],
-    aiEyebrow: 'Ino AI',
-    aiTitle: 'Help in every screen, decisions stay yours',
-    aiText: 'Type “double points on denim at the weekend” and Ino AI fills in the campaign for you to check. It also suggests campaigns from your own data, reviews the ones that are running and explains failed API calls. The engine does the counting, and nothing goes live without your approval.',
-    aiPoints: ['Campaign and segment drafts from plain words', 'Campaign ideas and reviews based on real orders', 'Help for approvers, developers and program owners too'],
-    aiLink: 'Meet Ino AI',
-    tourEyebrow: 'See it',
-    tourTitle: 'A 90-second tour',
-    shopperEyebrow: 'What your customers see',
-    shopperTitle: 'Your brand in front, our engine behind',
-    shopperText: 'Members see their balance, how close the next tier is and what they can redeem, in your store and in their wallet. Your brand leads; Ino Loyalty stays a small "powered by" line.',
-    shopperPoints: ['Rewards panel and My Rewards page in the store', 'Pay with points at checkout', 'Apple Wallet card that updates itself', 'Works the same at the till and online'],
-    tryIt: 'Try it: switch tabs, use a reward, pay with points.',
-    qualifies: 'Campaign live · +100 points',
-    teamsEyebrow: 'For every team',
-    teamsTitle: 'Everyone gets what they need',
-    teams: [
-      ['Marketing', 'Launch, test and measure campaigns without waiting for a release.', ['Campaign Wizard and Segment Studio', 'Approval before anything goes live', 'Participation and campaign reports']],
-      ['CRM and operations', 'One view of each member, and clear rules for the hard cases.', ['Customer 360: balance, tier, purchases, consents', 'Return policy: what happens to points and vouchers', 'Privacy desk for erasure requests']],
-      ['IT and developers', 'Connect once, then stay out of the way.', ['Real-time API with signed requests', 'Webhooks with retries and an event catalog', 'API keys, logs and an audit trail in the console']],
+    askCta: 'For developers',
+    deployTitle: 'Our cloud or your own Azure account',
+    deployText: 'Ino Loyalty runs in the cloud we manage, in an installation only you use, or in your own Azure account.',
+    deployCta: 'Deployment options',
+    privacyTitle: 'KVKK and GDPR requests',
+    privacyText: 'E-mail, SMS and call permissions are recorded with their dates. Deletion and information requests are listed in Ino Console, each with the days left until the legal deadline.',
+    privacyAlt: 'Privacy requests in Ino Console with the days left for each',
+    faqTitle: 'Questions about Ino Loyalty',
+    faq: [
+      ['What is Ino Loyalty?', 'It is a loyalty platform for retailers and online shops, made by Tryino in Istanbul. It keeps points, tiers, vouchers and campaigns for all your sales channels in one place.'],
+      ['Which systems does it connect to?', 'Online shops, tills and marketing tools that have an API or can export a sales file. The connection is described in a definition file. There is a separate app for Shopify stores.'],
+      ['Can we host it ourselves?', 'Yes, in your own Azure account. We call this option Ino Private.'],
+      ['Is Ino AI an extra module?', 'No. It is part of every plan and comes with a monthly credit allowance.'],
+      ['Which languages can the team work in?', 'Ino Console is available in English, Turkish, German and French.'],
     ],
-    compareEyebrow: 'Why Ino Loyalty',
-    compareTitle: 'Compared with the usual options',
-    compareCols: ['Build it yourself', 'Coupon apps', 'Ino Loyalty'],
-    compareRows: [
-      ['Marketing changes rules without developers', 'no', 'partly', 'yes'],
-      ['Points, tiers and vouchers in one model', 'later', 'partly', 'yes'],
-      ['Same program online, in store and in apps', 'later', 'no', 'yes'],
-      ['Tested before going live', 'no', 'no', 'yes'],
-      ['AI in every screen, with your approval', 'no', 'partly', 'yes'],
-      ['Returns and cancellations handled by policy', 'later', 'no', 'yes'],
-      ['Consent and erasure requests built in', 'later', 'no', 'yes'],
-    ],
-    yes: 'Yes',
-    no: 'No',
-    partly: 'Partly',
-    later: 'Only with more work',
-    privacyEyebrow: 'Privacy',
-    privacyTitle: 'Built for KVKK and GDPR processes',
-    privacyText: 'You are the data controller; Tryino processes loyalty data on your behalf. Ino Loyalty gives you the tools to meet your obligations.',
-    privacyPoints: [
-      ['Consents per channel', 'E-mail, SMS, calls, push and data sharing are recorded as an append-only history.'],
-      ['Erasure requests', 'Reviewed, then completed across the ledger, vouchers, cards and CRM records, keeping only the anonymised financial records the law requires.'],
-      ['Retention', 'Data is kept only as long as your policy says.'],
-    ],
-    endTitle: 'See Ino Loyalty with your own data',
-    endText: 'In 30 minutes: your goals, a live demo and a plan to launch.',
+    endTitle: 'Book a demo of Ino Loyalty',
+    endText: 'In 30 minutes we go through the screens with an example from your business and talk about how your systems would connect.',
   },
   tr: {
-    title: 'Ino Loyalty — Perakende ve e-ticaret için sadakat ve promosyon platformu',
-    description: 'Perakende ve e-ticaret için puan, kademe, kampanya, kupon ve Apple Wallet kartları. Shopify ve ikas uygulamaları, SAP Commerce Cloud ve Akinon bağlayıcıları, gerçek zamanlı API.',
-    pill: 'Sadakat ve promosyon platformu',
-    h1a: 'Müşterilerinizi geri getiren',
-    h1b: 'sadakat.',
-    lead: 'Web\'de, mağazalarınızda ve uygulamanızda aynı çalışan puan, kademe, kampanya, kupon ve cüzdan kartları. Pazarlama ekibiniz yönetir, BT bir kez bağlar.',
+    title: 'Ino Loyalty · Mağaza ve e-ticaret için sadakat platformu',
+    description: 'Ino Loyalty, perakende ve e-ticaret firmaları için sadakat platformudur. Online mağazada ve kasada kazanılan puanı tek hesapta tutar; kampanya, kademe, kupon ve iade kurallarını aynı yerden yönetirsiniz.',
+    h1: 'Mağaza ve e-ticaret için sadakat platformu',
+    lead: 'Ino Loyalty müşterinin online mağazada ve kasada kazandığı puanı tek hesapta tutar. Kampanya, kademe, kupon ve iade kuralları da aynı yerden yönetilir.',
     demo: 'Demo planlayın',
-    features: 'Tüm özellikler',
-    stats: [
-      ['5 adım', 'kampanya fikrinden yayına, örnek sepetle test dahil'],
-      ['1 motor', 'web, mobil ve mağaza için'],
-      ['0 kod', 'ekibinizin programı değiştirmesi için'],
+    features: 'Bütün özellikler',
+    tourTitle: 'Ino Console\'a kısa bir bakış',
+    baseTitle: 'Kendi bağlantılarınızı ekleyebileceğiniz sadakat framework\'ü',
+    baseText: [
+      'Puan, kademe ve kampanya ekranları hazır gelir. Ekibiniz alttaki framework\'ü API, webhook ve tanım dosyalarıyla kullanır. Yeni bir satış kanalı açtığınızda ya da pazarlama aracınızı değiştirdiğinizde onun tanım dosyasını eklersiniz.',
+      'Puan hesabı, izin kontrolü ve kayıtlar Ino\'da kalır. Bu yüzden yeni bir bağlantı eklemek puan kurallarınızı değiştirmez.',
     ],
-    builtTitle: 'Nasıl satıyorsanız ona göre',
-    built: [
-      ['Perakende zincirleri', 'Mağazalar, kasa ve online mağaza tek programda. Kasada kazanılan puan online harcanır, tersi de geçerli.'],
-      ['E-ticaret markaları', 'Shopify ya da ikas için Ino Loyalty uygulamasını kurun. Rewards paneli ve My Rewards sayfası tema çalışması olmadan mağazanızda belirir.'],
-      ['Kurumsal e-ticaret', 'SAP Commerce Cloud ve Akinon bağlayıcıları, gerçek zamanlı API, webhook\'lar ve bağlantı kopsa da çalışan kasa akışları.'],
+    baseCta: 'Nasıl bağlandığını görün',
+    baseAlt: 'Ino Console\'da program tasarımcısı: puan değeri, kazanma ve harcama kuralları',
+    aiTitle: 'Kampanya hazırlığının çoğunu Ino AI yapar',
+    aiPoints: [
+      'Satışlarınızda müşteri grupları arar, her grup için bir kampanya fikri verir',
+      'Yazdığınız cümleden kampanya taslağı çıkarır',
+      'Onaylayacak kişiye beklenen maliyeti ve çakışan kampanyaları özetler',
+      'Yayındaki kampanyayı inceler, değişiklik önerisini onaylayana gönderir',
+      '“Bu yıl kademeye göre aylık satış” yazdığınızda raporu çizer',
     ],
-    pillarsEyebrow: 'Tek platform',
-    pillarsTitle: 'Tasarlayın, yönetin, bağlayın',
-    pillars: [
-      ['Tasarla', 'Programınız, kurallarınız', ['Program Designer: puan, para birimi, kazanma, harcama, sona erme', 'Kendi kuralı ve ayrıcalığı olan kademeler', 'Puan ekonomisi: bekleyen puan, yükümlülük, sona erme', 'İade politikası şablonları']],
-      ['Etkileşim', 'Müşterinizi tanıyan kampanyalar', ['Örnek sepetle test edilen beş adımlı kampanyalar', 'Davranıştan kurulan, düz cümleyle anlatılan segmentler', 'Kuponlar: üretilen ya da içe aktarılan partiler', 'Apple Wallet kartları, SMS doğrulamalı kayıt, Braze']],
-      ['Bağla', 'Her kanalın arkasında tek motor', ['Shopify ve ikas uygulamaları, SAP Commerce Cloud ve Akinon bağlayıcıları', 'Gerçek zamanlı API, imzalı webhook\'lar, olay kataloğu', 'Dosyayla toplu aktarım ve çevrimdışı kasa mutabakatı', 'Kafka olay akışı ve Parquet veri aktarımı']],
+    aiCta: 'Ino AI\'ı ekranlarda görün',
+    aiAlt: 'Ino Console\'da Ino AI\'ın önerdiği müşteri grupları',
+    posTitle: 'Kasada kazanılan puan internette harcanır',
+    posText: 'Müşteri mağazadan aldığı ayakkabının puanını akşam online siparişinde kullanabilir. Kasanın bağlantısı kesilirse satış devam eder. Bağlantı gelince işlemler gerçek satış saatiyle Ino\'ya yazılır.',
+    posCta: 'Rehber: mağaza ve e-ticarette ortak puan',
+    shopperTitle: 'Üye sizin markanızı görür',
+    shopperText: 'Puan bakiyesi, sonraki kademe ve kullanılabilecek ödüller mağazanızın içinde, sizin renklerinizle görünür. Apple Wallet kartında da sizin logonuz olur.',
+    shopperPoints: ['Online mağazanızda ödül paneli', 'Ödeme sırasında puan kullanma', 'Bakiye değişince güncellenen Apple Wallet kartı'],
+    tryIt: 'Bu örneğe tıklayıp deneyebilirsiniz.',
+    askTitle: 'Programı yapay zekâ asistanınızdan da yönetebilirsiniz',
+    askText: [
+      'Claude gibi bir asistanı Ino Loyalty\'ye bağlayıp geçen ayki kampanyaların sonucunu sorabilir ya da yeni bir taslak hazırlatabilirsiniz. Canlı ortamda bir kampanyanın başlaması için yine yetkili birinin onayı gerekir.',
+      'Yazılım ekibiniz kademeleri, kuralları ve kanalları dosyalarda tutup komut satırından kurabilir. Değişiklik uygulanmadan önce neyin değişeceği listelenir.',
     ],
-    aiEyebrow: 'Ino AI',
-    aiTitle: 'Her ekranda yardım, son söz sizde',
-    aiText: '“Hafta sonu denimde çift puan” yazın, Ino AI kampanyayı kontrol etmeniz için doldursun. Kendi verinizden kampanya önerir, yayındakileri inceler, başarısız API çağrılarının nedenini anlatır. Hesabı motor yapar; onayınız olmadan hiçbir şey yayına çıkmaz.',
-    aiPoints: ['Düz cümleden kampanya ve segment taslağı', 'Gerçek siparişlere dayanan kampanya fikirleri ve incelemeler', 'Onaylayanlar, geliştiriciler ve program sahipleri için de yardım'],
-    aiLink: 'Ino AI’ı tanıyın',
-    tourEyebrow: 'İzleyin',
-    tourTitle: '90 saniyelik tur',
-    shopperEyebrow: 'Müşterileriniz ne görür',
-    shopperTitle: 'Önde markanız, arkada motorumuz',
-    shopperText: 'Üyeler bakiyelerini, bir sonraki kademeye ne kadar kaldığını ve neyi kullanabileceklerini mağazanızda ve cüzdanlarında görür. Önde sizin markanız durur; Ino Loyalty küçük bir "altyapı" satırında kalır.',
-    shopperPoints: ['Mağazada Rewards paneli ve My Rewards sayfası', 'Ödemede puanla öde', 'Kendiliğinden güncellenen Apple Wallet kartı', 'Kasada ve online aynı çalışır'],
-    tryIt: 'Deneyin: sekmeleri değiştirin, bir ödül kullanın, puanla ödeyin.',
-    qualifies: 'Kampanya yayında · +100 puan',
-    teamsEyebrow: 'Her ekip için',
-    teamsTitle: 'Herkes ihtiyacı olanı alır',
-    teams: [
-      ['Pazarlama', 'Bir sürüm beklemeden kampanyaları kurun, deneyin ve ölçün.', ['Campaign Wizard ve Segment Studio', 'Yayından önce onay adımı', 'Katılım ve kampanya raporları']],
-      ['CRM ve operasyon', 'Her üye için tek görünüm, zor durumlar için net kurallar.', ['Customer 360: bakiye, kademe, alışveriş, izinler', 'İade politikası: puan ve kuponlara ne olacağı', 'Silme talepleri için gizlilik masası']],
-      ['BT ve geliştiriciler', 'Bir kez bağlayın, sonra işinize bakın.', ['İmzalı isteklerle gerçek zamanlı API', 'Yeniden denemeli webhook\'lar ve olay kataloğu', 'Konsolda API anahtarları, kayıtlar ve denetim izi']],
+    askCta: 'Geliştiriciler için',
+    deployTitle: 'Bizim bulutumuzda ya da kendi Azure hesabınızda',
+    deployText: 'Ino Loyalty bizim yönettiğimiz bulutta, yalnız sizin kullandığınız bir kurulumda ya da kendi Azure hesabınızda çalışır.',
+    deployCta: 'Kurulum seçenekleri',
+    privacyTitle: 'KVKK ve GDPR talepleri',
+    privacyText: 'Üyenin e-posta, SMS ve arama izinleri tarihiyle birlikte kaydedilir. Silme ve bilgi talepleri Ino Console\'da listelenir, her birinin yasal süresinin bitmesine kaç gün kaldığı görünür.',
+    privacyAlt: 'Ino Console\'da gizlilik talepleri ve kalan süreler',
+    faqTitle: 'Ino Loyalty hakkında sorular',
+    faq: [
+      ['Ino Loyalty nedir?', 'Tryino\'nun İstanbul\'da geliştirdiği, perakende ve e-ticaret firmaları için bir sadakat platformudur. Bütün satış kanallarınızın puan, kademe, kupon ve kampanyalarını tek yerde tutar.'],
+      ['Hangi sistemlere bağlanır?', 'API\'si olan ya da satışlarını dosya olarak verebilen online mağaza, kasa ve pazarlama araçlarına bağlanır. Bağlantı bir tanım dosyasında yazar. Shopify mağazaları için ayrı bir uygulamamız var.'],
+      ['Kendi sunucumuzda çalıştırabilir miyiz?', 'Kendi Azure hesabınıza kurabiliriz. Bu seçeneğin adı Ino Private.'],
+      ['Ino AI ayrıca satın alınan bir modül mü?', 'Hayır. Her pakette var ve aylık kullanım kredisiyle gelir.'],
+      ['Ekibimiz hangi dilde çalışabilir?', 'Ino Console Türkçe, İngilizce, Almanca ve Fransızca kullanılabilir.'],
     ],
-    compareEyebrow: 'Neden Ino Loyalty',
-    compareTitle: 'Alışılmış seçeneklerle karşılaştırın',
-    compareCols: ['Kendin yap', 'Kupon uygulamaları', 'Ino Loyalty'],
-    compareRows: [
-      ['Pazarlama kuralları geliştiricisiz değiştirir', 'no', 'partly', 'yes'],
-      ['Puan, kademe ve kupon tek modelde', 'later', 'partly', 'yes'],
-      ['Online, mağazada ve uygulamada aynı program', 'later', 'no', 'yes'],
-      ['Yayından önce test edilir', 'no', 'no', 'yes'],
-      ['Her ekranda yapay zekâ, onay sizde', 'no', 'partly', 'yes'],
-      ['İade ve iptaller politikayla yönetilir', 'later', 'no', 'yes'],
-      ['İzin ve silme talepleri yerleşik', 'later', 'no', 'yes'],
-    ],
-    yes: 'Evet',
-    no: 'Hayır',
-    partly: 'Kısmen',
-    later: 'Ancak ek işle',
-    privacyEyebrow: 'Gizlilik',
-    privacyTitle: 'KVKK ve GDPR süreçleri için tasarlandı',
-    privacyText: 'Veri sorumlusu sizsiniz; Tryino sadakat verisini sizin adınıza işler. Ino Loyalty yükümlülüklerinizi yerine getirmeniz için gereken araçları verir.',
-    privacyPoints: [
-      ['Kanal bazında izinler', 'E-posta, SMS, arama, bildirim ve veri paylaşımı izinleri değiştirilemez bir geçmiş olarak kaydedilir.'],
-      ['Silme talepleri', 'İncelenir; sonra puan defteri, kuponlar, kartlar ve CRM kayıtlarında tamamlanır. Yalnız yasanın gerektirdiği anonim mali kayıtlar kalır.'],
-      ['Saklama süresi', 'Veri yalnız politikanızın söylediği süre kadar tutulur.'],
-    ],
-    endTitle: 'Ino Loyalty\'yi kendi verinizle görün',
-    endText: '30 dakikada: hedefleriniz, canlı bir demo ve yayına alma planı.',
+    endTitle: 'Ino Loyalty demosu planlayın',
+    endText: '30 dakikada ekranları işinizden bir örnekle geziyor, sistemlerinizin nasıl bağlanacağını konuşuyoruz.',
   },
 }[lang];
-
-const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, later: copy.later})[v as 'yes' | 'no' | 'partly' | 'later'];
+const url = new URL(href(lang, 'ino'), 'https://www.tryino.com').href;
+const v = lang === 'tr' ? 'tr' : 'en';
 ---
 
 <Base
@@ -175,230 +138,143 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
   title={copy.title}
   description={copy.description}
   image="/og/ino-loyalty.png"
+  crumbs={[['Tryino', href(lang, 'home')], ['Ino Loyalty', href(lang, 'ino')]]}
   jsonld={{
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Ino Loyalty',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    description: copy.description,
-    url: new URL(href(lang, 'ino'), 'https://www.tryino.com').href,
-    image: 'https://www.tryino.com/og/ino-loyalty.png',
-    publisher: {'@type': 'Organization', name: 'Tryino', url: 'https://www.tryino.com'},
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Ino Loyalty',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        description: copy.description,
+        url,
+        image: 'https://www.tryino.com/og/ino-loyalty.png',
+        featureList: copy.aiPoints,
+        sameAs: ['https://hub.inoloyalty.com', 'https://apps.shopify.com/ino-loyalty'],
+        publisher: {'@type': 'Organization', '@id': 'https://www.tryino.com/#organization', name: 'Tryino', url: 'https://www.tryino.com'},
+      },
+      {'@type': 'FAQPage', mainEntity: copy.faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))},
+      {
+        '@type': 'VideoObject',
+        name: copy.tourTitle,
+        description: copy.lead,
+        thumbnailUrl: `https://www.tryino.com/video/poster-${v}.jpg`,
+        contentUrl: `https://www.tryino.com/video/ino-loyalty-tour-${v}.mp4`,
+        ...(lang === 'en' ? {sameAs: 'https://youtu.be/uCdCOvd_qk8'} : {}),
+        uploadDate: '2026-12-23T12:00:00+03:00',
+        inLanguage: lang,
+        duration: tourDuration,
+        transcript: tourText[lang].join(' '),
+      },
+    ],
   }}
 >
   <section class="ino-hero">
-    <div class="glow blue" style="width:780px;height:780px;left:-260px;top:-300px" aria-hidden="true"></div>
-    <div class="glow indigo" style="width:780px;height:780px;right:-300px;bottom:-380px" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="pill on-dark" data-reveal><img src="/brand/ino-loyalty-symbol-color-on-dark.svg" alt="" width="16" height="16" />{copy.pill}</span>
-        <h1 data-reveal>{copy.h1a} <span class="grad-light">{copy.h1b}</span></h1>
-        <p class="lead" data-reveal>{copy.lead}</p>
-        <div class="ctas" data-reveal>
-          <a class="btn btn-primary" href={href(lang, 'demo')}>{copy.demo} <span class="arrow">→</span></a>
+        <h1 set:html={copy.h1.replace('e-ticaret', '<span class="keep">e-ticaret</span>')} />
+        <p class="lead">{copy.lead}</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href={href(lang, 'demo')}>{copy.demo}</a>
           <a class="btn btn-glass" href={href(lang, 'features')}>{copy.features}</a>
         </div>
-        <dl class="stats" data-reveal>
-          {copy.stats.map(([big, small]) => (
-            <div><dt>{big}</dt><dd>{small}</dd></div>
-          ))}
-        </dl>
       </div>
-      <div class="collage" data-reveal aria-hidden="true">
-        <div class="shot s1"><Image src={memberImg} alt="" widths={[700, 1100]} sizes="560px" loading="eager" /></div>
-        <div class="shot s2"><Image src={campaignImg} alt="" widths={[500, 800]} sizes="340px" loading="eager" /></div>
-        <div class="shot s3"><Image src={walletImg} alt="" widths={[400, 700]} sizes="300px" loading="eager" /></div>
-        <div class="toast-chip"><span class="dot-ok"></span>{copy.qualifies}</div>
+      <div class="collage" aria-hidden="true">
+        <div class="shot s1"><Image src={consoleShot(lang, 'member-tile')} alt="" widths={[700, 1100]} sizes="560px" loading="eager" /></div>
+        <div class="shot s2"><Image src={consoleShot(lang, 'campaigns-tile')} alt="" widths={[500, 800]} sizes="340px" loading="eager" /></div>
+        <div class="shot s3"><Image src={consoleShot(lang, 'wallet-tile')} alt="" widths={[400, 700]} sizes="300px" loading="eager" /></div>
       </div>
     </div>
   </section>
 
   <InoNav lang={lang} current="ino" />
 
-  <section class="section built">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <h2>{copy.builtTitle}</h2>
+  <section class="band">
+    <div class="container split">
+      <div class="text">
+        <h2>{copy.baseTitle}</h2>
+        {copy.baseText.map((p) => <p>{p}</p>)}
+        <a class="btn btn-primary" href={href(lang, 'integrations')}>{copy.baseCta}</a>
       </div>
-      <div class="built-grid">
-        {copy.built.map(([title, text], i) => (
-          <article class="built-card" data-reveal style={`transition-delay:${i * 80}ms`}>
-            <span class={`b-icon b${i}`} aria-hidden="true"></span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </article>
-        ))}
-      </div>
+      <Shot src={consoleShot(lang, 'program')} alt={copy.baseAlt} />
     </div>
   </section>
 
-  <section class="section pillars">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.pillarsEyebrow}</span>
-        <h2>{copy.pillarsTitle}</h2>
-      </div>
-      <div class="pillar-grid">
-        {copy.pillars.map(([name, sub, points], i) => (
-          <article class={`pillar p${i}`} data-reveal style={`transition-delay:${i * 80}ms`}>
-            <span class="pillar-no">0{i + 1}</span>
-            <h3>{name}</h3>
-            <p class="pillar-sub">{sub}</p>
-            <ul>
-              {(points as string[]).map((p) => <li>{p}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section ai-band">
-    <div class="container ai-grid">
-      <div data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.aiEyebrow}</span>
+  <section class="band white">
+    <div class="container split">
+      <div class="text">
         <h2>{copy.aiTitle}</h2>
-        <p class="lead">{copy.aiText}</p>
-        <ul class="ai-points">
-          {copy.aiPoints.map((p) => <li>{p}</li>)}
-        </ul>
-        <a class="btn btn-primary" href={href(lang, 'ai')}>{copy.aiLink} <span class="arrow">→</span></a>
+        <ul class="lines">{copy.aiPoints.map((p) => <li>{p}</li>)}</ul>
+        <a class="btn btn-primary" href={href(lang, 'ai')}>{copy.aiCta}</a>
       </div>
-      <div data-reveal><Shot src={aiDraftImg} alt={copy.aiTitle} label="Campaign Wizard" /></div>
+      <Shot src={consoleShot(lang, 'discover')} alt={copy.aiAlt} />
     </div>
   </section>
 
-  <section class="section tour">
+  <section class="band">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.tourEyebrow}</span>
-        <h2>{copy.tourTitle}</h2>
-      </div>
-      <div data-reveal><VideoStage lang={lang} /></div>
+      <h2 class="tour-title">{copy.tourTitle}</h2>
+      <VideoStage lang={lang} />
+      <details class="transcript">
+        <summary>{lang === 'tr' ? 'Videodaki konuşmanın metni' : 'Read what the video says'}</summary>
+        <p>{tourText[lang].join(' ')}</p>
+      </details>
     </div>
   </section>
 
-  <section class="section shopper">
+  <section class="band white">
     <div class="container shopper-grid">
-      <div class="shopper-text" data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.shopperEyebrow}</span>
+      <div class="shopper-text">
         <h2>{copy.shopperTitle}</h2>
-        <p class="lead">{copy.shopperText}</p>
-        <ul class="ticks">
-          {copy.shopperPoints.map((p) => <li>{p}</li>)}
-        </ul>
+        <p>{copy.shopperText}</p>
+        <ul class="ticks">{copy.shopperPoints.map((p) => <li>{p}</li>)}</ul>
+        <h2 class="second">{copy.posTitle}</h2>
+        <p>{copy.posText}</p>
+        <a class="text-link flat" href={guideHref(lang, 'one-points-balance')}>{copy.posCta}</a>
       </div>
-      <div class="shopper-visual" data-reveal>
-        <div class="phone">
-          <div class="phone-screen">
-            <RewardsDemo lang={lang} />
-          </div>
-        </div>
+      <div class="shopper-visual">
+        <div class="phone"><div class="phone-screen"><RewardsDemo lang={lang} /></div></div>
         <p class="try">{copy.tryIt}</p>
       </div>
     </div>
   </section>
 
-  <section class="section teams">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.teamsEyebrow}</span>
-        <h2>{copy.teamsTitle}</h2>
-      </div>
-      <div class="team-grid">
-        {copy.teams.map(([name, text, points], i) => (
-          <article class="team" data-reveal style={`transition-delay:${i * 80}ms`}>
-            <h3>{name}</h3>
-            <p>{text}</p>
-            <ul class="ticks">
-              {(points as string[]).map((p) => <li>{p}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section compare">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="pill"><span class="dot"></span>{copy.compareEyebrow}</span>
-        <h2>{copy.compareTitle}</h2>
-      </div>
-      <div class="table-wrap" data-reveal>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">—</span></th>
-              {copy.compareCols.map((c, i) => <th scope="col" class={i === 2 ? 'ours' : ''}>{i === 2 ? <img src="/brand/ino-loyalty-logo-horizontal.svg" alt="Ino Loyalty" height="30" /> : c}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {copy.compareRows.map(([label, ...vals]) => (
-              <tr>
-                <th scope="row">{label}</th>
-                {vals.map((v, i) => (
-                  <td class={i === 2 ? 'ours' : ''}><span class={`mark ${v}`}>{mark(v)}</span></td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section privacy">
-    <div class="container">
-    <div class="privacy-card" data-reveal>
+  <section class="band">
+    <div class="container cols two-up plain">
       <div>
-        <span class="pill on-dark">{copy.privacyEyebrow}</span>
+        <h2>{copy.askTitle}</h2>
+        {copy.askText.map((p) => <p>{p}</p>)}
+        <a class="text-link" href={href(lang, 'developers')}>{copy.askCta}</a>
+      </div>
+      <div>
+        <h2>{copy.deployTitle}</h2>
+        <p>{copy.deployText}</p>
+        <a class="text-link" href={href(lang, 'deployment')}>{copy.deployCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="container split">
+      <div class="text">
         <h2>{copy.privacyTitle}</h2>
         <p>{copy.privacyText}</p>
       </div>
-      <div class="privacy-list">
-        {copy.privacyPoints.map(([t, d]) => (
-          <div class="privacy-item"><strong>{t}</strong><p>{d}</p></div>
-        ))}
-      </div>
-    </div>
+      <Shot src={consoleShot(lang, 'privacy')} alt={copy.privacyAlt} />
     </div>
   </section>
 
-  <section class="end">
-    <div class="container end-inner" data-reveal>
-      <img src="/brand/ino-loyalty-logo-horizontal.svg" alt="Ino Loyalty" width="230" height="51" />
-      <h2>{copy.endTitle}</h2>
-      <p class="lead">{copy.endText}</p>
-      <a class="btn btn-primary" href={href(lang, 'demo')}>{copy.demo} <span class="arrow">→</span></a>
-    </div>
-  </section>
+  <Faq title={copy.faqTitle} items={copy.faq as [string, string][]} />
+  <EndCta lang={lang} title={copy.endTitle} text={copy.endText} />
 </Base>
 
 <style>
-  .ai-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .ai-grid h2 { margin: 14px 0 12px; }
-  .ai-points {
-    margin: 18px 0 26px;
-    padding-left: 20px;
-    display: grid;
-    gap: 8px;
-  }
-  @media (max-width: 900px) {
-    .ai-grid { grid-template-columns: 1fr; }
-  }
-
   .ino-hero {
     position: relative;
     overflow: hidden;
     padding: 160px 0 110px;
-    background: radial-gradient(120% 90% at 85% 10%, #22307a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: var(--navy);
     color: #c9d6e8;
   }
   .hero-grid {
@@ -421,12 +297,6 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     color: #fff;
     font-size: clamp(42px, 5.6vw, 70px);
   }
-  .grad-light {
-    background: linear-gradient(100deg, #5fd0ff 0%, #a79bff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   .ino-hero .lead {
     color: #b9c6d9;
     max-width: 560px;
@@ -435,28 +305,6 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-  }
-  .stats {
-    margin: 12px 0 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    width: 100%;
-    max-width: 560px;
-  }
-  .stats div {
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .stats dt {
-    font: 650 26px/1 var(--font-display);
-    color: #fff;
-  }
-  .stats dd {
-    margin: 6px 0 0;
-    font-size: 13.5px;
-    line-height: 1.45;
-    color: #93a6c0;
   }
   .collage {
     position: relative;
@@ -491,129 +339,11 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     top: 300px;
     animation-delay: -4.5s;
   }
-  .toast-chip {
-    position: absolute;
-    right: 6%;
-    top: 140px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--ink);
-    font: 600 13.5px/1 var(--font-text);
-    box-shadow: var(--shadow-lg);
-    animation: float 6s ease-in-out infinite -1s;
-  }
-  .dot-ok {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--mint);
-    box-shadow: 0 0 0 4px rgba(47, 191, 143, 0.2);
-  }
-  @keyframes float {
-    50% {
-      transform: translateY(-10px);
-    }
-  }
   .try {
     font-size: 14px;
     color: var(--muted);
     text-align: center;
   }
-
-  .built {
-    padding-top: calc(var(--section) - 20px);
-  }
-  .built-grid,
-  .team-grid,
-  .pillar-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .built-card {
-    padding: 30px;
-    border-radius: var(--r-lg);
-    background: #fff;
-    border: 1px solid var(--line);
-    display: grid;
-    gap: 12px;
-    align-content: start;
-  }
-  .built-card p {
-    color: var(--ink-2);
-    font-size: 16px;
-  }
-  .b-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: var(--grad);
-    position: relative;
-  }
-  .b-icon.b1 {
-    background: linear-gradient(135deg, #2fbf8f, #00a4e4);
-  }
-  .b-icon.b2 {
-    background: linear-gradient(135deg, #4f46e5, #7c6cf2);
-  }
-  .b-icon::after {
-    content: '';
-    position: absolute;
-    inset: 13px;
-    border-radius: 4px;
-    border: 2px solid rgba(255, 255, 255, 0.9);
-  }
-
-  .pillars {
-    background: #fff;
-  }
-  .pillar {
-    padding: 32px;
-    border-radius: var(--r-lg);
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-  .pillar.p0 {
-    background: #e7f5fc;
-  }
-  .pillar.p1 {
-    background: #efedfe;
-  }
-  .pillar.p2 {
-    background: #eaf7f1;
-  }
-  .pillar-no {
-    font: 650 14px/1 var(--font-display);
-    color: var(--muted);
-  }
-  .pillar h3 {
-    font-size: 30px;
-  }
-  .pillar-sub {
-    color: var(--ink-2);
-    font-weight: 500;
-  }
-  .pillar ul {
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 10px;
-  }
-  .pillar li {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.75);
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--ink-2);
-  }
-
   .ticks {
     margin: 0;
     padding: 0;
@@ -634,7 +364,7 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--grad);
+    background: var(--accent);
   }
   .ticks li::after {
     content: '';
@@ -646,10 +376,6 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     border: solid #fff;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
-  }
-
-  .shopper {
-    background: linear-gradient(180deg, var(--bg) 0%, #eef3fc 100%);
   }
   .shopper-grid {
     display: grid;
@@ -684,168 +410,66 @@ const mark = (v: string) => ({yes: copy.yes, no: copy.no, partly: copy.partly, l
     box-shadow: none;
     background: transparent;
   }
-
-  .teams {
-    background: #fff;
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
   }
-  .team {
-    padding: 30px;
-    border-radius: var(--r-lg);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    display: grid;
-    gap: 14px;
-    align-content: start;
+  .lines {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .team p {
+  .lines li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line-2);
     color: var(--ink-2);
   }
-
-  .table-wrap {
-    overflow-x: auto;
-    border-radius: var(--r-lg);
-    border: 1px solid var(--line);
-    background: #fff;
+  .transcript {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    color: var(--ink-2);
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 720px;
-  }
-  th,
-  td {
-    padding: 18px 22px;
-    text-align: left;
-    border-bottom: 1px solid var(--line);
-    font-size: 15.5px;
-  }
-  thead th {
-    font: 600 15px/1.2 var(--font-display);
-    color: var(--muted);
-    vertical-align: bottom;
-  }
-  thead th img {
-    height: 30px;
-    width: auto;
-  }
-  tbody th {
-    font-weight: 500;
+  .transcript summary {
+    cursor: pointer;
+    font-weight: 600;
     color: var(--ink);
   }
-  tr:last-child th,
-  tr:last-child td {
-    border-bottom: 0;
+  .transcript p {
+    max-width: 760px;
+    margin-top: 12px;
   }
-  .ours {
-    background: #f1f7ff;
+  .tour-title {
+    margin-bottom: 32px;
   }
-  .mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    font-size: 14.5px;
+  .second {
+    margin-top: 28px;
   }
-  .mark::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+  .flat {
+    margin-top: 0;
   }
-  .mark.yes {
-    color: #0f8a62;
+  .plain {
+    margin-top: 0;
   }
-  .mark.yes::before {
-    background: var(--mint);
+  .plain > div {
+    border: 0;
+    padding: 0;
   }
-  .mark.no {
-    color: #b4413c;
+  .plain h2 {
+    font-size: clamp(26px, 2.8vw, 34px);
   }
-  .mark.no::before {
-    background: #f07f74;
-  }
-  .mark.partly,
-  .mark.later {
-    color: #9a6a12;
-  }
-  .mark.partly::before,
-  .mark.later::before {
-    background: var(--amber);
-  }
-
-  .privacy-card {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 48px;
-    padding: clamp(32px, 5vw, 60px);
-    border-radius: var(--r-xl);
-    background: var(--grad-navy);
-    color: #b9c6d9;
-  }
-  .privacy-card > div:first-child {
-    display: grid;
-    gap: 18px;
-    align-content: start;
-    justify-items: start;
-  }
-  .privacy-card h2 {
-    color: #fff;
-  }
-  .privacy-list {
-    display: grid;
-    gap: 14px;
-  }
-  .privacy-item {
-    padding: 20px 22px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .privacy-item strong {
-    color: #fff;
-    font: 600 17px/1.3 var(--font-display);
-  }
-  .privacy-item p {
-    margin-top: 6px;
-    font-size: 15px;
-  }
-
-  .end {
-    padding: var(--section) 0;
-    background: linear-gradient(180deg, var(--bg) 0%, #e9f0fc 100%);
-  }
-  .end-inner {
-    text-align: center;
-    display: grid;
-    gap: 20px;
-    justify-items: center;
-  }
-  .end-inner img {
-    height: 48px;
-    width: auto;
-  }
-
   @media (max-width: 1000px) {
     .collage {
       height: 380px;
     }
     .hero-grid,
-    .shopper-grid,
-    .privacy-card {
+    .shopper-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .built-grid,
-    .team-grid,
-    .pillar-grid {
-      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 560px) {
     .ino-hero {
       padding-top: 130px;
-    }
-    .stats {
-      grid-template-columns: 1fr;
     }
   }
 </style>
