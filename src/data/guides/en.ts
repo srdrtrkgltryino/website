@@ -3,7 +3,7 @@ import type {Guide, GuideSlug} from './index';
 export const en: Record<GuideSlug, Guide> = {
   'loyalty-program-cost': {
     title: 'How much does a loyalty program cost? A worked calculation',
-    description: 'Work out the yearly cost of a points program from member sales, point value and the share of points spent. Worked example, with the figures Ino Loyalty shows you.',
+    description: 'Work out the yearly cost of a points program from member sales, point value and the share of points spent. Worked example with figures from Ino Loyalty.',
     h1: 'How to calculate the cost of a loyalty program',
     answer: 'Multiply your yearly sales to members by the value of the points you give per dollar, then by the share of points you expect to be spent. Add campaign points and the platform fee. With $2,000,000 of member sales, a 2% reward and 65% of points spent, the points cost $26,000 a year. Ino Loyalty, Tryino’s loyalty platform, shows the points your members hold and what they are worth on one screen, so you can check the estimate against real figures.',
     sections: [
@@ -102,7 +102,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'points-on-returns': {
     title: 'What happens to loyalty points when an item is returned?',
-    description: 'How to take back points after a full or partial return, what to do if they are already spent, and how campaign bonuses change. Worked example and the three return policies in Ino Loyalty.',
+    description: 'How to take back points after a full or partial return, and what to do if they are already spent. Worked example and the return policies in Ino Loyalty.',
     h1: 'What should happen to points when an item is returned?',
     answer: 'Work out the points again for the items the customer keeps, and take back the difference. If the return breaks the condition of a campaign, decide in advance whether the customer keeps the bonus. Points the customer used to pay for the returned item go back to their account. In Ino Loyalty, Tryino’s loyalty platform, you choose a return policy once and the points are corrected when the return arrives.',
     sections: [
@@ -138,7 +138,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'choosing-loyalty-platform': {
     title: 'How to choose a loyalty platform: 12 questions to ask in the demo',
-    description: 'Questions about points rules, returns, tills, approval, data, price and leaving the vendor, for teams comparing loyalty platforms. With the answers for Ino Loyalty.',
+    description: 'Questions to ask when you compare loyalty platforms: points rules, returns, tills, data, price and leaving the vendor. With the answers for Ino Loyalty.',
     h1: 'Questions to ask when you choose a loyalty platform',
     answer: 'Write down three campaigns you really run and one difficult return, and ask each vendor to do them on screen. Then ask how your shop and tills connect, where member data is kept, what the price depends on and how you get your data out if you leave. At the end of this guide you can read how Ino Loyalty, our own platform, answers some of these questions.',
     sections: [
@@ -233,7 +233,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'connect-online-shop': {
     title: 'Connect an online shop to a loyalty program with one file',
-    description: 'A practical example with Ino Loyalty: create the definition file, have an AI assistant fill it in from the API documentation, check it and send the first test orders.',
+    description: 'A practical example with Ino Loyalty: create the definition file, have an AI assistant fill it in, check it and send the first test orders.',
     h1: 'How to connect an online shop to your loyalty program',
     answer: 'Your shop has to tell the loyalty system about paid orders and returns. In Ino Loyalty you describe those messages in one definition file. You create the file from a skeleton, fill in your shop’s field names, check it with a command and install it in a test environment.',
     sections: [
@@ -287,7 +287,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'loyalty-from-claude': {
     title: 'Manage a loyalty program from Claude with MCP · Ino Loyalty',
-    description: 'Connect Claude to Ino Loyalty through its MCP server, ask about campaigns and members in your own words, and prepare drafts. Includes setup commands, example questions and what it cannot do.',
+    description: 'Connect Claude to Ino Loyalty through its MCP server, ask about campaigns and members, and prepare drafts. With setup commands and example questions.',
     h1: 'How to manage a loyalty program from Claude',
     answer: 'Ino Loyalty has an MCP server, which is the way assistants such as Claude connect to other software. Once connected, you can ask Claude about campaign results, look up program rules and have it prepare campaign and segment drafts. Starting a campaign still needs approval in Ino Console.',
     sections: [
@@ -385,7 +385,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'loyalty-in-your-own-cloud': {
     title: 'Loyalty platform in your own Azure or in the vendor’s cloud?',
-    description: 'Compare a shared cloud, a dedicated installation and your own cloud account: where member data is kept, who does updates and who pays. Ino Loyalty offers all three.',
+    description: 'Shared cloud, dedicated installation or your own cloud account: where member data is kept and who does updates. Ino Loyalty offers all three.',
     h1: 'Should a loyalty platform run in your own cloud account?',
     answer: 'For most companies the vendor’s cloud is simpler, because servers, updates and backups are the vendor’s job. Choose your own cloud account if company policy, a contract or a regulator requires member data to stay there. In that case you pay for the servers and need someone in IT who looks after the account. Ino Loyalty can be installed in your own Azure account, and this option is called Ino Private.',
     sections: [
@@ -439,7 +439,7 @@ export const en: Record<GuideSlug, Guide> = {
 
   'connecting-loyalty-to-your-systems': {
     title: 'Loyalty integrations: ready-made connector, custom project or file?',
-    description: 'Three ways to connect a loyalty platform to your shop, till, ERP and e-mail tool, compared by time and upkeep. Includes how definition files work in Ino Loyalty.',
+    description: 'Three ways to connect a loyalty platform to your shop, till and ERP, compared by time and upkeep. Includes how definition files work in Ino Loyalty.',
     h1: 'Three ways to connect a loyalty platform to your systems',
     answer: 'You can use a ready-made connector, have a developer write an integration, or describe the connection in a definition file that the loyalty platform runs. A ready-made connector is quickest if it covers the fields you use. Custom code can do anything but has to be maintained. A definition file sits between the two and needs the other system to have an API. Ino Loyalty, Tryino’s loyalty platform, uses definition files.',
     sections: [
