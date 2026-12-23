@@ -27,9 +27,9 @@ const c = {
     message: 'Anything we should know? (optional)',
     messagePh: 'Number of stores, channels, current loyalty program…',
     liButton: 'Fill in with LinkedIn',
-    liNote: 'LinkedIn shares your name and e-mail address with us. Nothing is posted on your profile.',
-    liDone: 'Your name and e-mail came from LinkedIn. If that is a personal address, please change it to your work e-mail.',
-    liNoEmail: 'Your name came from LinkedIn. Please add your work e-mail.',
+    liNote: 'Fills in your name and e-mail address. LinkedIn does not share your company or phone number. Nothing is posted on your profile.',
+    liDone: 'Your name and e-mail came from LinkedIn. Please add your company. If the e-mail is a personal address, change it to your work e-mail.',
+    liNoEmail: 'Your name came from LinkedIn. Please add your work e-mail and company.',
     liError: 'We could not get your details from LinkedIn. Please fill in the form yourself.',
     notice: 'We use these details only to reply and arrange the demo.',
     privacy: 'Privacy policy',
@@ -71,9 +71,9 @@ const c = {
     message: 'Bilmemiz gereken bir şey var mı? (isteğe bağlı)',
     messagePh: 'Mağaza sayısı, kanallar, mevcut sadakat programı…',
     liButton: 'LinkedIn ile doldur',
-    liNote: 'LinkedIn bize adınızı ve e-posta adresinizi iletir. Profilinizde bir şey paylaşılmaz.',
-    liDone: 'Adınız ve e-posta adresiniz LinkedIn\'den geldi. Bu kişisel adresinizse iş e-postanızla değiştirin.',
-    liNoEmail: 'Adınız LinkedIn\'den geldi. Lütfen iş e-postanızı ekleyin.',
+    liNote: 'Adınızı ve e-posta adresinizi doldurur. LinkedIn şirket ve telefon bilgisini vermez. Profilinizde bir şey paylaşılmaz.',
+    liDone: 'Adınız ve e-posta adresiniz LinkedIn\'den geldi. Lütfen şirketinizi ekleyin. E-posta kişisel adresinizse iş e-postanızla değiştirin.',
+    liNoEmail: 'Adınız LinkedIn\'den geldi. Lütfen iş e-postanızı ve şirketinizi ekleyin.',
     liError: 'Bilgilerinizi LinkedIn\'den alamadık. Lütfen formu kendiniz doldurun.',
     notice: 'Bu bilgileri yalnızca size dönmek ve demoyu planlamak için kullanırız.',
     privacy: 'Gizlilik politikası',
@@ -168,6 +168,7 @@ const copy = {...c, lang, mailto: co.infoEmail};
 
   const SLOTS = ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
   const DAYS_SHOWN = 10;
+  const HOLIDAYS = ['1-1', '4-23', '5-1', '5-19', '7-15', '8-30', '10-29']; // Fixed public holidays in Türkiye (month-day)
   const TR_OFFSET = 3; // Türkiye is UTC+3 all year
 
   const root = document.querySelector<HTMLElement>('[data-booking]');
@@ -185,7 +186,7 @@ const copy = {...c, lang, mailto: co.infoEmail};
     const days: Date[] = [];
     for (let d = 1; days.length < DAYS_SHOWN * 2; d++) {
       const day = new Date(Date.UTC(trToday.getUTCFullYear(), trToday.getUTCMonth(), trToday.getUTCDate() + d));
-      if (day.getUTCDay() !== 0 && day.getUTCDay() !== 6) days.push(day);
+      if (day.getUTCDay() !== 0 && day.getUTCDay() !== 6 && !HOLIDAYS.includes(`${day.getUTCMonth() + 1}-${day.getUTCDate()}`)) days.push(day);
     }
     let page = 0;
     let day: Date | null = null;
@@ -586,6 +587,14 @@ const copy = {...c, lang, mailto: co.infoEmail};
     font: 400 16px/1.4 var(--font-text);
     color: var(--ink);
     transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .b-grid select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6b84' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center;
+    text-overflow: ellipsis;
+    cursor: pointer;
   }
   .b-grid textarea {
     resize: vertical;
