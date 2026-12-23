@@ -22,7 +22,7 @@ const en: Record<IndustrySlug, Industry> = {
     name: 'Grocery and supermarkets',
     short: 'Weighed goods, weekly offers and quick tills',
     title: 'Loyalty platform for grocery stores and supermarkets · Ino Loyalty',
-    description: 'Run a grocery loyalty program with Ino Loyalty: points at the till, offers on goods sold by weight, products kept outside the program and sales that continue when the connection drops.',
+    description: 'Run a grocery loyalty program with Ino Loyalty: points at the till, offers on goods sold by weight, and sales that continue when the connection drops.',
     h1: 'Loyalty for grocery stores and supermarkets',
     lead: 'Grocery customers come often and spend a little each time, so the points have to be right at the till. Ino Loyalty also calculates them for goods sold by weight.',
     topics: [
@@ -91,7 +91,7 @@ const en: Record<IndustrySlug, Industry> = {
     name: 'Sports clubs',
     short: 'Fan shops, match days and season ticket holders',
     title: 'Fan loyalty platform for sports clubs · Ino Loyalty',
-    description: 'Ino Loyalty for sports clubs: one fan account for the stadium shop, the online store and ticketing, with match day offers and benefits for season ticket holders.',
+    description: 'Ino Loyalty for sports clubs: one fan account for the stadium shop, online store and ticketing, with match day offers and season ticket benefits.',
     h1: 'Loyalty for sports clubs and their fans',
     lead: 'A fan may buy a ticket, a scarf at the stadium and a shirt online in the same month. With Ino Loyalty all three can count towards one fan account.',
     topics: [
@@ -209,7 +209,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Market ve süpermarket',
     short: 'Tartılı ürünler, haftalık kampanyalar, hızlı kasa',
     title: 'Market ve süpermarketler için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile market sadakat programı: kasada puan, kilogramla satılan ürünlerde kampanya, sadakat dışında tutulan ürünler ve bağlantı kesilince de süren satış.',
+    description: 'Ino Loyalty ile market sadakat programı: kasada puan, kilogramla satılan ürünlerde kampanya ve bağlantı kesilince de süren satış.',
     h1: 'Market ve süpermarketler için sadakat programı',
     lead: 'Market müşterisi sık gelir ve her seferinde az harcar. Bu yüzden puanın kasada doğru hesaplanması gerekir. Ino Loyalty tartılı ürünlerin puanını da hesaplar.',
     topics: [
@@ -232,7 +232,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Kozmetik ve kişisel bakım',
     short: 'Tekrar alışveriş, marka kampanyaları, doğum ayı',
     title: 'Kozmetik ve kişisel bakım mağazaları için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile kozmetik mağazaları için sadakat programı: ürünü bitmiş olması gereken müşterileri bulun, markaya göre kampanya kurun, üst kademedeki üyelere özel haklar verin.',
+    description: 'Ino Loyalty ile kozmetik mağazaları için sadakat programı: ürünü bitmiş olabilecek müşterileri bulun, markaya göre kampanya kurun.',
     h1: 'Kozmetik ve kişisel bakım mağazaları için sadakat programı',
     lead: 'Bir nemlendirici iki üç ayda biter. Ino Loyalty yenisini almamış müşterileri gösterir, onlar için kampanya hazırlamanızı sağlar.',
     topics: [
@@ -255,7 +255,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Moda ve tekstil',
     short: 'Sezonlar, iadeler, mağaza ve internet bir arada',
     title: 'Moda ve tekstil markaları için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile moda perakendesi için sadakat programı: iadede yeniden hesaplanan puan, üst kademeye erken indirim, sezona göre kampanya, mağaza ve internette tek bakiye.',
+    description: 'Ino Loyalty ile moda perakendesi için sadakat programı: iadede yeniden hesaplanan puan, üst kademeye erken indirim, mağaza ve internette tek bakiye.',
     h1: 'Moda ve tekstil markaları için sadakat programı',
     lead: 'Modada iade çoktur. Müşteri aldığı üç üründen birini geri gönderdiğinde Ino Loyalty puanı ve indirimi elinde kalan iki ürüne göre yeniden hesaplar.',
     topics: [
@@ -278,7 +278,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Spor kulüpleri',
     short: 'Taraftar mağazası, maç günü, kombine sahipleri',
     title: 'Spor kulüpleri için taraftar sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile spor kulübü sadakat programı: stat mağazası, internet mağazası ve bilet satışı tek taraftar hesabında, maç gününe özel kampanyalar, kombine sahiplerine özel haklar.',
+    description: 'Ino Loyalty ile spor kulübü sadakat programı: stat mağazası, internet mağazası ve bilet satışı tek taraftar hesabında. Maç gününe özel kampanyalar.',
     h1: 'Spor kulüpleri için taraftar sadakat programı',
     lead: 'Bir taraftar aynı ay içinde bilet, statta atkı, internetten forma alabilir. Ino Loyalty ile üçü de tek taraftar hesabına işlenebilir.',
     topics: [
@@ -301,7 +301,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Alışveriş merkezleri',
     short: 'Bütün mağazalarda geçen tek üyelik',
     title: 'Alışveriş merkezleri için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile AVM sadakat programı: bütün mağazalarda tek üyelik, mobil uygulamanızdan gönderilen alışverişler, mağazaya göre kampanya ve davetle girilen kademeler.',
+    description: 'Ino Loyalty ile AVM sadakat programı: bütün mağazalarda tek üyelik, mobil uygulamadan gönderilen alışverişler ve mağazaya göre kampanya.',
     h1: 'Alışveriş merkezleri için sadakat programı',
     lead: 'Satış kiracının kasasında yapıldığı için AVM çoğu zaman ziyaretçisinin ne aldığını göremez. Bu yüzden Ino Loyalty kurulumunda önce alışveriş bilgisinin programa nasıl geleceğini belirleriz.',
     topics: [
@@ -347,7 +347,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Ev ve mobilya',
     short: 'Büyük sepetler, seyrek alışveriş',
     title: 'Ev ve mobilya mağazaları için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile ev ve mobilya sadakat programı: puanın sepetin ne kadarını ödeyeceğini belirleyin, büyük alışverişten sonra müşteriye ulaşın, kısmi iadeyi doğru hesaplayın.',
+    description: 'Ino Loyalty ile ev ve mobilya sadakat programı: puanın sepetin ne kadarını ödeyeceğini belirleyin, kısmi iadede puanı doğru hesaplayın.',
     h1: 'Ev ve mobilya mağazaları için sadakat programı',
     lead: 'Koltuk yıllarca kullanılır ama arada perde, lamba ve halı alınır. Ino Loyalty büyük alışverişten sonraki aylarda bu müşterilere ulaşmanızı sağlar.',
     topics: [
@@ -370,7 +370,7 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Elektronik',
     short: 'Aksesuar satışı, düşük kârlı ürünler, bütçe',
     title: 'Elektronik mağazaları için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile elektronik perakendesi için sadakat programı: düşük kârlı ürünleri program dışında tutun, aksesuar satışını artırın, kampanyanın gerçek etkisini ölçün.',
+    description: 'Ino Loyalty ile elektronik perakendesi için sadakat programı: düşük kârlı ürünleri program dışında tutun, aksesuar satışını artırın.',
     h1: 'Elektronik mağazaları için sadakat programı',
     lead: 'Telefon ve bilgisayarda kâr düşük olduğu için her ürüne aynı puanı vermek pahalıya gelir. Ino Loyalty\'de hangi ürünün ne kadar puan kazandıracağını seçersiniz.',
     topics: [

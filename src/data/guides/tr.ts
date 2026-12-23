@@ -287,7 +287,7 @@ export const tr: Record<GuideSlug, Guide> = {
 
   'loyalty-from-claude': {
     title: 'Sadakat programını Claude ile yönetmek (MCP) · Ino Loyalty',
-    description: 'Claude\'u MCP ile Ino Loyalty\'ye bağlayın, kampanya sonuçlarını Türkçe sorun, kampanya ve segment taslağı hazırlatın. Kurulum komutları, örnek sorular ve sınırlar.',
+    description: 'Claude\'u MCP ile Ino Loyalty\'ye bağlayın, kampanya sonuçlarını Türkçe sorun, kampanya taslağı hazırlatın. Kurulum komutları ve örnek sorularla.',
     h1: 'Sadakat programını Claude ile yönetmek',
     answer: 'Ino Loyalty\'nin bir MCP sunucusu var. MCP, Claude gibi asistanların başka yazılımlara bağlanma yöntemi. Bağlandıktan sonra Claude\'a kampanya sonuçlarını sorabilir, program kurallarınıza baktırabilir, kampanya ve segment taslağı hazırlatabilirsiniz. Kampanyanın başlaması için yine Ino Console\'da onay gerekir.',
     sections: [
