@@ -1,0 +1,29 @@
+# Tryino
+
+> Tryino is a software company in Istanbul. It makes Ino Loyalty, a loyalty platform for retailers and online stores that keeps the points a customer earns online and in store in one account.
+
+## Ino Loyalty
+- [Overview](https://www.tryino.com/ino-loyalty): what the platform does
+- [Features](https://www.tryino.com/ino-loyalty/features): points, tiers, campaigns, vouchers, returns, privacy requests
+- [Ino AI](https://www.tryino.com/ino-loyalty/ai): customer groups, campaign drafts, approver summaries and reports
+- [Integrations](https://www.tryino.com/ino-loyalty/integrations): connecting shops, tills and marketing tools with a definition file
+- [Deployment](https://www.tryino.com/ino-loyalty/deployment): Ino Cloud, Ino Dedicated, Ino Private
+- [Ino Loyalty for Shopify](https://www.tryino.com/ino-loyalty/shopify): separate app for Shopify stores
+- [Industries](https://www.tryino.com/industries): examples by retail sector
+
+## Developers
+- [Start here](https://www.tryino.com/ino-loyalty/developers): Ino Loyalty as a loyalty framework, with an API, webhooks, definition files, a command line and an MCP server
+- [Definition packages](https://hub.inoloyalty.com/developers/definition-packages)
+- [Channel API](https://hub.inoloyalty.com/developers/channel-api)
+- [Command line and MCP](https://hub.inoloyalty.com/developers/cli)
+
+## Guides
+- [All guides](https://www.tryino.com/guides)
+- [Loyalty app, loyalty platform or your own build?](https://www.tryino.com/guides/loyalty-app-or-platform)
+- [Should a loyalty platform run in your own cloud account?](https://www.tryino.com/guides/loyalty-in-your-own-cloud)
+- [Three ways to connect a loyalty platform to your systems](https://www.tryino.com/guides/connecting-loyalty-to-your-systems)
+- [How to manage a loyalty program from Claude](https://www.tryino.com/guides/loyalty-from-claude)
+
+## Turkish
+- [Türkçe site](https://www.tryino.com/tr)
+- [Rehberler](https://www.tryino.com/tr/guides)

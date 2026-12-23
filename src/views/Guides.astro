@@ -1,0 +1,78 @@
+---
+// Guides overview.
+import Base from '../layouts/Base.astro';
+import EndCta from '../components/EndCta.astro';
+import {guides, guideSlugs} from '../data/guides';
+import {guideHref, href, t, type Lang} from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const {lang} = Astro.props;
+const copy = {
+  en: {
+    title: 'Loyalty program guides for retail and e-commerce · Tryino',
+    description: 'Practical guides on loyalty program cost, points on returned items, one balance for stores and online, choosing a loyalty platform and AI campaigns. From the makers of Ino Loyalty.',
+    h1: 'Loyalty program guides',
+    lead: 'We wrote these for people who are setting up or running a loyalty program. Each one answers a single question with an example, and shows how it works in Ino Loyalty.',
+    endTitle: 'Is your question missing?',
+    endText: 'Write to us. If it is something other companies would ask too, we will add a guide for it.',
+  },
+  tr: {
+    title: 'Sadakat programı rehberleri · Tryino',
+    description: 'Sadakat programının maliyeti, iadede puan, mağaza ve e-ticarette ortak puan, platform seçimi ve yapay zekâ ile kampanya üzerine rehberler. Ino Loyalty ekibinden.',
+    h1: 'Sadakat programı rehberleri',
+    lead: 'Sadakat programı kuran ya da yöneten kişiler için yazdık. Her rehber tek bir soruyu örnekle yanıtlıyor ve Ino Loyalty\'de nasıl yapıldığını gösteriyor.',
+    endTitle: 'Aradığınız soru burada yok mu?',
+    endText: 'Bize yazın. Başka firmaların da sorabileceği bir konuysa onun için de bir rehber hazırlarız.',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={copy.title} description={copy.description} crumbs={[['Tryino', href(lang, 'home')], [t(lang).nav.guides, href(lang, 'guides')]]}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+    </div>
+  </section>
+  <section class="container list">
+    {guideSlugs.map((s) => (
+      <a href={guideHref(lang, s)}>
+        <h2>{guides[lang][s].h1}</h2>
+        <p>{guides[lang][s].description}</p>
+      </a>
+    ))}
+  </section>
+  <EndCta lang={lang} title={copy.endTitle} text={copy.endText} />
+</Base>
+
+<style>
+  .list {
+    padding-top: 40px;
+    padding-bottom: 88px;
+  }
+  .list a {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px 48px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line-2);
+    text-decoration: none;
+  }
+  .list h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .list a:hover h2 {
+    color: var(--accent);
+  }
+  .list p {
+    color: var(--ink-2);
+  }
+  @media (max-width: 760px) {
+    .list a {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

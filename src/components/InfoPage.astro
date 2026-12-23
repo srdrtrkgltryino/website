@@ -1,14 +1,14 @@
 ---
 // A content page assembled from blocks: hero, card grids, numbered steps, a split section with a list, FAQ and a
-// closing call to action. Used by About, CRM implementation, BrowserPing and the hidden pricing page.
+// closing call to action. Used by About, CRM implementation and the hidden pricing page.
 import Base from '../layouts/Base.astro';
 import type {Lang} from '../i18n';
 
 type Cta = {label: string; href: string};
 export type Block =
-  | {type: 'cards'; eyebrow?: string; title: string; text?: string; cols?: 2 | 3 | 4; items: {title: string; text: string; tag?: string}[]; tone?: 'light' | 'dark'}
-  | {type: 'steps'; eyebrow?: string; title: string; text?: string; items: {title: string; text: string}[]}
-  | {type: 'split'; eyebrow?: string; title: string; text: string; list: string[]; cta?: Cta; aside: {title: string; lines: string[]}}
+  | {type: 'cards'; title: string; text?: string; cols?: 2 | 3 | 4; items: {title: string; text: string}[]; tone?: 'light' | 'dark'}
+  | {type: 'steps'; title: string; text?: string; items: {title: string; text: string}[]}
+  | {type: 'split'; title: string; text: string; list: string[]; cta?: Cta; aside: {title: string; lines: string[]}}
   | {type: 'faq'; title: string; items: {q: string; a: string}[]}
   | {type: 'cta'; title: string; text: string; cta: Cta; secondary?: Cta};
 
@@ -17,7 +17,7 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  hero: {pill: string; h1: [string, string]; lead: string; cta?: Cta; secondary?: Cta; dark?: boolean; badge?: string};
+  hero: {h1: [string, string]; lead: string; cta?: Cta; secondary?: Cta; dark?: boolean; badge?: string};
   blocks: Block[];
 }
 const {lang, title, description, noindex, hero, blocks} = Astro.props;
@@ -25,11 +25,8 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
 
 <Base lang={lang} title={title} description={description} noindex={noindex}>
   <section class:list={['i-hero', {dark: hero.dark}]}>
-    <div class="glow blue" style="width:600px;height:600px;left:-220px;top:-260px" aria-hidden="true"></div>
-    <div class="glow indigo" style="width:640px;height:640px;right:-260px;top:-180px" aria-hidden="true"></div>
     <div class="container i-head">
-      <span class:list={['pill', {'on-dark': hero.dark}]} data-reveal><span class="dot"></span>{hero.pill}</span>
-      <h1 data-reveal>{hero.h1[0]} <span class="grad-text">{hero.h1[1]}</span></h1>
+      <h1 data-reveal>{hero.h1[0]} {hero.h1[1]}</h1>
       <p class="lead" data-reveal>{hero.lead}</p>
       {(hero.cta || hero.secondary) && (
         <div class="i-ctas" data-reveal>
@@ -47,15 +44,12 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
         <section class:list={['section', 'i-cards', {dark: b.tone === 'dark', alt: bi % 2 === 1 && b.tone !== 'dark'}]}>
           <div class="container">
             <div class="section-head">
-              {b.eyebrow && <span class:list={['pill', {'on-dark': b.tone === 'dark'}]}><span class="dot"></span>{b.eyebrow}</span>}
               <h2>{b.title}</h2>
               {b.text && <p class="lead">{b.text}</p>}
             </div>
             <div class="grid" style={`--cols:${b.cols ?? 3}`}>
               {b.items.map((it, i) => (
                 <article class="card" data-reveal>
-                  <span class="ix" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  {it.tag && <span class="tag">{it.tag}</span>}
                   <h3>{it.title}</h3>
                   <p>{it.text}</p>
                 </article>
@@ -69,7 +63,6 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
         <section class:list={['section', 'i-steps', {alt: bi % 2 === 1}]}>
           <div class="container">
             <div class="section-head">
-              {b.eyebrow && <span class="pill"><span class="dot"></span>{b.eyebrow}</span>}
               <h2>{b.title}</h2>
               {b.text && <p class="lead">{b.text}</p>}
             </div>
@@ -90,7 +83,6 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
         <section class:list={['section', 'i-split', {alt: bi % 2 === 1}]}>
           <div class="container split">
             <div class="split-text" data-reveal>
-              {b.eyebrow && <span class="pill"><span class="dot"></span>{b.eyebrow}</span>}
               <h2>{b.title}</h2>
               <p class="lead">{b.text}</p>
               <ul>{b.list.map((l) => <li>{l}</li>)}</ul>
@@ -98,11 +90,8 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
             </div>
             <div class="split-aside" data-reveal>
               <p class="aside-title">{b.aside.title}</p>
-              {b.aside.lines.map((l, i) => (
-                <div class="aside-line" style={`--d:${i * 0.08}s`}>
-                  <span class="px" aria-hidden="true"></span>
-                  {l}
-                </div>
+              {b.aside.lines.map((l) => (
+                <p class="aside-line">{l}</p>
               ))}
             </div>
           </div>
@@ -206,21 +195,6 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
     transform: translateY(-3px);
     box-shadow: var(--shadow);
   }
-  .ix {
-    font: 650 14px/1 var(--font-display);
-    color: var(--indigo);
-    letter-spacing: 0.04em;
-  }
-  .tag {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--bg-2);
-    font: 600 12px/1 var(--font-text);
-    color: var(--ink-2);
-  }
   .i-cards p {
     color: var(--ink-2);
     font-size: 16px;
@@ -240,9 +214,6 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
     box-shadow: none;
-  }
-  .i-cards.dark .ix {
-    color: #8fb7ff;
   }
   .i-steps ol {
     list-style: none;
@@ -269,7 +240,7 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: var(--grad);
+    background: var(--accent);
     color: #fff;
     font: 650 18px/1 var(--font-display);
   }
@@ -308,40 +279,23 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
     width: 16px;
     height: 16px;
     border-radius: 5px;
-    background: var(--grad);
+    background: var(--accent);
   }
   .split-aside {
-    display: grid;
-    gap: 10px;
-    padding: 28px;
-    border-radius: var(--r-xl);
-    background: var(--grad-navy);
-    color: #dbe6f3;
-    box-shadow: var(--shadow-lg);
+    padding: 28px 32px;
+    border-radius: var(--r);
+    background: #fff;
+    border: 1px solid var(--line-2);
   }
   .aside-title {
-    font: 600 12px/1 var(--font-text);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8fb7ff;
-    margin-bottom: 6px;
+    padding-bottom: 14px;
+    font: 600 21px/1.3 var(--font-display);
+    color: var(--ink);
   }
   .aside-line {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 15.5px;
-  }
-  .px {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: linear-gradient(135deg, #5fd0ff, #a79bff);
+    padding: 13px 0;
+    border-top: 1px solid var(--line-2);
+    color: var(--ink-2);
   }
   .narrow {
     max-width: 820px;
@@ -391,7 +345,7 @@ const {lang, title, description, noindex, hero, blocks} = Astro.props;
     text-align: center;
     padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
     border-radius: var(--r-xl);
-    background: radial-gradient(120% 120% at 100% 0%, #4f46e5 0%, #1a2f6b 40%, var(--navy) 75%);
+    background: var(--navy);
   }
   .end-card h2 {
     color: #fff;

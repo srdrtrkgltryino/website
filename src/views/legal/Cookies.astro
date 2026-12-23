@@ -13,7 +13,6 @@ const settings = (label: string) => `<button class="btn btn-primary btn-sm" type
 const en: {title: string; description: string; eyebrow: string; h1: string; intro: string; sections: Section[]} = {
   title: 'Cookie policy · Tryino',
   description: 'The cookies and browser storage tryino.com uses, and how to change your choice.',
-  eyebrow: 'Legal',
   h1: 'Cookie policy',
   intro: 'tryino.com keeps browser storage to a minimum. Analytics runs only if you allow it, and the site loads no advertising or social media trackers.',
   sections: [
@@ -29,7 +28,7 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
         <thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead>
         <tbody>
           <tr><td><code>tryino-consent</code></td><td>Necessary · local storage</td><td>Remembers your cookie choice so we don't ask on every page.</td><td>Until you clear it</td></tr>
-          <tr><td><code>tryino-visitor</code></td><td>Functional · local storage, only after you start a visitor profile</td><td>Keeps your XP, points, badges and coupon. Never sent to us.</td><td>Until you reset the profile or clear site data</td></tr>
+          <tr><td><code>tryino-visitor</code></td><td>Functional · local storage, only if you used our former visitor program</td><td>Left over from that program. The site no longer reads or writes it, and it is never sent to us.</td><td>Until you clear site data</td></tr>
           <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Analytics · cookie, only with your consent</td><td>Google Analytics: counts visits and pages anonymously so we can improve the site.</td><td>Up to 2 years</td></tr>
         </tbody></table></div>
       <p>Fonts, images and the product video are served from tryino.com itself, so watching or reading does not contact other companies.</p>`,
@@ -56,7 +55,6 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
 const tr: typeof en = {
   title: 'Çerez politikası · Tryino',
   description: 'tryino.com\'un kullandığı çerezler ve tarayıcı depolaması, seçiminizi nasıl değiştireceğiniz.',
-  eyebrow: 'Yasal',
   h1: 'Çerez politikası',
   intro: 'tryino.com tarayıcı depolamasını en aza indirir. Analiz yalnızca izin verirseniz çalışır; site reklam ya da sosyal medya izleyicisi yüklemez.',
   sections: [
@@ -72,7 +70,7 @@ const tr: typeof en = {
         <thead><tr><th>Ad</th><th>Tür</th><th>Amaç</th><th>Süre</th></tr></thead>
         <tbody>
           <tr><td><code>tryino-consent</code></td><td>Zorunlu · yerel depolama</td><td>Çerez seçiminizi hatırlar; her sayfada yeniden sormayız.</td><td>Siz silene kadar</td></tr>
-          <tr><td><code>tryino-visitor</code></td><td>İşlevsel · yerel depolama, yalnızca ziyaretçi profili başlatırsanız</td><td>XP, puan, rozet ve kuponunuzu tutar. Bize hiç gönderilmez.</td><td>Profili sıfırlayana ya da site verilerini silene kadar</td></tr>
+          <tr><td><code>tryino-visitor</code></td><td>İşlevsel · yerel depolama, yalnızca eski ziyaretçi programını kullandıysanız</td><td>O programdan kalan kayıt. Site artık okumaz ve yazmaz, bize de gönderilmez.</td><td>Site verilerini silene kadar</td></tr>
           <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Analiz · çerez, yalnızca izninizle</td><td>Google Analytics: ziyaret ve sayfaları anonim sayar, siteyi geliştirmemize yardım eder.</td><td>En çok 2 yıl</td></tr>
         </tbody></table></div>
       <p>Yazı tipleri, görseller ve ürün videosu doğrudan tryino.com'dan sunulur; izlemek ya da okumak başka şirketlerle bağlantı kurmaz.</p>`,
@@ -102,4 +100,4 @@ const related = [
 ];
 ---
 
-<LegalDoc lang={lang} {...c} related={related} />
+<LegalDoc lang={lang} {...c} related={related} updated="2026-12-23" />

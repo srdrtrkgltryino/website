@@ -9,9 +9,9 @@ const {lang} = Astro.props;
 const {nav: n, footer: f} = t(lang);
 const year = new Date().getFullYear();
 const columns = [
-  {title: f.product, links: [['ino', n.inoOverview], ['features', n.features], ['ai', n.ai], ['integrations', n.integrations], ['shopify', n.shopify], ['developers', n.developers]]},
-  {title: f.services, links: [['crm', n.crm], ['browserping', n.browserping]]},
-  {title: f.company, links: [['about', n.about], ['contact', n.contact], ['support', n.support]]},
+  {title: f.product, links: [['ino', n.inoOverview], ['features', n.features], ['ai', n.ai], ['integrations', n.integrations], ['deployment', n.deployment], ['shopify', n.shopify], ['developers', n.developers], ['industries', n.industries]]},
+  {title: f.services, links: [['crm', n.crm]]},
+  {title: f.company, links: [['about', n.about], ['guides', n.guides], ['contact', n.contact], ['support', n.support]]},
   {title: f.legal, links: [['privacy', f.privacy], ['cookies', f.cookies], ['terms', f.terms]]},
 ] as const;
 ---
@@ -23,7 +23,7 @@ const columns = [
         <img src="/brand/tryino-logo-horizontal-dark.svg" alt="Tryino" width="132" height="31" />
         <p>{f.tagline}</p>
         <a class="mail" href={`mailto:${company.infoEmail}`}>{company.infoEmail}</a>
-        <a class="social" href={company.linkedin} target="_blank" rel="noopener" data-ext="linkedin" aria-label="Tryino on LinkedIn">
+        <a class="social" href={company.linkedin} target="_blank" rel="noopener" aria-label="Tryino on LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76v5.59h-4v-4.96c0-1.18-.02-2.7-1.7-2.7-1.7 0-1.96 1.28-1.96 2.61v5.05H10z"/></svg>
           LinkedIn
         </a>
@@ -69,16 +69,6 @@ const columns = [
     color: #b9c6d9;
     padding: 80px 0 32px;
     overflow: hidden;
-  }
-  .site-footer::before {
-    content: '';
-    position: absolute;
-    width: 700px;
-    height: 700px;
-    right: -260px;
-    top: -380px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.35), transparent 65%);
   }
   .top {
     position: relative;

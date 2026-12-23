@@ -62,8 +62,6 @@ export async function onRequestPost({request, env}) {
     phone: clean(b.phone, 40),
     topic: clean(b.topic, 120),
     message: clean(b.message, 3000),
-    coupon: /^INO(POC|3M)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(clean(b.coupon, 24).toUpperCase()) ? clean(b.coupon, 24).toUpperCase() : '',
-    linkedin: clean(b.linkedin, 200),
     slotLabel: clean(b.slotLabel, 120),
   };
   if (!d.name || !d.company || !EMAIL_RE.test(d.email)) return json(400, {error: 'name, company and a valid email are required'});
@@ -77,8 +75,6 @@ export async function onRequestPost({request, env}) {
     `Telefon: ${d.phone || '-'}`,
     `Konu: ${d.topic || '-'}`,
     `Tercih edilen zaman: ${d.slotLabel ? `${d.slotLabel} (Türkiye saati)` : 'belirtilmedi'}`,
-    `Ücretsiz POC kodu: ${d.coupon || '-'}`,
-    `LinkedIn: ${d.linkedin || '-'}`,
     `Site dili: ${d.lang.toUpperCase()}`,
     '',
     d.message ? `Mesaj:\n${d.message}` : 'Mesaj: -',

@@ -1,9 +1,8 @@
 ---
-// Terms of use for tryino.com, including the rules of the visitor program and its free POC code.
+// Terms of use for tryino.com.
 import LegalDoc, {type Section} from '../../components/LegalDoc.astro';
 import {company as co} from '../../data/company';
 import {href, type Lang} from '../../i18n';
-import {COUPON} from '../../lib/visitor';
 
 interface Props {
   lang: Lang;
@@ -12,8 +11,7 @@ const {lang} = Astro.props;
 
 const en: {title: string; description: string; eyebrow: string; h1: string; intro: string; sections: Section[]} = {
   title: 'Terms of use · Tryino',
-  description: 'The terms for using tryino.com, the visitor program and its free Ino Loyalty POC.',
-  eyebrow: 'Legal',
+  description: 'The terms for using tryino.com.',
   h1: 'Terms of use',
   intro: `These terms apply to your use of tryino.com, run by ${co.legalName}. By using the site you accept them. The Ino Loyalty service and our consulting services are governed by separate written agreements.`,
   sections: [
@@ -39,14 +37,8 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
     },
     {
       id: 'program',
-      title: 'Visitor program and free POC',
-      html: `<ul>
-        <li>The visitor program (XP, levels, points, badges, the Points Rush game) is a free demonstration. It runs in your browser; points have no cash value and cannot be transferred or exchanged for anything other than the reward shown.</li>
-        <li>The code unlocks a free 30-day proof of concept (POC) of Ino Loyalty for companies that are not yet customers: one sandbox, one connected channel, a starter program and a closing report, as described on the Points Rush page. It does not include custom development or more than one channel. It is valid for ${COUPON.days} days from unlocking, once per company. The start date is agreed after the demo.</li>
-        <li>To unlock the code you need the required level and points and to follow Tryino's LinkedIn page; we check this, and the other LinkedIn steps, using the LinkedIn profile you share when you request a demo.</li>
-        <li>Share the code when you request a demo or proposal. A code that was obtained by tampering with the site or the game, or that does not match our format, is not valid.</li>
-        <li>We may change or end the program at any time; codes already unlocked stay valid until their expiry date.</li>
-      </ul>`,
+      title: 'Former visitor program',
+      html: `<p>The visitor program that used to be on this site has ended. A free POC code unlocked while it was running stays valid until its expiry date; send it to <a href="mailto:${co.infoEmail}">${co.infoEmail}</a>.</p>`,
     },
     {
       id: 'links',
@@ -73,8 +65,7 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
 
 const tr: typeof en = {
   title: 'Kullanım koşulları · Tryino',
-  description: 'tryino.com\'un, ziyaretçi programının ve ücretsiz Ino Loyalty POC\'sinin kullanım koşulları.',
-  eyebrow: 'Yasal',
+  description: 'tryino.com\'un kullanım koşulları.',
   h1: 'Kullanım koşulları',
   intro: `Bu koşullar ${co.legalName} tarafından işletilen tryino.com'un kullanımına uygulanır. Siteyi kullanarak koşulları kabul etmiş olursunuz. Ino Loyalty hizmeti ve danışmanlık hizmetlerimiz ayrı yazılı sözleşmelere tabidir.`,
   sections: [
@@ -100,14 +91,8 @@ const tr: typeof en = {
     },
     {
       id: 'program',
-      title: 'Ziyaretçi programı ve ücretsiz POC',
-      html: `<ul>
-        <li>Ziyaretçi programı (XP, seviyeler, puan, rozetler, Puan Yağmuru oyunu) ücretsiz bir tanıtımdır. Tarayıcınızda çalışır; puanların nakit değeri yoktur, devredilemez ve gösterilen ödül dışında bir şeye çevrilemez.</li>
-        <li>Kod, henüz müşterimiz olmayan şirketler için Ino Loyalty'nin ücretsiz 30 günlük kavram kanıtını (POC) açar: bir sandbox, bir bağlı kanal, başlangıç programı ve kapanış raporu; ayrıntılar Puan Yağmuru sayfasında. Özel geliştirme ve birden fazla kanal dahil değildir. Açıldığı tarihten itibaren ${COUPON.days} gün, şirket başına bir kez geçerlidir. Başlangıç tarihi demodan sonra birlikte belirlenir.</li>
-        <li>Kodu açmak için gerekli seviye ve puana ulaşmanız ve Tryino'nun LinkedIn sayfasını takip etmeniz gerekir; bunu ve diğer LinkedIn adımlarını demo isterken paylaştığınız LinkedIn profilinden kontrol ederiz.</li>
-        <li>Demo ya da teklif isterken kodu paylaşın. Siteye ya da oyuna müdahale edilerek elde edilen veya biçimimize uymayan kodlar geçersizdir.</li>
-        <li>Programı dilediğimiz zaman değiştirebilir ya da sona erdirebiliriz; açılmış kodlar son geçerlilik tarihine kadar geçerli kalır.</li>
-      </ul>`,
+      title: 'Sona eren ziyaretçi programı',
+      html: `<p>Bu sitede daha önce yer alan ziyaretçi programı sona erdi. Program sürerken açılmış ücretsiz POC kodları son geçerlilik tarihine kadar geçerlidir; kodunuzu <a href="mailto:${co.infoEmail}">${co.infoEmail}</a> adresine gönderebilirsiniz.</p>`,
     },
     {
       id: 'links',
@@ -135,8 +120,7 @@ const c = lang === 'tr' ? tr : en;
 const related = [
   {label: lang === 'tr' ? 'Gizlilik politikası' : 'Privacy policy', href: href(lang, 'privacy')},
   {label: lang === 'tr' ? 'Çerez politikası' : 'Cookie policy', href: href(lang, 'cookies')},
-  {label: lang === 'tr' ? 'Puan Yağmuru' : 'Points Rush', href: href(lang, 'play')},
 ];
 ---
 
-<LegalDoc lang={lang} {...c} related={related} />
+<LegalDoc lang={lang} {...c} related={related} updated="2026-12-23" />

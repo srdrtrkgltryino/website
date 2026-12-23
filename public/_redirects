@@ -1,10 +1,6 @@
 # Old site URLs (Cloudflare Pages). .html → clean URLs is handled by Pages itself.
 /products/ino-loyalty.html /ino-loyalty 301
 /products/ino-loyalty /ino-loyalty 301
-/products/browserping-web-push.html /products/browserping 301
-/products/browserping-web-push /products/browserping 301
-/products/browserping-in-page-banner.html /products/browserping 301
-/products/browserping-in-page-banner /products/browserping 301
 /solutions/sales.html /services/crm-implementation 301
 /solutions/customer-insights.html /services/crm-implementation 301
 /solutions/customer-service.html /services/crm-implementation 301
@@ -15,3 +11,23 @@
 /ino-loyalty/developers/api https://hub.inoloyalty.com/developers/api-reference 301
 /tr/ino-loyalty/developers/api https://hub.inoloyalty.com/developers/api-reference 301
 /developers/openapi/ino-loyalty-v1.yaml https://hub.inoloyalty.com/developers/openapi/ino-loyalty-v1.yaml 301
+
+# The visitor program and its game were removed (2026-12); shared links land on the product page.
+/play /ino-loyalty 301
+/play/* /ino-loyalty 301
+/tr/play /tr/ino-loyalty 301
+/tr/play/* /tr/ino-loyalty 301
+
+# BrowserPing is no longer on the site (2026-12); old addresses land on the CRM page.
+/products/browserping /services/crm-implementation 301
+/products/browserping.html /services/crm-implementation 301
+/products/browserping-web-push /services/crm-implementation 301
+/products/browserping-web-push.html /services/crm-implementation 301
+/products/browserping-in-page-banner /services/crm-implementation 301
+/products/browserping-in-page-banner.html /services/crm-implementation 301
+/tr/products/browserping /tr/services/crm-implementation 301
+/tr/products/browserping.html /tr/services/crm-implementation 301
+/tr/products/browserping-web-push /tr/services/crm-implementation 301
+/tr/products/browserping-web-push.html /tr/services/crm-implementation 301
+/tr/products/browserping-in-page-banner /tr/services/crm-implementation 301
+/tr/products/browserping-in-page-banner.html /tr/services/crm-implementation 301

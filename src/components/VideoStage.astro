@@ -10,8 +10,8 @@ interface Props {
 const {lang, dark = false} = Astro.props;
 const v = lang === 'tr' ? 'tr' : 'en';
 const c = {
-  en: {watch: 'Watch the 1-minute tour', close: 'Close video'},
-  tr: {watch: '1 dakikalık turu izleyin', close: 'Videoyu kapat'},
+  en: {watch: 'Watch the tour', close: 'Close video'},
+  tr: {watch: 'Turu izleyin', close: 'Videoyu kapat'},
 }[lang];
 ---
 
@@ -59,11 +59,6 @@ const c = {
       if (e.target === dialog) close();
     });
     dialog.addEventListener('cancel', () => video.pause());
-    // Visitor program quest: counts once half of the tour has been watched.
-    video.addEventListener('timeupdate', () => {
-      if (video.duration && video.currentTime > video.duration / 2)
-        document.dispatchEvent(new CustomEvent('visitor:track', {detail: 'video'}));
-    });
   });
 </script>
 
@@ -112,7 +107,7 @@ const c = {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--grad);
+    background: var(--accent);
     position: relative;
   }
   .play-icon::after {

@@ -12,11 +12,10 @@ const {lang} = Astro.props;
 
 const copy = {
   en: {
-    title: 'Ino Loyalty for developers — API, webhooks and event catalog',
-    description: 'Real-time channel API with signed requests, Standard Webhooks with retries, an event catalog, async jobs and an OpenAPI 3.1 reference for Ino Loyalty.',
-    pill: 'For developers',
-    h1: 'Build on Ino Loyalty',
-    lead: 'A real-time API for your POS, store and apps, signed webhooks for everything that happens, and a full OpenAPI reference. Documented in the open.',
+    title: 'Loyalty framework for developers: API, webhooks and MCP · Ino Loyalty',
+    description: 'Ino Loyalty is a loyalty framework for developers: a real-time API with signed requests, webhooks, definition files, the ino command line and an MCP server for AI assistants.',
+    h1: 'Build on the Ino Loyalty framework',
+    lead: 'Points, tiers, vouchers and campaign rules are ready in the framework. Call the API from your till, shop or app, and receive a webhook when points, tiers or vouchers change. The documentation is public, so you can read it before you have an account.',
     ref: 'Open the API reference',
     quickTitle: 'Your first request in three steps',
     steps: [
@@ -33,21 +32,21 @@ const copy = {
       ['Webhooks', 'Signed events, delivery and retries, and the event catalog.', '/developers/webhooks'],
       ['Asynchronous jobs', 'Bulk operations as jobs, with per-row results.', '/developers/async-jobs'],
       ['POS offline', 'Store and forward when the till loses its connection.', '/developers/offline-pos'],
-      ['The ino command line', 'Set up and check an environment from your terminal.', '/developers/cli'],
+      ['The ino command line', 'Set up and check an environment from your terminal, or connect an AI assistant through MCP.', '/developers/cli'],
+      ['Definition files', 'Connect a shop, a till file or a marketing tool without hosting code.', '/developers/definition-packages'],
     ],
     partnerTitle: 'Building an app for Ino Loyalty customers?',
     partnerText: 'Join the partner program on Ino Hub and publish your app in the marketplace.',
     partnerCta: 'Partner program',
-    helpTitle: 'Need a sandbox or a hand?',
+    helpTitle: 'Test channel and questions',
     helpText: 'We set up a test channel for your team and answer integration questions.',
     helpMail: 'Write to support@tryino.com',
   },
   tr: {
-    title: 'Geliştiriciler için Ino Loyalty — API, webhook\'lar ve olay kataloğu',
-    description: 'İmzalı isteklerle gerçek zamanlı kanal API\'si, yeniden denemeli Standard Webhooks, olay kataloğu, asenkron işler ve Ino Loyalty için OpenAPI 3.1 referansı.',
-    pill: 'Geliştiriciler için',
-    h1: 'Ino Loyalty üzerine geliştirin',
-    lead: 'Kasanız, mağazanız ve uygulamalarınız için gerçek zamanlı bir API, olan her şey için imzalı webhook\'lar ve eksiksiz bir OpenAPI referansı. Herkese açık belgelenmiş.',
+    title: 'Geliştiriciler için sadakat framework\'ü: API, webhook, MCP · Ino Loyalty',
+    description: 'Ino Loyalty geliştiriciler için bir sadakat framework\'üdür: imzalı isteklerle gerçek zamanlı API, webhook\'lar, tanım dosyaları, ino komut satırı ve yapay zekâ asistanları için MCP sunucusu.',
+    h1: 'Ino Loyalty framework\'ü ile geliştirin',
+    lead: 'Puan, kademe, kupon ve kampanya kuralları framework\'te hazır gelir. API\'yi kasanızdan, mağazanızdan ya da uygulamanızdan çağırırsınız. Puan, kademe ya da kupon değiştiğinde webhook alırsınız. Belgeler herkese açık, okumak için hesap gerekmez.',
     ref: 'API referansını açın',
     quickTitle: 'Üç adımda ilk isteğiniz',
     steps: [
@@ -64,12 +63,13 @@ const copy = {
       ['Webhook\'lar', 'İmzalı olaylar, teslim ve yeniden deneme, olay kataloğu.', '/developers/webhooks'],
       ['Asenkron işler', 'Toplu işlemler iş olarak, satır satır sonuçla.', '/developers/async-jobs'],
       ['Çevrimdışı kasa', 'Kasanın bağlantısı kesilince biriktir ve gönder.', '/developers/offline-pos'],
-      ['ino komut satırı', 'Bir ortamı terminalden kurun ve denetleyin.', '/developers/cli'],
+      ['ino komut satırı', 'Ortamı terminalden kurun ve kontrol edin ya da MCP ile bir yapay zekâ asistanı bağlayın.', '/developers/cli'],
+      ['Tanım dosyaları', 'Mağaza, kasa dosyası ya da pazarlama aracını sunucu kurmadan bağlayın.', '/developers/definition-packages'],
     ],
     partnerTitle: 'Ino Loyalty müşterileri için uygulama mı geliştiriyorsunuz?',
     partnerText: 'Ino Hub\'da partner programına katılın, uygulamanızı pazarda yayınlayın.',
     partnerCta: 'Partner programı',
-    helpTitle: 'Test ortamı ya da yardım mı lazım?',
+    helpTitle: 'Test kanalı ve sorular',
     helpText: 'Ekibiniz için bir test kanalı kuruyor, entegrasyon sorularınızı yanıtlıyoruz.',
     helpMail: 'support@tryino.com adresine yazın',
   },
@@ -173,16 +173,13 @@ const tabs = [
 
 <Base lang={lang} title={copy.title} description={copy.description}>
   <section class="d-hero">
-    <div class="glow blue" style="width:640px;height:640px;left:-200px;top:-260px" aria-hidden="true"></div>
-    <div class="glow indigo" style="width:640px;height:640px;right:-240px;top:-200px" aria-hidden="true"></div>
     <div class="container d-hero-grid">
       <div class="d-text">
-        <span class="pill on-dark" data-reveal><img src="/brand/ino-loyalty-symbol-color-on-dark.svg" alt="" width="16" height="16" />{copy.pill}</span>
         <h1 data-reveal>{copy.h1}</h1>
         <p class="lead" data-reveal>{copy.lead}</p>
         <div class="ctas" data-reveal>
           <a class="btn btn-primary" href={`${HUB}/developers`}>{copy.hub} <span class="arrow">→</span></a>
-          <a class="btn btn-glass" href={href(lang, 'apiReference')} target="_blank" rel="noopener" data-ext="page:apiReference">{copy.ref}</a>
+          <a class="btn btn-glass" href={href(lang, 'apiReference')} target="_blank" rel="noopener">{copy.ref}</a>
         </div>
       </div>
       <div class="terminal" data-reveal aria-hidden="true">
@@ -274,7 +271,7 @@ const tabs = [
     position: relative;
     overflow: hidden;
     padding: 150px 0 100px;
-    background: radial-gradient(120% 90% at 85% 10%, #22307a 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    background: var(--navy);
     color: #b9c6d9;
   }
   .d-hero-grid {
@@ -394,7 +391,7 @@ const tabs = [
     border-radius: 10px;
     display: grid;
     place-items: center;
-    background: var(--grad);
+    background: var(--accent);
     color: #fff;
     font: 650 16px/1 var(--font-display);
   }

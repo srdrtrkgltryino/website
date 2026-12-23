@@ -1,0 +1,254 @@
+---
+// One sector page, built from src/data/industries.ts.
+import Base from '../layouts/Base.astro';
+import {industries, industrySlugs, type IndustrySlug} from '../data/industries';
+import {href, industryHref, type Lang} from '../i18n';
+
+interface Props {
+  lang: Lang;
+  slug: IndustrySlug;
+}
+const {lang, slug} = Astro.props;
+const d = industries[lang][slug];
+const copy = {
+  en: {
+    demo: 'Book a demo',
+    product: 'About Ino Loyalty',
+    examples: 'Example campaigns',
+    when: 'When',
+    gets: 'The member gets',
+    exNote: 'You build rules like these in Ino Console, try them on a sample basket and send them for approval.',
+    connect: 'Connecting your systems',
+    connectText: 'Ino Loyalty connects to your store, till and marketing tools with a definition file. You can download definitions from Ino Hub, change them to fit your own systems, or have a new one written from your system’s API documentation. If you prefer to write code, the API is documented there too.',
+    hub: 'Go to Ino Hub',
+    faq: 'Questions',
+    others: 'Other industries',
+  },
+  tr: {
+    demo: 'Demo planlayın',
+    product: 'Ino Loyalty hakkında',
+    examples: 'Örnek kampanyalar',
+    when: 'Durum',
+    gets: 'Üyenin kazandığı',
+    exNote: 'Bu tür kuralları Ino Console\'da kurar, örnek bir sepette dener ve onaya gönderirsiniz.',
+    connect: 'Sistemlerinizi bağlama',
+    connectText: 'Ino Loyalty mağazanıza, kasanıza ve pazarlama araçlarınıza tanım dosyasıyla bağlanır. Tanımları Ino Hub\'dan indirebilir, kendi sisteminize göre değiştirebilir ya da sisteminizin API belgesinden yenisini yazdırabilirsiniz. Kod yazmayı tercih ederseniz API belgeleri de Hub\'da.',
+    hub: 'Ino Hub\'a gidin',
+    faq: 'Sorular',
+    others: 'Diğer sektörler',
+  },
+}[lang];
+---
+
+<Base
+  lang={lang}
+  title={d.title}
+  description={d.description}
+  image="/og/ino-loyalty.png"
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}})),
+  }}
+>
+  <section class="head">
+    <div class="container">
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.lead}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={href(lang, 'demo')}>{copy.demo}</a>
+        <a class="btn btn-ghost" href={href(lang, 'ino')}>{copy.product}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container topics">
+    {d.topics.map(([h, p]) => (
+      <div>
+        <h2>{h}</h2>
+        <p>{p}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="examples">
+    <div class="container">
+      <h2>{copy.examples}</h2>
+      <table>
+        <thead><tr><th scope="col">{copy.when}</th><th scope="col">{copy.gets}</th></tr></thead>
+        <tbody>
+          {d.examples.map(([w, g]) => <tr><td data-label={copy.when}>{w}</td><td data-label={copy.gets}>{g}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="note">{copy.exNote}</p>
+    </div>
+  </section>
+
+  <section class="container two">
+    <div>
+      <h2>{copy.connect}</h2>
+      <p>{copy.connectText}</p>
+      <a class="text-link" href="https://hub.inoloyalty.com" target="_blank" rel="noopener">{copy.hub}</a>
+    </div>
+    <div>
+      <h2>{copy.faq}</h2>
+      {d.faq.map(([q, a]) => (
+        <div class="qa">
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <nav class="container others" aria-label={copy.others}>
+    <h2>{copy.others}</h2>
+    <ul>
+      {industrySlugs.filter((s) => s !== slug).map((s) => <li><a href={industryHref(lang, s)}>{industries[lang][s].name}</a></li>)}
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .head {
+    padding: 160px 0 72px;
+    background: var(--grad-soft);
+  }
+  .head h1 {
+    font-size: clamp(36px, 4.8vw, 58px);
+    max-width: 900px;
+  }
+  .head .lead {
+    margin-top: 20px;
+    max-width: 720px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 64px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .topics h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .topics p {
+    margin-top: 10px;
+    color: var(--ink-2);
+  }
+  .examples {
+    background: #fff;
+    border-block: 1px solid var(--line);
+    padding: 72px 0;
+  }
+  .examples h2,
+  .two h2,
+  .others h2 {
+    font-size: clamp(26px, 2.8vw, 34px);
+  }
+  table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th {
+    padding: 0 24px 12px 0;
+    font: 600 15px/1.3 var(--font-text);
+    color: var(--muted);
+  }
+  td {
+    width: 50%;
+    padding: 20px 24px 20px 0;
+    border-top: 1px solid var(--line-2);
+    vertical-align: top;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  td + td {
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 20px;
+    color: var(--muted);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    padding-top: 80px;
+    padding-bottom: 72px;
+  }
+  .two p {
+    margin-top: 14px;
+    color: var(--ink-2);
+  }
+  .text-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .qa {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .qa h3 {
+    font-size: 19px;
+  }
+  .qa p {
+    margin-top: 8px;
+  }
+  .others {
+    padding-bottom: var(--section);
+  }
+  .others ul {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+  }
+  .others a {
+    color: var(--ink-2);
+    text-underline-offset: 4px;
+  }
+  .others a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 800px) {
+    .topics,
+    .two {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      display: block;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-2);
+    }
+    td {
+      display: block;
+      width: auto;
+      padding: 0 0 10px;
+      border: 0;
+    }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font: 600 14px/1.4 var(--font-text);
+      color: var(--muted);
+    }
+  }
+</style>

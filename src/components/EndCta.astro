@@ -1,0 +1,35 @@
+---
+// Closing call to action.
+import {href, t, type Lang} from '../i18n';
+interface Props {
+  lang: Lang;
+  title: string;
+  text: string;
+}
+const {lang, title, text} = Astro.props;
+---
+
+<section class="end">
+  <div class="container">
+    <h2>{title}</h2>
+    <p class="lead">{text}</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={href(lang, 'demo')}>{t(lang).nav.demo}</a>
+      <a class="btn btn-ghost" href="mailto:info@tryino.com">info@tryino.com</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .end {
+    padding: clamp(72px, 9vw, 112px) 0;
+    background: var(--grad-soft);
+  }
+  .end h2 {
+    font-size: clamp(30px, 3.8vw, 46px);
+  }
+  .lead {
+    margin-top: 16px;
+    max-width: 680px;
+  }
+</style>

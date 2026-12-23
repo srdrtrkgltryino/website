@@ -10,11 +10,13 @@ export const routes = {
   features: '/ino-loyalty/features',
   ai: '/ino-loyalty/ai',
   integrations: '/ino-loyalty/integrations',
+  deployment: '/ino-loyalty/deployment',
   shopify: '/ino-loyalty/shopify',
   developers: '/ino-loyalty/developers',
   apiReference: 'https://hub.inoloyalty.com/developers/api-reference', // on Ino Hub (English only)
+  industries: '/industries',
+  guides: '/guides',
   crm: '/services/crm-implementation',
-  browserping: '/products/browserping',
   about: '/about',
   contact: '/contact',
   demo: '/contact#demo',
@@ -29,7 +31,6 @@ export const routes = {
   cookies: '/cookies',
   terms: '/terms',
   pricing: '/pricing', // hidden: not linked, noindex
-  play: '/play',
 } as const;
 export type RouteKey = keyof typeof routes;
 
@@ -41,11 +42,18 @@ export const href = (lang: Lang, key: RouteKey) => {
   return (path === '/' ? '/tr' : `/tr${path}`) + (hash ? `#${hash}` : '');
 };
 
+/** Localised URL of a sector page (src/data/industries.ts). */
+export const industryHref = (lang: Lang, slug: string) => `${href(lang, 'industries')}/${slug}`;
+
+/** Localised URL of a guide (src/data/guides). */
+export const guideHref = (lang: Lang, slug: string) => `${href(lang, 'guides')}/${slug}`;
+
 /** Page path without `.html`, `/index` or a trailing slash (build output uses `/index.html` and `/tr.html`). */
 export const cleanPath = (pathname: string) => pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 
 /** The same page in the other language. */
 export const switchPath = (lang: Lang, pathname: string) => {
+  if (pathname === '/404') return href(lang === 'en' ? 'tr' : 'en', 'home'); // one file for both languages
   const clean = cleanPath(pathname);
   if (lang === 'tr') return clean.replace(/^\/tr(?=\/|$)/, '') || '/';
   return clean === '/' ? '/tr' : `/tr${clean}`;
@@ -59,23 +67,24 @@ export const ui = {
       inoOverview: 'Overview',
       inoOverviewDesc: 'The loyalty platform for retail and e-commerce',
       features: 'Features',
-      featuresDesc: 'Programs, tiers, campaigns, wallet, privacy',
+      featuresDesc: 'Points, tiers, campaigns, vouchers and returns',
       ai: 'Ino AI',
-      aiDesc: 'Help in every screen, decisions stay yours',
+      aiDesc: 'Customer groups, campaign drafts and reports',
       integrations: 'Integrations',
-      integrationsDesc: 'Shopify, ikas, SAP Commerce Cloud, Akinon',
+      integrationsDesc: 'Connect your systems with a definition file',
+      deployment: 'Deployment',
+      deploymentDesc: 'Our cloud or your own Azure account',
+      guides: 'Guides',
       shopify: 'Shopify app',
       shopifyDesc: 'Ino Loyalty for Shopify, on the Shopify App Store',
       developers: 'For developers',
-      developersDesc: 'Real-time API, webhooks, event catalog',
+      developersDesc: 'The loyalty framework: API, webhooks, definition files',
+      industries: 'Industries',
+      allIndustries: 'All industries',
       services: 'Services',
       crm: 'CRM implementation',
       crmDesc: 'Microsoft Dynamics 365 Sales, Customer Insights, Customer Service',
-      browserping: 'BrowserPing',
-      browserpingDesc: 'Dynamics 365 add-on: web push and in-page banners',
       company: 'Company',
-      profile: 'Open my visitor profile',
-      pts: 'pts',
       about: 'About Tryino',
       contact: 'Contact',
       support: 'Support',
@@ -85,7 +94,7 @@ export const ui = {
       language: 'Language',
     },
     footer: {
-      tagline: 'Loyalty and customer engagement software, and the CRM work around it.',
+      tagline: 'Loyalty platform for retailers and online shops, and Dynamics 365 CRM projects.',
       product: 'Ino Loyalty',
       services: 'Services',
       company: 'Company',
@@ -104,7 +113,7 @@ export const ui = {
       settings: 'Choose',
       save: 'Save choices',
       necessary: 'Necessary',
-      necessaryDesc: 'Language, your cookie choice and the visitor profile you start. Always on.',
+      necessaryDesc: 'Your cookie choice. Always on.',
       analytics: 'Analytics',
       analyticsDesc: 'Google Analytics, to count visits and see which pages help. Off until you allow it.',
       policy: 'Cookie policy',
@@ -117,23 +126,24 @@ export const ui = {
       inoOverview: 'Genel bakış',
       inoOverviewDesc: 'Perakende ve e-ticaret için sadakat platformu',
       features: 'Özellikler',
-      featuresDesc: 'Program, kademe, kampanya, cüzdan, gizlilik',
+      featuresDesc: 'Puan, kademe, kampanya, kupon ve iadeler',
       ai: 'Ino AI',
-      aiDesc: 'Her ekranda yardım, karar sizde',
+      aiDesc: 'Müşteri grupları, kampanya taslakları, raporlar',
       integrations: 'Entegrasyonlar',
-      integrationsDesc: 'Shopify, ikas, SAP Commerce Cloud, Akinon',
+      integrationsDesc: 'Sistemlerinizi tanım dosyasıyla bağlayın',
+      deployment: 'Kurulum',
+      deploymentDesc: 'Bizim bulutumuzda ya da kendi Azure hesabınızda',
+      guides: 'Rehberler',
       shopify: 'Shopify uygulaması',
       shopifyDesc: 'Shopify için Ino Loyalty, Shopify App Store\'da',
       developers: 'Geliştiriciler için',
-      developersDesc: 'Gerçek zamanlı API, webhook\'lar, olay kataloğu',
+      developersDesc: 'Sadakat framework\'ü: API, webhook\'lar, tanım dosyaları',
+      industries: 'Sektörler',
+      allIndustries: 'Bütün sektörler',
       services: 'Hizmetler',
       crm: 'CRM implementasyonu',
       crmDesc: 'Microsoft Dynamics 365 Sales, Customer Insights, Customer Service',
-      browserping: 'BrowserPing',
-      browserpingDesc: 'Dynamics 365 eklentisi: web push ve sayfa içi banner',
       company: 'Şirket',
-      profile: 'Ziyaretçi profilimi aç',
-      pts: 'puan',
       about: 'Tryino hakkında',
       contact: 'İletişim',
       support: 'Destek',
@@ -143,7 +153,7 @@ export const ui = {
       language: 'Dil',
     },
     footer: {
-      tagline: 'Sadakat ve müşteri etkileşimi yazılımı, ve çevresindeki CRM işleri.',
+      tagline: 'Perakende ve e-ticaret için sadakat platformu, Dynamics 365 CRM projeleri.',
       product: 'Ino Loyalty',
       services: 'Hizmetler',
       company: 'Şirket',
@@ -162,7 +172,7 @@ export const ui = {
       settings: 'Seç',
       save: 'Seçimi kaydet',
       necessary: 'Zorunlu',
-      necessaryDesc: 'Dil, çerez tercihiniz ve başlattığınız ziyaretçi profili. Her zaman açık.',
+      necessaryDesc: 'Çerez tercihiniz. Her zaman açık.',
       analytics: 'Analiz',
       analyticsDesc: 'Google Analytics; ziyaretleri saymak ve hangi sayfaların işe yaradığını görmek için. Siz izin verene kadar kapalı.',
       policy: 'Çerez politikası',

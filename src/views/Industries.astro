@@ -1,0 +1,117 @@
+---
+// Industries overview: the sectors Ino Loyalty is used for, each with its own page (src/data/industries.ts).
+import Base from '../layouts/Base.astro';
+import {industries, industrySlugs} from '../data/industries';
+import {href, industryHref, type Lang} from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const {lang} = Astro.props;
+const copy = {
+  en: {
+    title: 'Loyalty platform by retail industry · Tryino',
+    description: 'How Ino Loyalty is set up for grocery, beauty, fashion, sports clubs, shopping malls, cafés and restaurants, home and furniture, and electronics.',
+    h1: 'Retail industries',
+    lead: 'A supermarket and a sports club do not run the same loyalty program. Choose your sector to see the rules, example campaigns and common questions for it in Ino Loyalty.',
+    otherTitle: 'Your sector is not here?',
+    otherText: 'Ino Loyalty can be used by any business that sells to members, such as pet shops, bookshops or opticians. Tell us what you sell and how, and we will go through it together.',
+    cta: 'Contact us',
+  },
+  tr: {
+    title: 'Perakende sektörlerine göre sadakat programı · Tryino',
+    description: 'Ino Loyalty\'nin market, kozmetik, moda, spor kulübü, AVM, kafe ve restoran, ev ve mobilya, elektronik sektörlerinde nasıl kurulduğu.',
+    h1: 'Perakende sektörleri',
+    lead: 'Bir süpermarketle bir spor kulübünün sadakat programı aynı olmaz. Sektörünüzü seçin, Ino Loyalty\'de ona uygun kuralları, örnek kampanyaları ve sık gelen soruları görün.',
+    otherTitle: 'Sektörünüz burada yok mu?',
+    otherText: 'Ino Loyalty üyelerine satış yapan her işletmede kullanılabilir. Evcil hayvan mağazaları, kitapçılar ve optikçiler bunlardan birkaçı. Ne sattığınızı ve nasıl sattığınızı anlatın, birlikte bakalım.',
+    cta: 'Bize yazın',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={copy.title} description={copy.description}>
+  <section class="head">
+    <div class="container">
+      <h1>{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+    </div>
+  </section>
+  <section class="container list">
+    {industrySlugs.map((s) => (
+      <a href={industryHref(lang, s)}>
+        <h2>{industries[lang][s].name}</h2>
+        <p>{industries[lang][s].short}</p>
+      </a>
+    ))}
+  </section>
+  <section class="container other">
+    <div>
+      <h2>{copy.otherTitle}</h2>
+      <p>{copy.otherText}</p>
+    </div>
+    <a class="btn btn-primary" href={href(lang, 'contact')}>{copy.cta}</a>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding: 160px 0 56px;
+    background: var(--grad-soft);
+  }
+  .head h1 {
+    font-size: clamp(38px, 5vw, 60px);
+  }
+  .head .lead {
+    margin-top: 20px;
+    max-width: 720px;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    padding-top: 40px;
+  }
+  .list a {
+    display: grid;
+    gap: 6px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line-2);
+    text-decoration: none;
+  }
+  .list h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  .list a:hover h2 {
+    color: var(--accent);
+  }
+  .list p {
+    color: var(--muted);
+  }
+  .other {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 72px;
+    padding-bottom: var(--section);
+  }
+  .other h2 {
+    font-size: 28px;
+  }
+  .other p {
+    margin-top: 10px;
+    max-width: 680px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 760px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+    .other {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
