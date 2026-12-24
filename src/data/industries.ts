@@ -209,14 +209,14 @@ const tr: Record<IndustrySlug, Industry> = {
     name: 'Market ve süpermarket',
     short: 'Tartılı ürünler, haftalık kampanyalar, hızlı kasa',
     title: 'Market ve süpermarketler için sadakat programı · Ino Loyalty',
-    description: 'Ino Loyalty ile market sadakat programı: kasada puan, kilogramla satılan ürünlerde kampanya ve bağlantı kesilince de süren satış.',
+    description: 'Ino Loyalty ile market sadakat programı: kasada puan, kilogramla satılan ürünlerde kampanya ve bağlantı kesildiğinde de satış.',
     h1: 'Market ve süpermarketler için sadakat programı',
-    lead: 'Market müşterisi sık gelir ve her seferinde az harcar. Bu yüzden puanın kasada doğru hesaplanması gerekir. Ino Loyalty tartılı ürünlerin puanını da hesaplar.',
+    lead: 'Market müşterisi haftada birkaç kez, küçük sepetlerle geliyor. Puanın kasada her seferinde doğru çıkması önemli. Ino Loyalty\'de tartılı ürünlere de puan verebilirsiniz.',
     topics: [
-      ['Kilogram ve litreyle satılan ürünler', 'Manav, kasap ve kuruyemiş satışları kilogramla, süt ve yağ litreyle kaydedilir. 2 kilodan fazla alanlar için kampanya kurabilirsiniz. Müşteri 125 gram iade ederse puanı da o kadar düzeltilir.'],
-      ['Sadakat dışında kalan ürünler', 'Tütün gibi bir ürünü ya da kategorinin tamamını kataloğunuzda işaretlersiniz. Bu ürünler puan kazandırmaz, indirim almaz ve puanla ödenemez.'],
-      ['Kasanın bağlantısı kesildiğinde', 'Satış devam eder. Kasa işlemleri saklar, bağlantı gelince gerçek satış saatiyle gönderir.'],
-      ['Haftalık kampanyalar', 'Her kampanyanın gününü, saatini ve mağazalarını seçersiniz. Aynı haftaya denk gelen kampanyaları takvimde görürsünüz.'],
+      ['Kilogram ve litreyle satılan ürünler', 'Manav, kasap ve kuruyemiş satışlarını kilogramla, süt ve yağı litreyle kaydedebilirsiniz. 2 kilodan fazla alanlar için kampanya kurmanız da mümkün. Müşteri 125 gram iade ettiğinde puanı da o kadar düzeltiliyor.'],
+      ['Sadakat dışında kalan ürünler', 'Tütün gibi bir ürünü ya da kategorinin tamamını kataloğunuzda program dışı olarak işaretleyebilirsiniz. Bu ürünlerde puan, indirim ve puanla ödeme kapalı.'],
+      ['Kasanın bağlantısı kesildiğinde', 'Satışa devam edebilirsiniz. Kasada biriken işlemler, bağlantı geldiğinde gerçek satış saatiyle Ino Loyalty\'ye aktarılıyor.'],
+      ['Haftalık kampanyalar', 'Her kampanya için gün, saat ve mağaza seçebilirsiniz. Aynı haftaya denk gelen kampanyalar takvimde yan yana.'],
     ],
     examples: [
       ['Salı ve çarşamba günü meyve sebzeye 500 TL ve üzeri harcayan üye', 'Bu ürünlerde iki kat puan'],
@@ -224,8 +224,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['30 gündür alışveriş yapmayan üyenin geri gelmesi', 'O sepete 150 ek puan'],
     ],
     faq: [
-      ['Kasa sistemimizi değiştirmemiz gerekir mi?', 'Hayır. Kasa API ile ya da bir tanım dosyasıyla bağlanır. Sisteminiz için hazır tanım yoksa API belgesinden yenisi yazılabilir.'],
-      ['Müşterinin yanında kartı yoksa ne olur?', 'Kasiyer üyeyi cep telefonu numarasıyla bulur. Üye isterse kartını Apple Wallet\'ta da taşır.'],
+      ['Kasa sistemimizi değiştirmemiz gerekir mi?', 'Hayır. Kasanızı API ile ya da bir tanım dosyasıyla bağlayabilirsiniz. Sisteminiz için hazır tanım yoksa API belgesinden yenisini yazdırmanız mümkün.'],
+      ['Müşterinin yanında kartı yoksa ne yapıyoruz?', 'Kasiyer üyeyi cep telefonu numarasıyla bulabilir. İsteyen üye kartını Apple Wallet\'ta da taşıyabilir.'],
     ],
   },
   beauty: {
@@ -234,12 +234,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Kozmetik ve kişisel bakım mağazaları için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile kozmetik mağazaları için sadakat programı: ürünü bitmiş olabilecek müşterileri bulun, markaya göre kampanya kurun.',
     h1: 'Kozmetik ve kişisel bakım mağazaları için sadakat programı',
-    lead: 'Bir nemlendirici iki üç ayda biter. Ino Loyalty yenisini almamış müşterileri gösterir, onlar için kampanya hazırlamanızı sağlar.',
+    lead: 'Bir nemlendirici iki üç ayda bitiyor. Ino Loyalty ile yenisini almamış müşterilerinizi görüp onlar için kampanya hazırlayabilirsiniz.',
     topics: [
-      ['Yeniden alma zamanı gelen müşteriler', 'Son altı ayda cilt bakımı almış ama son 60 günde almamış üyelerden bir segment kurarsınız. Segment kendiliğinden güncellenir ve kampanyada kullanılır.'],
+      ['Yeniden alma zamanı gelen müşteriler', 'Son altı ayda cilt bakımı almış ama son 60 günde almamış üyelerden bir segment kurabilirsiniz. Segmentin listesi kendiliğinden güncelleniyor, kampanyada doğrudan seçebilirsiniz.'],
       ['Marka ve ürün özelliğine göre kampanya', 'Kampanyayı bir markaya, kategoriye ya da kataloğunuzdaki cilt tipi ve ton gibi bir özelliğe bağlayabilirsiniz.'],
-      ['En iyi müşterilerinize özel haklar', 'Her kademenin kendi hakları olur. Örneğin cilt bakımında daha fazla puan ya da üç ayda bir hediye çeki verebilirsiniz.'],
-      ['Alışverişe hediye', 'Belirlediğiniz tutarı geçen sepete deneme ya da seyahat boyu ürün eklersiniz. Kuralı yayından önce örnek bir sepette denersiniz.'],
+      ['En iyi müşterilerinize özel haklar', 'Her kademeye ayrı haklar tanıyabilirsiniz. Cilt bakımında daha fazla puan ya da üç ayda bir hediye çeki bunlara örnek.'],
+      ['Alışverişe hediye', 'Belirlediğiniz tutarı geçen sepete deneme ya da seyahat boyu ürün ekleyebilirsiniz. Kuralı yayından önce örnek bir sepette denemeniz mümkün.'],
     ],
     examples: [
       ['Aynı markadan iki farklı ürün', 'O markadan seyahat boyu ürün hediye'],
@@ -247,8 +247,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Daha önce cilt bakımı alan ama 60 gündür almayan üye', 'Bir sonraki cilt bakımı alışverişinde %15 indirim'],
     ],
     faq: [
-      ['Cilt tipi gibi kendi müşteri bilgilerimizi kullanabilir miyiz?', 'Evet. Üye kaydına kendi alanlarınızı ekler, segment ve kampanyalarda kullanırsınız. Yalnızca müşterinizin paylaşmayı kabul ettiği bilgileri toplayın.'],
-      ['Hem mağazada hem internette çalışır mı?', 'Evet. Üyenin tek puan bakiyesi ve tek kademesi olur. İnternette kazandığı puanı mağazada harcayabilir.'],
+      ['Cilt tipi gibi kendi müşteri bilgilerimizi kullanabilir miyiz?', 'Evet. Üye kaydına kendi alanlarınızı ekleyip segment ve kampanyalarda kullanabilirsiniz. Yalnızca müşterinizin paylaşmayı kabul ettiği bilgileri toplayın.'],
+      ['Hem mağazada hem internette kullanabilir miyiz?', 'Evet. Üyenin iki tarafta da tek puan bakiyesi ve tek kademesi var. İnternette kazandığı puanı mağazada harcayabilir.'],
     ],
   },
   fashion: {
@@ -257,12 +257,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Moda ve tekstil markaları için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile moda perakendesi için sadakat programı: iadede yeniden hesaplanan puan, üst kademeye erken indirim, mağaza ve internette tek bakiye.',
     h1: 'Moda ve tekstil markaları için sadakat programı',
-    lead: 'Modada iade çoktur. Müşteri aldığı üç üründen birini geri gönderdiğinde Ino Loyalty puanı ve indirimi elinde kalan iki ürüne göre yeniden hesaplar.',
+    lead: 'Modada iade çok. Müşteri aldığı üç üründen birini geri gönderdiğinde Ino Loyalty\'de puanı ve indirimi elinde kalan iki ürüne göre düzeltebilirsiniz.',
     topics: [
-      ['Kısmi iade', 'İade edilen üründen kazanılan puan geri alınır, o ürüne harcanan puan geri verilir. Sepet artık kampanya şartını tutmuyorsa indirime ne olacağını önceden siz belirlersiniz.'],
-      ['Sezon kampanyaları', 'Kampanyayı kategoriye, markaya ya da sezon ve renk gibi bir katalog özelliğine göre kurarsınız. Bitiş tarihi gelince kampanya kendiliğinden durur.'],
-      ['Erken indirim', 'İndirimi üst kademeye herkesten birkaç gün önce açabilirsiniz. Bunun için o kademeye ayrı bir kampanya kurulur.'],
-      ['Mağaza ve internet', 'İnternetten alıp mağazada iade eden kişi iki tarafta da aynı üyedir. Bütün alışverişleri tek sayfada görünür.'],
+      ['Kısmi iade', 'İade edilen üründen kazanılan puan geri alınıyor, o ürüne harcanan puan üyenin hesabına dönüyor. Sepet artık kampanya şartını tutmuyorsa indirime ne olacağına önceden siz karar veriyorsunuz.'],
+      ['Sezon kampanyaları', 'Kampanyayı kategoriye, markaya ya da sezon ve renk gibi bir katalog özelliğine göre kurabilirsiniz. Bitiş tarihi geldiğinde ayrıca kapatmanız gerekmiyor.'],
+      ['Erken indirim', 'İndirimi üst kademeye herkesten birkaç gün önce açabilirsiniz. Bunun için o kademeye ayrı bir kampanya kurmanız yeterli.'],
+      ['Mağaza ve internet', 'İnternetten alıp mağazada iade eden kişi iki tarafta da aynı üye. Bütün alışverişlerine tek sayfadan bakabilirsiniz.'],
     ],
     examples: [
       ['Hafta sonu, denim kategorisi, internet ve mağaza', 'Denimde iki kat puan'],
@@ -270,8 +270,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Yeni koleksiyondan aynı sepette üç ürün', 'En ucuz üründe %20 indirim'],
     ],
     faq: [
-      ['Siparişin tamamı iade edilirse puanlar ne olur?', 'Kazanılan puan geri alınır, harcanan puan üyeye geri verilir. İsterseniz puanlar iade süreniz dolana kadar bekletilir ve o zamana kadar harcanamaz.'],
-      ['Birden fazla markamız var, tek programda toplayabilir miyiz?', 'Evet. Kampanyayı bir markayla, mağazayla ya da mağaza grubuyla sınırlarsınız. Üyenin bakiyesi tek kalır.'],
+      ['Siparişin tamamı iade edilirse puanlar ne olur?', 'Kazanılan puan geri alınıyor, harcanan puan üyeye geri veriliyor. İsterseniz yeni kazanılan puanları iade süreniz dolana kadar bekletip harcamaya kapalı tutabilirsiniz.'],
+      ['Birden fazla markamız var, tek programda toplayabilir miyiz?', 'Evet. Kampanyayı bir markayla, mağazayla ya da mağaza grubuyla sınırlayabilirsiniz. Üyenin bakiyesi yine tek.'],
     ],
   },
   'sports-clubs': {
@@ -280,12 +280,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Spor kulüpleri için taraftar sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile spor kulübü sadakat programı: stat mağazası, internet mağazası ve bilet satışı tek taraftar hesabında. Maç gününe özel kampanyalar.',
     h1: 'Spor kulüpleri için taraftar sadakat programı',
-    lead: 'Bir taraftar aynı ay içinde bilet, statta atkı, internetten forma alabilir. Ino Loyalty ile üçü de tek taraftar hesabına işlenebilir.',
+    lead: 'Bir taraftar aynı ay içinde bilet, statta atkı, internetten forma alabilir. Ino Loyalty ile üçünü de tek taraftar hesabında toplayabilirsiniz.',
     topics: [
-      ['Mağaza, internet ve bilet', 'Taraftar mağazalarınız ve internet mağazanız birer satış kanalı olarak bağlanır. Bilet sisteminiz de satışlarını aynı şekilde, API ya da tanım dosyasıyla gönderebilir.'],
-      ['Maç günü kampanyaları', 'Kampanyayı stat mağazasıyla ve maçın çevresindeki saatlerle sınırlarsınız. O saatlerin dışında uygulanmaz.'],
-      ['Kombine sahipleri', 'Kombine bilgisini üye kaydında tutar, bu üyelere ayrı kademe ya da kampanya verirsiniz. Kademeyi elle verip bitiş tarihini sezonun son günü yapabilirsiniz.'],
-      ['Üyelik yılı', 'Kampanya, kişinin ne kadar süredir üye olduğuna bağlanabilir. On yıllık üyeye yeni üyeden farklı bir hak tanıyabilirsiniz.'],
+      ['Mağaza, internet ve bilet', 'Taraftar mağazalarınızı ve internet mağazanızı birer satış kanalı olarak bağlayabilirsiniz. Bilet sisteminiz de satışlarını aynı şekilde, API ya da tanım dosyasıyla gönderebilir.'],
+      ['Maç günü kampanyaları', 'Kampanyayı stat mağazasıyla ve maçın çevresindeki saatlerle sınırlayabilirsiniz.'],
+      ['Kombine sahipleri', 'Kombine bilgisini üye kaydında tutup bu üyelere ayrı kademe ya da kampanya verebilirsiniz. Kademeyi elle verip bitiş tarihini sezonun son günü yapabilirsiniz.'],
+      ['Üyelik yılı', 'Kampanyayı kişinin ne kadar süredir üye olduğuna bağlayabilirsiniz. Örneğin on yıllık üyeye yeni üyeden farklı bir hak tanımanız mümkün.'],
     ],
     examples: [
       ['Maç günü, stat mağazası, başlama saatinden üç saat öncesinden itibaren', 'Atkı ve formada iki kat puan'],
@@ -293,8 +293,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Taraftarın davet ettiği arkadaşının ilk siparişi', 'Taraftara 500 puan, arkadaşına hoş geldin çeki'],
     ],
     faq: [
-      ['Taraftar puanını kulübün kendi uygulamasında görebilir mi?', 'Evet. Uygulamanız bakiyeyi, kademeyi ve çekleri API ile alıp kulübün tasarımıyla gösterir. Üye, kulüp renklerindeki kartı Apple Wallet\'a da ekleyebilir.'],
-      ['Puanla bilet alınabilir mi?', 'Bilet sisteminiz API\'ye bağlanabiliyorsa evet. Puanın nerede ve alışverişin ne kadarı için kullanılacağını siz belirlersiniz.'],
+      ['Taraftar puanını kulübün kendi uygulamasında görebilir mi?', 'Evet. Bakiyeyi, kademeyi ve çekleri API ile alıp kendi uygulamanızda, kulübün tasarımıyla gösterebilirsiniz. Üye, kulüp renklerindeki kartı Apple Wallet\'a da ekleyebilir.'],
+      ['Puanla bilet alınabilir mi?', 'Bilet sisteminiz API\'ye bağlanabiliyorsa evet. Puanın nerede ve alışverişin ne kadarı için kullanılacağı sizin kararınız.'],
     ],
   },
   'shopping-malls': {
@@ -303,12 +303,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Alışveriş merkezleri için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile AVM sadakat programı: bütün mağazalarda tek üyelik, mobil uygulamadan gönderilen alışverişler ve mağazaya göre kampanya.',
     h1: 'Alışveriş merkezleri için sadakat programı',
-    lead: 'Satış kiracının kasasında yapıldığı için AVM çoğu zaman ziyaretçisinin ne aldığını göremez. Bu yüzden Ino Loyalty kurulumunda önce alışveriş bilgisinin programa nasıl geleceğini belirleriz.',
+    lead: 'Satış kiracının kasasında yapıldığı için ziyaretçilerinizin ne aldığını çoğu zaman göremiyorsunuz. Bu yüzden Ino Loyalty kurulumuna, alışveriş bilgisinin programa nasıl geleceğini sizinle konuşarak başlıyoruz.',
     topics: [
       ['Alışveriş bilgisinin gelmesi', 'AVM uygulamanız fişi okuyup alışverişi API ile Ino Loyalty\'ye gönderebilir. Satışını paylaşmak isteyen mağaza kasasını doğrudan da bağlayabilir.'],
-      ['Mağazalarla ortak kampanya', 'Her kiracı programda bir mağazadır. Kampanya tek mağazada ya da restoranlar, çocuk giyim gibi bir grupta geçerli olabilir.'],
-      ['Davetle girilen kademe', 'Bir üyeyi elle kademeye alır, bitiş tarihi verirsiniz. Kimin, hangi nedenle yaptığı kademe geçmişinde durur.'],
-      ['Ziyaretçiyi tanımak', 'Segmentler kimin hangi mağazalardan ne sıklıkta alışveriş yaptığını ve kimin artık gelmediğini gösterir.'],
+      ['Mağazalarla ortak kampanya', 'Programda her kiracının kendi mağaza kaydı var. Kampanyayı tek mağazada ya da restoranlar, çocuk giyim gibi bir grupta geçerli yapabilirsiniz.'],
+      ['Davetle girilen kademe', 'Bir üyeyi elle kademeye alıp bitiş tarihi verebilirsiniz. Kimin, hangi nedenle yaptığı kademe geçmişinde yazıyor.'],
+      ['Ziyaretçiyi tanımak', 'Kimin hangi mağazalardan ne sıklıkta alışveriş yaptığına ve kimin artık gelmediğine segmentlerden bakabilirsiniz.'],
     ],
     examples: [
       ['Bir ay içinde üç farklı mağazadan alışveriş', 'Yemek katında geçerli hediye çeki'],
@@ -316,8 +316,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Belirlediğiniz yıllık tutarın aşılması', 'Üst kademeye geçiş'],
     ],
     faq: [
-      ['Bütün mağazaların katılması gerekir mi?', 'Hayır. Birkaç mağazayla başlayıp sonra diğerlerini ekleyebilirsiniz. Kampanya yalnızca seçtiğiniz mağazalarda geçerli olur.'],
-      ['AVM uygulaması ve fiş okuma Ino Loyalty\'nin içinde mi?', 'Hayır, bunlar mobil uygulamanızın işidir. Ino Loyalty üyeleri, puanları, kademeleri ve kampanyaları tutar. Uygulamanız API ile bağlanır.'],
+      ['Bütün mağazaların katılması gerekir mi?', 'Hayır. Birkaç mağazayla başlayıp sonra diğerlerini ekleyebilirsiniz. Kampanyayı yalnız katılan mağazalarda geçerli yapmanız mümkün.'],
+      ['AVM uygulaması ve fiş okuma Ino Loyalty\'nin içinde mi?', 'Hayır, bunlar mobil uygulamanızın işi. Üyelik, puan, kademe ve kampanya tarafı Ino Loyalty\'de, uygulamanızı da API ile bağlayabilirsiniz.'],
     ],
   },
   'cafes-restaurants': {
@@ -326,12 +326,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Kafe ve restoran zincirleri için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile kafe ve restoran sadakat programı: her siparişte puan, sakin saatlere özel kampanya, sabit fiyatlı menüler ve Apple Wallet kartı.',
     h1: 'Kafe ve restoran zincirleri için sadakat programı',
-    lead: 'Müdavim haftada birkaç kez gelir, siparişini saniyeler içinde verir. Ino Loyalty\'de puanın işlenmesi için telefon numarası ya da Apple Wallet\'taki kart yeterlidir.',
+    lead: 'Müdavimler haftada birkaç kez geliyor ve sırada beklemek istemiyor. Ino Loyalty\'de puanın işlenmesi için telefon numarası ya da Apple Wallet\'taki kart yeterli.',
     topics: [
-      ['Sakin saatler', 'Kampanyayı yalnızca hafta içi 14.00 ile 17.00 arasında ve seçtiğiniz şubelerde çalıştırırsınız.'],
-      ['Sabit fiyatlı menü', 'Üyelere kahve ve tatlıyı birlikte tek fiyata satarsınız. Kasa bu fiyatı Ino Loyalty\'den alır.'],
-      ['Gelmeyi bırakan müdavimler', 'Eskiden her hafta gelen ama bir aydır uğramayan üyeleri görürsünüz. Ino AI bu tür grupları önerir ve kampanya taslağını hazırlar.'],
-      ['Birden fazla şube, tek bakiye', 'Bir şubede kazanılan puan diğerinde harcanır. Raporları şube şube okuyabilirsiniz.'],
+      ['Sakin saatler', 'Kampanyayı yalnızca hafta içi 14.00 ile 17.00 arasında ve seçtiğiniz şubelerde açabilirsiniz.'],
+      ['Sabit fiyatlı menü', 'Üyelere kahve ve tatlıyı birlikte tek fiyata satabilirsiniz. Kasaya fiyat Ino Loyalty\'den geliyor, elle girmeniz gerekmiyor.'],
+      ['Gelmeyi bırakan müdavimler', 'Eskiden her hafta gelen ama bir aydır uğramayan üyeleri tek listede görebilirsiniz. Onlar için bir kampanya taslağını da Ino AI\'dan isteyebilirsiniz.'],
+      ['Birden fazla şube, tek bakiye', 'Müşteriniz bir şubede kazandığı puanı diğerinde harcayabilir. Raporları şube şube okumanız da mümkün.'],
     ],
     examples: [
       ['Hafta içi 14.00–17.00 arası kahve ve tatlı', 'İkisine sabit fiyat'],
@@ -339,8 +339,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['30 gündür gelmeyen üye', 'Ücretsiz içecek çeki'],
     ],
     faq: [
-      ['Damga kartı gibi kullanabilir miyiz?', 'Evet. İçecek başına bir puan verip on puana bir içecek çeki tanımlayabilirsiniz. Müşteri için damga kartıyla aynıdır, siz ayrıca müdavimlerinizi tanırsınız.'],
-      ['Paket siparişler puan kazandırır mı?', 'Kendi siteniz ya da uygulamanızdan gelen siparişler API ile puan kazandırır. Yemek platformlarının siparişleri, platform müşteri bilgisini sizinle paylaşıyorsa dahil edilebilir.'],
+      ['Damga kartı gibi kullanabilir miyiz?', 'Evet. İçecek başına bir puan verip on puana bir içecek çeki tanımlayabilirsiniz. Müşteri için damga kartından farkı yok, siz de müdavimlerinizin kim olduğunu öğreniyorsunuz.'],
+      ['Paket siparişlerde puan verebilir miyiz?', 'Kendi siteniz ya da uygulamanızdan gelen siparişlerde API ile verebilirsiniz. Yemek platformlarının siparişleri, platform müşteri bilgisini sizinle paylaşıyorsa dahil edilebilir.'],
     ],
   },
   'home-furniture': {
@@ -349,12 +349,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Ev ve mobilya mağazaları için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile ev ve mobilya sadakat programı: puanın sepetin ne kadarını ödeyeceğini belirleyin, kısmi iadede puanı doğru hesaplayın.',
     h1: 'Ev ve mobilya mağazaları için sadakat programı',
-    lead: 'Koltuk yıllarca kullanılır ama arada perde, lamba ve halı alınır. Ino Loyalty büyük alışverişten sonraki aylarda bu müşterilere ulaşmanızı sağlar.',
+    lead: 'Koltuk alan bir müşteri yıllarca yenisini almıyor ama arada perde, lamba ve halıya bakıyor. Ino Loyalty ile büyük alışverişten sonraki aylarda bu müşterilere ulaşabilirsiniz.',
     topics: [
-      ['Büyük alışverişten sonrası', 'Son 90 günde koltuk alan üyelerden bir segment kurar, onlara halı, kırlent ya da aydınlatma önerirsiniz.'],
-      ['Yüksek tutarlı sepetler', 'Puanın sepetin en fazla ne kadarını ödeyebileceğini ve bir kampanyanın bir üyeye en çok kaç puan vereceğini belirlersiniz.'],
-      ['Kısmi iade', 'Müşteri altı sandalyeden ikisini iade ederse puan ve indirim kalan dört sandalyeye göre yeniden hesaplanır.'],
-      ['Oda takımları', 'Yatak, baza ve dolap birlikte alındığında takım fiyatı uygularsınız.'],
+      ['Büyük alışverişten sonrası', 'Son 90 günde koltuk alan üyelerden bir segment kurup onlara halı, kırlent ya da aydınlatma önerebilirsiniz.'],
+      ['Yüksek tutarlı sepetler', 'Puanla sepetin en fazla ne kadarının ödenebileceğine ve bir kampanyanın bir üyeye en çok kaç puan vereceğine sınır koyabilirsiniz.'],
+      ['Kısmi iade', 'Müşteri altı sandalyeden ikisini iade ettiğinde puan ve indirim kalan dört sandalyeye göre yeniden hesaplanıyor.'],
+      ['Oda takımları', 'Yatak, baza ve dolap birlikte alındığında takım fiyatı uygulayabilirsiniz.'],
     ],
     examples: [
       ['Son 90 günde koltuk alan üye', 'Halı ve kırlentte %20 indirim'],
@@ -362,8 +362,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Üyenin üst kademeye geçmesi', 'Ücretsiz teslimat çeki'],
     ],
     faq: [
-      ['Müşterimiz yılda bir kez geliyor, puan programı anlamlı mı?', 'Ürün gamınıza bağlı. Tekstil, aydınlatma ya da mutfak ürünü de satıyorsanız puan müşteriyi bunlar için geri getirir. Satmıyorsanız kademe ve hediye çeki size daha uygun olabilir.'],
-      ['Müşteri büyük siparişten kazandığı puanı ne zaman kullanır?', 'Buna siz karar verirsiniz. Puanlar iade süresi dolana kadar bekletilebilir.'],
+      ['Müşterimiz yılda bir kez geliyor, puan programı anlamlı mı?', 'Ürün gamınıza bağlı. Tekstil, aydınlatma ya da mutfak ürünü de satıyorsanız puan, müşterinin bunlar için geri gelmesine yardımcı olabilir. Satmıyorsanız kademe ve hediye çeki size daha uygun olabilir.'],
+      ['Müşteri büyük siparişten kazandığı puanı ne zaman kullanabilir?', 'Buna siz karar veriyorsunuz. İsterseniz puanları iade süresi dolana kadar bekletebilirsiniz.'],
     ],
   },
   electronics: {
@@ -372,12 +372,12 @@ const tr: Record<IndustrySlug, Industry> = {
     title: 'Elektronik mağazaları için sadakat programı · Ino Loyalty',
     description: 'Ino Loyalty ile elektronik perakendesi için sadakat programı: düşük kârlı ürünleri program dışında tutun, aksesuar satışını artırın.',
     h1: 'Elektronik mağazaları için sadakat programı',
-    lead: 'Telefon ve bilgisayarda kâr düşük olduğu için her ürüne aynı puanı vermek pahalıya gelir. Ino Loyalty\'de hangi ürünün ne kadar puan kazandıracağını seçersiniz.',
+    lead: 'Telefon ve bilgisayarda kâr düşük olduğu için her ürüne aynı puanı vermek pahalıya gelir. Ino Loyalty\'de hangi ürünün ne kadar puan kazandıracağını siz seçiyorsunuz.',
     topics: [
-      ['Düşük kârlı ürünler', 'Bir ürünü ya da kategoriyi program dışında bırakabilir, aksesuardan daha az puan kazandırabilirsiniz.'],
-      ['Cihazdan sonra aksesuar', 'Son 30 günde telefon alan üyeleri bulur, onlara kılıf ya da kulaklık önerirsiniz.'],
-      ['Yayından önce maliyet', 'Kampanya başlamadan önce son sepetlerde nasıl çalışacağını ve bir ayda yaklaşık ne kadara mal olacağını görürsünüz.'],
-      ['Kampanyanın etkisi', 'Üyelerin bir bölümünü kampanya dışında bırakıp iki grubu karşılaştırırsınız. Satışların ne kadarının kampanya olmadan da gerçekleşeceği ortaya çıkar.'],
+      ['Düşük kârlı ürünler', 'Bir ürünü ya da kategoriyi program dışında bırakabilir ya da ona aksesuardan daha az puan verebilirsiniz.'],
+      ['Cihazdan sonra aksesuar', 'Son 30 günde telefon alan üyelerinize kılıf ya da kulaklık önerebilirsiniz.'],
+      ['Yayından önce maliyet', 'Kampanya başlamadan önce son sepetlerdeki sonucuna ve bir aylık yaklaşık maliyetine bakabilirsiniz.'],
+      ['Kampanyanın etkisi', 'Üyelerin bir bölümünü kampanya dışında bırakıp iki grubu karşılaştırabilirsiniz. Böylece satışların ne kadarının kampanya olmadan da gerçekleşeceğini görüyorsunuz.'],
     ],
     examples: [
       ['Aynı sepette telefon ve kılıf', 'Kılıfta %30 indirim'],
@@ -385,8 +385,8 @@ const tr: Record<IndustrySlug, Industry> = {
       ['Mağaza kartınızla ödeme', '200 ek puan'],
     ],
     faq: [
-      ['Kampanyanın bir bölümünü tedarikçi karşılayabilir mi?', 'Kampanyayı o markanın ürünleriyle sınırlar, bütçe verirsiniz. Kampanya raporunda ne kadar fayda verildiği görünür, bunu tedarikçiyle paylaşabilirsiniz. Ödeme Ino Loyalty dışında yapılır.'],
-      ['Bütçe bitince kampanya durur mu?', 'Evet. Bütçe ya da kullanım sınırı koyarsınız. Sınır her satış tamamlanırken yeniden kontrol edilir.'],
+      ['Kampanyanın bir bölümünü tedarikçi karşılayabilir mi?', 'Evet, kampanyayı o markanın ürünleriyle sınırlayıp bir bütçe verebilirsiniz. Kampanya raporundaki toplam faydayı tedarikçinizle paylaşmanız yeterli. Aranızdaki ödeme Ino Loyalty dışında.'],
+      ['Bütçe bitince kampanyayı durdurabilir miyiz?', 'Evet. Bütçe ya da kullanım sınırı koymanız yeterli. Sınır her satışın sonunda yeniden kontrol ediliyor.'],
     ],
   },
 };
