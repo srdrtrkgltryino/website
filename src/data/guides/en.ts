@@ -5,7 +5,7 @@ export const en: Record<GuideSlug, Guide> = {
     title: 'How much does a loyalty program cost? A worked calculation',
     description: 'Work out the yearly cost of a points program from member sales, point value and the share of points spent. Worked example with figures from Ino Loyalty.',
     h1: 'How to calculate the cost of a loyalty program',
-    answer: 'Multiply your yearly sales to members by the value of the points you give per dollar, then by the share of points you expect to be spent. Add campaign points and the platform fee. With $2,000,000 of member sales, a 2% reward and 65% of points spent, the points cost $26,000 a year. Ino Loyalty, Tryino’s loyalty platform, shows the points your members hold and what they are worth on one screen, so you can check the estimate against real figures.',
+    answer: 'Multiply your yearly sales to members by the value of the points you give per dollar, then by the share of points you expect to be spent. Add campaign points and the platform fee. With $2,000,000 of member sales, a 2% reward and 65% of points spent, the points cost $26,000 a year. Once the program is running, check the estimate against real figures. In Ino Loyalty, Tryino’s loyalty platform, you can see the points your members hold and what they are worth on one screen.',
     sections: [
       {h: 'Start with four numbers', blocks: [
         {p: 'You can take the first one from your sales reports. The next two are your decisions, and the last one is an estimate until the program has run for a while.'},
@@ -55,7 +55,7 @@ export const en: Record<GuideSlug, Guide> = {
     title: 'One points balance for stores and online: how to set it up',
     description: 'How to let customers earn points in store and spend them online: one member record, till connections, offline sales and tests. With examples from Ino Loyalty.',
     h1: 'How to use one points balance in stores and online',
-    answer: 'Keep the balance in one place and have both the online shop and the tills ask for it there. For this you need a way to recognise the same customer in both, a connection from each system, and a rule for sales made while a till is offline. Ino Loyalty, Tryino’s loyalty platform, keeps this balance for you, and your shop and tills connect to it.',
+    answer: 'Keep the balance in one place and have both the online shop and the tills ask for it there. For this you need a way to recognise the same customer in both, a connection from each system, and a rule for sales made while a till is offline. With Ino Loyalty, Tryino’s loyalty platform, you can connect your shop and tills to the same balance.',
     sections: [
       {h: 'Decide how you will recognise a customer', blocks: [
         {p: 'A mobile phone number works well because people know it by heart and can say it at the till. Verify it with a text message when someone joins, so a wrong digit does not send points to a stranger.'},
@@ -88,7 +88,7 @@ export const en: Record<GuideSlug, Guide> = {
         ]},
         {p: 'Try it in one or two stores for a few weeks. Staff will find the cases you did not think of.'},
       ]},
-      {h: 'How Ino Loyalty does this', blocks: [
+      {h: 'In Ino Loyalty', blocks: [
         {p: 'Every member has one account in Ino Loyalty. The online shop, the mobile app and the tills read the same balance and add to it. When an order is sent twice, Ino recognises the order number and records it once.'},
         {p: 'An online shop is connected with a definition file. A till can call the Ino API during the sale or send its sales file once a day. You can start with the file and move to the API later without changing the points rules or the member accounts.'},
       ]},
@@ -124,7 +124,7 @@ export const en: Record<GuideSlug, Guide> = {
         {p: 'Give those points back as points and refund the rest as money. Check their expiry date as well. If they expired while the order was being returned, the member should get some extra time, such as 30 days.'},
         {p: 'Do the same for a voucher when you cancel the order or the item was faulty. If the customer simply changed their mind, many programs do not reissue it.'},
       ]},
-      {h: 'How Ino Loyalty does this', blocks: [
+      {h: 'In Ino Loyalty', blocks: [
         {p: 'You choose one of three ready policies in the program settings, customer friendly, balanced or strict, and can then change the details. Balanced is the default: it works out the campaign again, allows a negative balance and gives 30 extra days to returned points that have expired. A campaign can have its own rule.'},
         {p: 'Before a return is completed, your shop or till can ask Ino for the result. Staff see the refund and the points before the customer agrees.'},
       ]},
@@ -200,14 +200,14 @@ export const en: Record<GuideSlug, Guide> = {
     answer: 'AI is useful for finding a group of customers, turning your idea into a draft and summarising the result. The member counts and costs should come from your loyalty system, and a person should approve the campaign. The example below follows one campaign through all of these steps in Ino Loyalty.',
     sections: [
       {h: '1. Find the group', blocks: [
-        {p: 'In Ino Console you open Segments and choose Discover with Ino AI. The system looks through members’ purchases, and Ino AI picks a few groups and suggests a campaign for each.'},
+        {p: 'In Ino Console you open Segments and choose Discover with Ino AI. You will see a few groups taken from your members’ purchases, with a campaign suggestion for each.'},
         {shot: 'discover', alt: 'Customer groups suggested by Ino AI, including about 860 regular buyers who have not bought in 90 days'},
         {p: 'In our demo company one group is called “Loyal but slipping”: about 860 members who bought at least three times in the last year and have not come back for 90 days. The rule is written on the card, so you can check that it means what you think. Save it as a segment.'},
       ]},
       {h: '2. Write what you want to offer', blocks: [
         {p: 'Start a new campaign and describe it in a sentence. For example: “double points on outerwear at the weekend for Gold members”.'},
         {shot: 'campaign-ai', alt: 'Campaign draft written by Ino AI from one sentence, with category, days, dates and tier filled in'},
-        {p: 'Ino AI fills in the category, the days, the audience and the reward. It also lists what it assumed. In the picture it chose to run the campaign for 30 days, because the sentence gave no end date. Check that list, since a date you did not mention is easy to miss.'},
+        {p: 'The draft comes with the category, days, audience and reward filled in, along with a list of what Ino AI assumed. In the picture it chose to run the campaign for 30 days, because the sentence gave no end date. Check that list, since a date you did not mention is easy to miss.'},
         {p: 'The more you say, the less it has to assume. Mention the group, the products, the reward, the dates and the budget.'},
       ]},
       {h: '3. Try it on a basket', blocks: [
@@ -253,7 +253,7 @@ export const en: Record<GuideSlug, Guide> = {
       {h: '2. Fill in your shop’s fields', blocks: [
         {p: 'Each notification from the shop is matched to an operation in Ino. In the example below, a paid order becomes a sale, and the order number is read from the field called order.code.'},
         {code: '"routes": [{\n  "topics": ["orders/paid"],\n  "operation": "transaction.create",\n  "payload": {\n    "order_number": { "from": "order.code" }\n  }\n}]'},
-        {p: 'You can do this by hand or give the job to an AI assistant. Open the folder in Claude Code or a similar tool, add the shop’s API documentation and ask it to complete connector.json following RULES.md. Running ino agent setup beforehand installs Ino’s own instructions for the assistant.'},
+        {p: 'You can do this by hand or give the job to an AI assistant. Open the folder in the assistant you use, add the shop’s API documentation and ask it to complete connector.json following RULES.md. Running ino agent setup beforehand installs Ino’s own instructions for the assistant.'},
         {p: 'Do not put API keys in the file. You enter them during installation.'},
       ]},
       {h: '3. Check it', blocks: [
@@ -441,7 +441,7 @@ export const en: Record<GuideSlug, Guide> = {
     title: 'Loyalty integrations: ready-made connector, custom project or file?',
     description: 'Three ways to connect a loyalty platform to your shop, till and ERP, compared by time and upkeep. Includes how definition files work in Ino Loyalty.',
     h1: 'Three ways to connect a loyalty platform to your systems',
-    answer: 'You can use a ready-made connector, have a developer write an integration, or describe the connection in a definition file that the loyalty platform runs. A ready-made connector is quickest if it covers the fields you use. Custom code can do anything but has to be maintained. A definition file sits between the two and needs the other system to have an API. Ino Loyalty, Tryino’s loyalty platform, uses definition files.',
+    answer: 'You can use a ready-made connector, have a developer write an integration, or describe the connection in a definition file that the loyalty platform runs. A ready-made connector is quickest if it covers the fields you use. Custom code can do anything but has to be maintained. A definition file sits between the two and needs the other system to have an API. In Ino Loyalty, Tryino’s loyalty platform, you connect systems with definition files.',
     sections: [
       {h: 'Side by side', blocks: [
         {table: {head: ['', 'Ready-made connector', 'Custom integration', 'Definition file'], rows: [
@@ -481,7 +481,7 @@ export const en: Record<GuideSlug, Guide> = {
       ]},
       {h: 'How connections work in Ino Loyalty', blocks: [
         {p: 'You choose an approved definition on Ino Hub, change one to suit your fields, or have a new one written from the API documentation. If your shop system is not on any list, you can write its definition yourself and install it in your own environment.'},
-        {p: 'Before the installation Ino Loyalty shows which address the file connects to and what it will write. The file contains no program code, and the points are always worked out by Ino Loyalty.'},
+        {p: 'Before the installation you can see which address the file connects to and what it will write. The file contains no program code, and the points are always worked out by Ino Loyalty.'},
       ]},
     ],
     faq: [

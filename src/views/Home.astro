@@ -19,38 +19,38 @@ const {lang} = Astro.props;
 
 const copy = {
   en: {
-    title: 'Loyalty platform for retail and e-commerce · Ino Loyalty by Tryino',
-    description: 'Tryino makes Ino Loyalty, a loyalty platform that keeps points earned online and in store in one account. Use our cloud or your own Azure account.',
-    h1: 'Loyalty platform for retailers and online shops',
-    lead: 'Our product is called Ino Loyalty. Whether a customer orders online or pays at the till, the points go into the same account. Your team runs the campaigns, tiers and reports from Ino Console.',
+    title: 'Agentic loyalty platform for retail and e-commerce · Ino Loyalty by Tryino',
+    description: 'Ino Loyalty is Tryino\'s agentic loyalty platform for retail and e-commerce. Prepare campaigns with AI agents and publish them once your team has approved.',
+    h1: 'The agentic loyalty platform for retail and e-commerce',
+    lead: 'With Ino Loyalty you can run one loyalty program for your online shop and your stores. AI agents help your team put together campaigns for customers who have stopped buying, and you can connect your own AI assistant too.',
     ctaIno: 'See Ino Loyalty',
     ctaDemo: 'Book a demo',
     connectTitle: 'Connect the systems you use with a definition file',
     connectText: [
-      'Your online shop, tills and e-mail tool each connect to Ino Loyalty with a definition file. It says which information comes from that system and where it goes in Ino.',
-      'You can take approved definitions from Ino Hub. If yours is not there, give the system’s API documentation to an AI assistant such as Claude and have it write the file. Ino checks the file before you install it and shows you where the mistakes are.',
+      'You can connect your online shop, tills and e-mail tool to Ino Loyalty with a definition file. In the file you say which information comes from that system and where it goes in Ino.',
+      'Approved definitions are on Ino Hub. If yours is not there, give the system’s API documentation to your own AI assistant and have it write the file. If there is a mistake in the file, you will see where it is before you install it.',
     ],
     connectCta: 'How connecting works',
-    aiTitle: 'Ino AI shows you which customers to look at',
+    aiTitle: 'An example of agentic loyalty',
     aiText: [
-      'Some of your members probably shopped often last year and have not been back for ninety days. Ino AI finds that group and tells you how many people are in it. Describe an offer for them in a sentence and it prepares the campaign.',
-      'You try the draft on a sample basket first. The campaign starts after someone on your team with the right to approve it has done so.',
+      'Some of your members probably shopped often last year and have not been back for ninety days. On the segments screen in Ino Console you can see them as a ready-made group, with a member count and a campaign idea from Ino AI.',
+      'If you have an offer of your own in mind, describe it to Ino AI in a sentence and ask for a draft. Ino Loyalty has an MCP server, so you can ask your own AI assistant for it as well. Once you have tried the draft on a sample basket, send it for approval. A campaign cannot start without it.',
     ],
     aiCta: 'See Ino AI on screen',
     aiAlt: 'Ino Console showing customer groups found by Ino AI, each with a member count and a campaign idea',
     deployTitle: 'You choose where it runs',
     deploy: [
-      ['Ino Cloud', 'Runs in the cloud we manage. Every company has its own database.'],
-      ['Ino Dedicated', 'An installation only you use, in our Azure account. We look after it.'],
-      ['Ino Private', 'Installed in your own Azure account. Member data stays there.'],
+      ['Ino Cloud', 'The cloud we manage, with a separate database for every company.'],
+      ['Ino Dedicated', 'An installation only you use, in our Azure account and looked after by us.'],
+      ['Ino Private', 'An installation in your own Azure account, where your member data is kept.'],
     ],
     deployCta: 'Compare the options',
-    dailyTitle: 'What your team does in Ino Console',
+    dailyTitle: 'Day-to-day work in Ino Console',
     daily: [
-      ['Sets up campaigns', 'A rule such as “double points on Tuesdays for baskets over $50” is entered on screen and tried on a sample basket before it goes live.'],
-      ['Decides the tiers', 'You choose how many tiers there are, what they are called and what a member has to do to move up.'],
-      ['Leaves returns to the policy', 'When one item of a three-item order comes back, the remaining basket is worked out again and the extra points are taken back. You can change this in the return policy.'],
-      ['Measures what a campaign did', 'Keep some members out of a campaign and compare what the two groups bought.'],
+      ['Campaigns', 'Enter a rule such as “double points on Tuesdays for baskets over $50” on screen and try it on a sample basket before it goes live.'],
+      ['Tiers', 'You decide how many tiers there are, what they are called and what a member has to do to move up.'],
+      ['Returns', 'When one item of a three-item order comes back, the points are worked out again for the two that were kept. If you want a different rule, change the return policy.'],
+      ['Campaign results', 'Keep some members out of a campaign and compare what the two groups bought.'],
     ],
     dailyCta: 'All features',
     dailyAlt: 'Campaign list in Ino Console',
@@ -65,6 +65,7 @@ const copy = {
     ],
     faqTitle: 'Common questions',
     faq: [
+      ['What does agentic loyalty mean?', 'It means using AI agents for the preparation work in a loyalty program. In Ino Loyalty you can ask Ino AI for customer groups, campaign drafts and reports. Which campaigns go live is decided by the person on your team with approval rights.'],
       ['Do we have to replace our online shop or our tills?', 'No. If your system has an API or can export its sales as a file, it can be connected to Ino Loyalty.'],
       ['Can the marketing team run campaigns on its own?', 'Yes. IT connects the systems once. After that, campaigns are set up, tested and sent for approval in Ino Console.'],
       ['Where do members see their points?', 'In your online shop, in your mobile app and, if they want, on a card in Apple Wallet.'],
@@ -75,38 +76,38 @@ const copy = {
     endText: 'A demo takes 30 minutes. Tell us about a campaign you run often and we will build it together during the call.',
   },
   tr: {
-    title: 'Perakende ve e-ticaret için sadakat platformu · Ino Loyalty, Tryino',
-    description: 'Tryino, online mağazada ve kasada kazanılan puanı tek hesapta tutan sadakat platformu Ino Loyalty\'yi geliştirir. Kendi Azure hesabınızda da çalışır.',
-    h1: 'Perakende ve e-ticaret için sadakat platformu',
-    lead: 'Ürünümüzün adı Ino Loyalty. Müşteriniz internetten de alışveriş yapsa mağazaya da gelse puanı aynı hesapta birikir. Kampanyaları, kademeleri ve raporları ekibiniz Ino Console\'dan yönetir.',
+    title: 'Perakende ve e-ticaret için agentic sadakat platformu · Ino Loyalty, Tryino',
+    description: 'Ino Loyalty, Tryino\'nun perakende ve e-ticaret için geliştirdiği agentic sadakat platformu. Kampanyalarınızı yapay zekâ ajanlarıyla birlikte hazırlayın.',
+    h1: 'Perakende ve e-ticaret için agentic sadakat platformu',
+    lead: 'Ino Loyalty ile online ve fiziksel mağazalarınızda tek bir sadakat programı yürütüyorsunuz. Alışverişi bırakan müşterilerinizi geri kazanmak için hazırladığınız kampanyalarda yapay zekâ ajanları ekibinize yardımcı oluyor. Kendi yapay zekâ asistanınızı da bağlayabilirsiniz.',
     ctaIno: 'Ino Loyalty\'yi inceleyin',
     ctaDemo: 'Demo planlayın',
     connectTitle: 'Kullandığınız sistemi bir tanım dosyasıyla bağlayın',
     connectText: [
-      'Online mağazanız, kasanız ya da e-posta aracınız Ino Loyalty\'ye bir tanım dosyasıyla bağlanır. O sistemden hangi bilginin geleceği ve Ino\'da nereye yazılacağı bu dosyada durur.',
-      'Onaylı tanımları Ino Hub\'dan alabilirsiniz. Aradığınız sistem orada yoksa API belgesini Claude gibi bir yapay zekâ asistanına verin, dosyayı o yazsın. Ino dosyayı kurulumdan önce kontrol eder ve hataların nerede olduğunu gösterir.',
+      'Online mağazanızı, kasanızı ya da e-posta aracınızı Ino Loyalty\'ye bir tanım dosyasıyla bağlayabilirsiniz. O sistemden hangi bilginin geleceğini ve Ino\'da nereye yazılacağını bu dosyada belirtiyorsunuz.',
+      'Onaylı tanımları Ino Hub\'da bulabilirsiniz. Aradığınız sistem orada yoksa API belgesini kendi yapay zekâ asistanınıza verip dosyayı ona yazdırabilirsiniz. Dosyada bir hata varsa kurulumdan önce nerede olduğunu görüyorsunuz.',
     ],
     connectCta: 'Nasıl bağlandığını görün',
-    aiTitle: 'Ino AI hangi müşterilere bakmanız gerektiğini söyler',
+    aiTitle: 'Bir örnekle agentic sadakat',
     aiText: [
-      'Geçen yıl sık gelen ama doksan gündür alışveriş yapmayan üyeleriniz olabilir. Ino AI bu grubu bulur ve kaç kişi olduklarını yazar. Onlar için düşündüğünüz kampanyayı bir cümleyle anlatmanız yeterli, taslağı hazırlar.',
-      'Taslağı önce örnek bir sepette denersiniz. Kampanya, ekibinizden yetkili biri onayladıktan sonra başlar.',
+      'Geçen yıl sık gelen ama doksan gündür alışveriş yapmayan üyeleriniz olabilir. Ino Console\'un segment ekranında bu üyeleri hazır bir grup olarak, kaç kişi oldukları ve Ino AI\'ın kampanya fikriyle birlikte görebilirsiniz.',
+      'Aklınızda başka bir teklif varsa Ino AI\'a bir cümleyle yazıp kampanya taslağını isteyebilirsiniz. Ino Loyalty\'nin MCP sunucusu olduğu için aynı isteği kendi yapay zekâ asistanınıza da yazabilirsiniz. Taslağı örnek bir sepette deneyip onaya gönderiyorsunuz. Yetkili biri onaylamadan kampanya başlamıyor.',
     ],
     aiCta: 'Ino AI\'ı ekranlarda görün',
     aiAlt: 'Ino Console\'da Ino AI\'ın bulduğu müşteri grupları, üye sayıları ve kampanya fikirleri',
-    deployTitle: 'Nerede çalışacağını siz seçersiniz',
+    deployTitle: 'Kurulum yerini siz seçin',
     deploy: [
-      ['Ino Cloud', 'Bizim yönettiğimiz bulutta çalışır. Her firmanın veritabanı ayrıdır.'],
-      ['Ino Dedicated', 'Azure hesabımızda yalnız sizin için kurulur, biz yönetiriz.'],
-      ['Ino Private', 'Kendi Azure hesabınıza kurulur. Üye verisi sizin hesabınızda kalır.'],
+      ['Ino Cloud', 'Bizim yönettiğimiz bulut. Her firma için ayrı bir veritabanı var.'],
+      ['Ino Dedicated', 'Azure hesabımızda, yalnız sizin kullandığınız bir kurulum. Yönetimi bizde.'],
+      ['Ino Private', 'Kendi Azure hesabınızda bir kurulum. Üye verisi de bu hesapta tutuluyor.'],
     ],
     deployCta: 'Kurulum seçeneklerini karşılaştırın',
-    dailyTitle: 'Ekibiniz Ino Console\'da neler yapar?',
+    dailyTitle: 'Ino Console ile günlük işler',
     daily: [
-      ['Kampanya kurar', '“Salı günü 500 TL üzeri alışverişe iki kat puan” gibi bir kuralı ekrandan girer, yayına almadan önce örnek sepette dener.'],
-      ['Kademeleri belirler', 'Kaç kademe olacağını, adlarını ve üyenin hangi koşulda yükseleceğini kendisi seçer.'],
-      ['İadeyi politikaya bırakır', 'Üç ürünlük siparişin biri iade edilince kalan sepet yeniden hesaplanır, fazla verilen puan geri alınır. Bu davranış iade politikasından değiştirilebilir.'],
-      ['Kampanyanın etkisini ölçer', 'Üyelerin bir bölümünü kampanyanın dışında bırakıp iki grubun alışverişini karşılaştırır.'],
+      ['Kampanyalar', '“Salı günü 500 TL üzeri alışverişe iki kat puan” gibi bir kuralı ekrandan girip yayına almadan önce örnek bir sepette deneyebilirsiniz.'],
+      ['Kademeler', 'Kaç kademe olacağına, adlarına ve üyenin hangi koşulda yükseleceğine siz karar veriyorsunuz.'],
+      ['İadeler', 'Üç ürünlük siparişin biri iade edildiğinde puan, kalan iki ürüne göre yeniden hesaplanıyor. Farklı bir kural istiyorsanız iade politikasını değiştirebilirsiniz.'],
+      ['Kampanya sonuçları', 'Üyelerin bir bölümünü kampanyanın dışında tutup iki grubun alışverişini karşılaştırabilirsiniz.'],
     ],
     dailyCta: 'Bütün özellikler',
     dailyAlt: 'Ino Console\'da kampanya listesi',
@@ -121,14 +122,15 @@ const copy = {
     ],
     faqTitle: 'Sık sorulan sorular',
     faq: [
-      ['E-ticaret altyapımızı ya da kasamızı değiştirmemiz gerekir mi?', 'Hayır. Sisteminizin API\'si varsa ya da satışları dosya olarak verebiliyorsa Ino Loyalty\'ye bağlanır.'],
-      ['Kampanyaları pazarlama ekibi kendi başına yönetebilir mi?', 'Evet. BT ekibi sistemleri bir kez bağlar. Kampanyalar bundan sonra Ino Console\'dan kurulur, denenir ve onaya gönderilir.'],
-      ['Üyeler puanlarını nerede görür?', 'Online mağazanızda, mobil uygulamanızda ve isterlerse Apple Wallet\'taki kartlarında.'],
-      ['Üye verilerinin silinmesini isterse ne yapıyoruz?', 'Talebi Ino Console\'da açarsınız. İnceleme bitince üyenin kişisel bilgileri silinir, saklamanız gereken mali kayıtlar isimsiz olarak kalır.'],
-      ['Tryino nerede?', 'İstanbul\'dayız. Platform ve destek Türkçe ve İngilizce verilir.'],
+      ['Agentic sadakat ne demek?', 'Sadakat programının hazırlık işlerinde yapay zekâ ajanlarından yararlanmak demek. Ino Loyalty\'de müşteri gruplarını, kampanya taslaklarını ve raporları Ino AI\'dan isteyebilirsiniz. Hangi kampanyanın yayına gireceğine ekibinizdeki yetkili kişi karar veriyor.'],
+      ['E-ticaret altyapımızı ya da kasamızı değiştirmemiz gerekir mi?', 'Hayır. API\'si olan ya da satışları dosya olarak verebilen bir sistemi Ino Loyalty\'ye bağlayabilirsiniz.'],
+      ['Kampanyaları pazarlama ekibi kendi başına yönetebilir mi?', 'Evet. BT ekibinin sistemleri bir kez bağlaması yeterli. Sonrasında pazarlama ekibi kampanyayı Ino Console\'dan kurup deneyebilir ve onaya gönderebilir.'],
+      ['Üyeler puanlarını nereden görebilir?', 'Online mağazanızdan, mobil uygulamanızdan ve isterlerse Apple Wallet\'taki kartlarından.'],
+      ['Üye verilerinin silinmesini isterse ne yapıyoruz?', 'Talebi Ino Console\'da açıyorsunuz. İnceleme bittikten sonra üyenin kişisel bilgileri siliniyor, saklamanız gereken mali kayıtlar isimsiz olarak kalıyor.'],
+      ['Tryino nerede?', 'İstanbul\'dayız. Platformu ve desteği Türkçe ve İngilizce sunuyoruz.'],
     ],
     endTitle: 'Kendi kampanyanızla görün',
-    endText: 'Demo 30 dakika sürer. Bize sık yaptığınız bir kampanyayı anlatın, görüşmede onu birlikte kuralım.',
+    endText: 'Demo için 30 dakika ayırmanız yeterli. Bize sık yaptığınız bir kampanyayı anlatın, görüşmede onu birlikte kuralım.',
   },
 }[lang];
 ---
@@ -169,17 +171,6 @@ const copy = {
   </section>
 
   <section class="band">
-    <div class="container split top">
-      <div class="text">
-        <h2>{copy.connectTitle}</h2>
-        {copy.connectText.map((p) => <p>{p}</p>)}
-        <a class="btn btn-primary" href={href(lang, 'integrations')}>{copy.connectCta}</a>
-      </div>
-      <DefinitionExample lang={lang} />
-    </div>
-  </section>
-
-  <section class="band white">
     <div class="container split">
       <div class="text">
         <h2>{copy.aiTitle}</h2>
@@ -187,6 +178,17 @@ const copy = {
         <a class="btn btn-primary" href={href(lang, 'ai')}>{copy.aiCta}</a>
       </div>
       <Shot src={consoleShot(lang, 'discover')} alt={copy.aiAlt} />
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="container split top">
+      <div class="text">
+        <h2>{copy.connectTitle}</h2>
+        {copy.connectText.map((p) => <p>{p}</p>)}
+        <a class="btn btn-primary" href={href(lang, 'integrations')}>{copy.connectCta}</a>
+      </div>
+      <DefinitionExample lang={lang} />
     </div>
   </section>
 

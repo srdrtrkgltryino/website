@@ -1,6 +1,6 @@
 # Tryino
 
-> Tryino is a software company in Istanbul. It makes Ino Loyalty, a loyalty platform for retailers and online stores that keeps the points a customer earns online and in store in one account.
+> Tryino is a software company in Istanbul. It makes Ino Loyalty, an agentic loyalty platform for retail and e-commerce. Companies use it to run one loyalty program for their online shop and stores, and to prepare campaigns with AI agents that a person on their team approves.
 
 ## Ino Loyalty
 - [Overview](https://www.tryino.com/ino-loyalty): what the platform does

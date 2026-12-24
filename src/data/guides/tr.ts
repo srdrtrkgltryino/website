@@ -5,10 +5,10 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Sadakat programının maliyeti nasıl hesaplanır? Örnekli hesap',
     description: 'Üye cirosu, puan değeri ve harcanan puan oranıyla sadakat programının yıllık maliyetini hesaplayın. Örnek hesap ve Ino Loyalty\'de bakacağınız rakamlar.',
     h1: 'Sadakat programının maliyeti nasıl hesaplanır?',
-    answer: 'Üyelere yaptığınız yıllık satışı puanın satışa oranıyla, çıkan tutarı da harcanmasını beklediğiniz puan oranıyla çarpın. Kampanya puanlarını ve platform ücretini ekleyin. 50 milyon TL üye cirosu, %2 puan ve %65 harcama oranıyla puanların yıllık maliyeti 650.000 TL olur. Tryino\'nun sadakat platformu Ino Loyalty, üyelerdeki puanı ve bunun TL karşılığını tek ekranda gösterir. Tahmininizi gerçek rakamlarla oradan karşılaştırabilirsiniz.',
+    answer: 'Üyelere yaptığınız yıllık satışı puanın satışa oranıyla, çıkan tutarı da harcanmasını beklediğiniz puan oranıyla çarpın. Kampanya puanlarını ve platform ücretini ekleyin. 50 milyon TL üye cirosu, %2 puan ve %65 harcama oranıyla puanların yıllık maliyeti 650.000 TL olur. Programınız çalışmaya başladıktan sonra tahmininizi gerçek rakamlarla karşılaştırın. Tryino\'nun sadakat platformu Ino Loyalty\'de üyelerdeki puana ve TL karşılığına tek ekrandan bakabilirsiniz.',
     sections: [
       {h: 'Hesap için dört sayı', blocks: [
-        {p: 'İlkini satış raporunuzdan alırsınız. İkinci ve üçüncüye siz karar verirsiniz. Sonuncusu, program bir süre çalışana kadar tahmindir.'},
+        {p: 'İlki satış raporunuzda var. İkinci ve üçüncü sizin kararınız. Sonuncusu, program bir süre çalışana kadar tahmin olarak kalacak.'},
         {table: {head: ['Bilgi', 'Örnek'], rows: [
           ['Üyelere yapılan yıllık satış', '50.000.000 TL'],
           ['Kazanılan puan', 'Her 10 TL için 1 puan'],
@@ -23,7 +23,7 @@ export const tr: Record<GuideSlug, Guide> = {
           'Hepsi harcanırsa değeri: 5.000.000 × 0,20 TL = 1.000.000 TL. Bu, üye cirosunun %2\'si.',
           '%65\'i harcanırsa: 650.000 TL.',
         ]},
-        {p: 'Kalan %35, süresi dolan ya da kullanılmayan hesaplarda duran puanlardır. Bütçeyi düşük bir harcama oranına güvenerek kurmayın. Puanı az harcanan program ucuza gelir, fakat müşterinin de programdan pek bir şey almadığını gösterir.'},
+        {p: 'Kalan %35, süresi dolan ya da kullanılmayan hesaplarda duran puanlardır. Bütçeyi düşük bir harcama oranına güvenerek kurmayın. Puanların az harcanması size ucuza geliyor gibi görünse de müşterinin programdan pek bir şey almadığına işaret.'},
         {p: '650.000 TL, kasada yaptığınız indirimin tutarı. Müşteri puanı zaten alacağı bir üründe kullandıysa size maliyeti de bu kadardır. Puan sayesinde fazladan bir ürün aldıysa maliyetiniz o ürünün alış fiyatına yaklaşır.'},
       ]},
       {h: 'Bütçede sık unutulanlar', blocks: [
@@ -41,12 +41,12 @@ export const tr: Record<GuideSlug, Guide> = {
       {h: 'Henüz harcanmamış puanlar', blocks: [
         {p: 'Üyelerin hesabındaki puan, ileride vereceğiniz bir indirimdir. Her ay üç şeye bakın: üyelerde kaç puan var, bunun TL karşılığı ne kadar, önümüzdeki 30 ve 90 günde ne kadarının süresi dolacak. TFRS 15 uygulayan firmalarda bu puanlar genellikle satış gelirinin bir kısmının ertelenmesini gerektirir. Puan değerini ve geçerlilik süresini belirlemeden önce mali müşavirinizle konuşun.'},
         {shot: 'economy', alt: 'Ino Console puan ekonomisi ekranı: üyelerdeki puan, yükümlülük, kazanılan ve harcanan puan, süresi dolacak puanlar'},
-        {p: 'Ino Loyalty\'de bu rakamlar Puan ekonomisi ekranında durur ve CSV olarak indirilir. Görseldeki sayılar bir demo firmaya ait.'},
+        {p: 'Ino Loyalty\'de bu rakamlar Puan ekonomisi ekranında, isterseniz CSV olarak indirebilirsiniz. Görseldeki sayılar bir demo firmaya ait.'},
       ]},
     ],
     faq: [
       ['Puan oranı yüzde kaç olmalı?', 'Kâr marjınızdan geriye doğru gidin. Yılda karşılayabileceğiniz tutarı üye cirosuna bölün, sonra ortalama bir siparişin kaç TL\'lik puan kazandırdığına bakın. 500 TL\'lik alışverişten 2 TL kazanan müşteri bunu fark etmeyebilir.'],
-      ['Puanların süresi dolmalı mı?', 'Süre koymak hem birikecek yükümlülüğü sınırlar hem de üyeye geri gelmesi için bir sebep verir. "Kazandıktan 12 ay sonra biter" kuralını anlatmak kolaydır. Puan bitmeden önce üyeye haber verin.'],
+      ['Puanların süresi dolmalı mı?', 'Süre koymanızı öneririz. Birikecek yükümlülük sınırlı kalıyor, üyenin de geri gelmek için bir sebebi oluyor. "Kazandıktan 12 ay sonra biter" anlatması kolay bir kural. Puan bitmeden önce üyeye haber verin.'],
       ['Puanın değerini sonradan değiştirebilir miyiz?', 'Değiştirebilirsiniz, fakat düşürdüğünüzde üyenin kazandığı bir şeyi azaltmış olursunuz. Düşük bir oranla başlayıp kampanyalarla artırmak daha az sorun çıkarır.'],
     ],
   },
@@ -55,7 +55,7 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Mağaza ve e-ticarette ortak puan sistemi nasıl kurulur?',
     description: 'Mağazada kazanılan puanı internette harcatmak için gerekenler: müşteriyi tanıma, kasa bağlantısı, internetsiz satış ve denemeler. Ino Loyalty\'den örneklerle.',
     h1: 'Mağaza ve e-ticarette ortak puan nasıl kurulur?',
-    answer: 'Puan bakiyesini tek bir yerde tutmanız ve hem online mağazanın hem de kasaların bakiyeyi oradan sorması gerekir. Bunun için müşteriyi iki tarafta da tanıyacağınız bir bilgiye, her sistemden bir bağlantıya ve kasa internetsiz kaldığında ne yapılacağına dair bir kurala ihtiyacınız var. Tryino\'nun sadakat platformu Ino Loyalty bu bakiyeyi tek yerde tutar, mağazanız ve kasalarınız ona bağlanır.',
+    answer: 'Puan bakiyesini tek bir yerde tutmanız ve hem online mağazanın hem de kasaların bakiyeyi oradan sorması gerekir. Bunun için müşteriyi iki tarafta da tanıyacağınız bir bilgiye, her sistemden bir bağlantıya ve kasa internetsiz kaldığında ne yapılacağına dair bir kurala ihtiyacınız var. Tryino\'nun sadakat platformu Ino Loyalty\'de mağazanızı ve kasalarınızı aynı bakiyeye bağlayabilirsiniz.',
     sections: [
       {h: 'Müşteriyi nasıl tanıyacaksınız?', blocks: [
         {p: 'En pratik bilgi cep telefonu numarası. Müşteri ezbere bilir, kasada söyleyebilir. Üyelik sırasında SMS ile doğrulayın, yoksa yanlış yazılan bir rakam yüzünden puan başkasına gider.'},
@@ -68,11 +68,11 @@ export const tr: Record<GuideSlug, Guide> = {
           ['Kasada kampanya indirimi', 'Var', 'Yalnız kasanın kendi uygulayabildiği kurallar'],
           ['Kasa tarafında gereken iş', 'Kasa yazılımı API çağırır', 'Günlük satış dosyası; birçok kasada zaten bulunur'],
         ]}},
-        {p: 'Bazı firmalar önce gece dosyasıyla başlar, üyeler puan toplar. Kasada harcama sonradan eklenir. Bu yolu seçerseniz mağaza ekibine dünkü alışverişin puanının bu sabah görüneceğini anlatın. En çok bu sorulacak.'},
+        {p: 'Önce gece dosyasıyla başlayıp üyelerin puan toplamasını sağlayabilir, kasada harcamayı sonradan ekleyebilirsiniz. Bu yolu seçerseniz mağaza ekibine dünkü alışverişin puanının bu sabah görüneceğini anlatın. En çok bu sorulacak.'},
       ]},
       {h: 'Bağlantı kesildiğinde ne olacak?', blocks: [
-        {p: 'Kasa satışa devam etmeli. Satışları saklar, bağlantı gelince gerçek satış saatiyle gönderir. Pazar günü yapılan satış sisteme pazartesi ulaşsa bile pazar gününün kampanyasından yararlanmalı, saat bu yüzden gerekli.'},
-        {p: 'Puan harcamak biraz daha zor, çünkü aynı puan iki kasada birden kullanılabilir. Ino Loyalty\'de her üyenin bakiyesinin bir bölümünü geceden mağazalara ayırabilirsiniz. İnternetsiz kalan kasa bu bölümü harcatır, online mağaza da ayrılan süre bitene kadar ona dokunmaz.'},
+        {p: 'Kasa satışa devam etmeli, biriken satışları bağlantı geldiğinde gerçek satış saatiyle göndermeli. Pazar günü yapılan satış sisteme pazartesi ulaşsa bile pazar gününün kampanyasından yararlanmalı, saat bu yüzden gerekli.'},
+        {p: 'Puan harcamak biraz daha zor, çünkü aynı puan iki kasada birden kullanılabilir. Ino Loyalty\'de her üyenin bakiyesinin bir bölümünü geceden mağazalara ayırabilirsiniz. Kasa internetsiz kaldığında üye bu bölümü harcayabiliyor. Ayrılan süre bitene kadar aynı puan online mağazada kullanılamıyor.'},
       ]},
       {h: 'İadeleri baştan konuşun', blocks: [
         {p: 'Müşteri internetten aldığı ürünü mağazaya geri getirecek. Puanın aynı sipariş üzerinden düzeltilebilmesi için kasanın ilk siparişin numarasını bilmesi gerekir. Hesabın nasıl yapıldığını iade rehberimizde anlattık.'},
@@ -86,17 +86,17 @@ export const tr: Record<GuideSlug, Guide> = {
           'Online siparişin bir ürününü mağazadan iade edin.',
           'Üye olmayan bir müşteriye satış yapın.',
         ]},
-        {p: 'Birkaç hafta bir iki mağazada kullanın. Sizin aklınıza gelmeyen durumları mağaza çalışanları bulur.'},
+        {p: 'Birkaç hafta bir iki mağazada kullanın. Sizin aklınıza gelmeyen durumları mağaza çalışanlarınızdan duyacaksınız.'},
       ]},
-      {h: 'Ino Loyalty bunu nasıl yapıyor?', blocks: [
-        {p: 'Ino Loyalty\'de her üyenin tek bir hesabı olur. Online mağaza, mobil uygulama ve kasalar aynı bakiyeyi okur, puanı aynı hesaba yazar. Bir sipariş iki kez gönderilirse Ino sipariş numarasını tanır ve bir kez kaydeder.'},
-        {p: 'Online mağaza bir tanım dosyasıyla bağlanır. Kasa ise satış sırasında Ino API\'sini çağırabilir ya da satış dosyasını günde bir kez gönderebilir. Dosyayla başlayıp sonradan API\'ye geçerseniz puan kurallarınız ve üye hesaplarınız aynı kalır.'},
+      {h: 'Ino Loyalty\'de nasıl?', blocks: [
+        {p: 'Ino Loyalty\'de her üyenin tek bir hesabı var. Online mağazanız, mobil uygulamanız ve kasalarınız aynı bakiyeyle çalışıyor. Bir sipariş yanlışlıkla iki kez gönderildiğinde sipariş numarası aynı olduğu için puan ikinci kez verilmiyor.'},
+        {p: 'Online mağazanızı bir tanım dosyasıyla bağlayabilirsiniz. Kasa için iki seçeneğiniz var: satış sırasında Ino API\'sini çağırmak ya da satış dosyasını günde bir kez göndermek. Dosyayla başlayıp sonradan API\'ye geçerseniz puan kurallarınız ve üye hesaplarınız aynı kalır.'},
       ]},
     ],
     faq: [
-      ['Kasaları değiştirmemiz gerekir mi?', 'Çoğu zaman gerekmez. API çağırabilen ya da satışlarını dosya olarak verebilen kasa bağlanabilir.'],
+      ['Kasaları değiştirmemiz gerekir mi?', 'Çoğu zaman gerekmiyor. API çağırabilen ya da satışlarını dosya olarak verebilen bir kasayı bağlayabilirsiniz.'],
       ['Eski programdaki puanlar ne olacak?', 'Açılış bakiyesi olarak yükleyin ve bir geçerlilik süresi verin. Geçişten önce üyelere eski puanlarının yeni programda kaç TL edeceğini bildirin.'],
-      ['Müşteri mağazada üye olabilir mi?', 'Evet. Kasiyer telefon numarasını girebilir ya da müşteri QR kodu okutup formu kendisi doldurur. Kasada sıra varken ikincisi daha hızlı olur.'],
+      ['Müşteri mağazada üye olabilir mi?', 'Evet. Kasiyer telefon numarasını girebilir ya da müşteri QR kodu okutup formu kendisi doldurabilir. Kasada sıra varken ikincisi daha hızlı.'],
     ],
   },
 
@@ -104,7 +104,7 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'İade edilen üründe puan ne olur? Örnekli hesap',
     description: 'Kısmi ve tam iadede puan nasıl geri alınır, harcanmışsa ne yapılır, kampanya puanı nasıl düzeltilir? Örnek hesap ve Ino Loyalty\'deki üç iade politikası.',
     h1: 'İade edilen üründe puan ne olmalı?',
-    answer: 'Müşteride kalan ürünlerin puanını yeniden hesaplayın, fazla verileni geri alın. İade, kampanyanın koşulunu bozuyorsa kampanya puanının kalıp kalmayacağına önceden karar verin. Müşteri iade ettiği ürünü puanla ödediyse o puanlar hesabına döner. Tryino\'nun sadakat platformu Ino Loyalty\'de iade politikasını bir kez seçersiniz, iade geldiğinde puan ona göre düzeltilir.',
+    answer: 'Müşteride kalan ürünlerin puanını yeniden hesaplayın, fazla verileni geri alın. İade, kampanyanın koşulunu bozuyorsa kampanya puanının kalıp kalmayacağına önceden karar verin. Müşteri iade ettiği ürünü puanla ödediyse o puanları hesabına geri verin. Tryino\'nun sadakat platformu Ino Loyalty\'de iade politikasını bir kez seçmeniz yeterli, puanlar her iadede ona göre düzeltiliyor.',
     sections: [
       {h: 'Üç ürünlük bir örnek', blocks: [
         {p: 'Üye 1.000 TL, 600 TL ve 400 TL\'lik üç ürün alıyor. Programda her 10 TL için 1 puan var. Ayrıca 1.500 TL üzeri sepetlere iki kat puan veriliyor. Üye 200 puan programdan, 200 puan kampanyadan olmak üzere 400 puan kazanıyor. Sonra 600 TL\'lik ürünü iade ediyor.'},
@@ -114,19 +114,19 @@ export const tr: Record<GuideSlug, Guide> = {
           ['Kampanya puanına dokunmamak', '340', '60'],
           ['Kampanya puanından iade edilen ürünün payını almak', '280', '120'],
         ]}},
-        {p: 'İlk yöntem firmayı korur, sınırı geçmek için ürün ekleyip sonra iade edenleri önler. İkincisi daha pahalıdır ama müşteriye anlatması kolaydır. Hangisini seçerseniz program koşullarına yazın.'},
+        {p: 'Sınırı geçmek için ürün ekleyip sonra iade edenlerden çekiniyorsanız ilk yöntem daha güvenli. İkincisi daha pahalı ama müşteriye anlatması kolay. Hangisini seçerseniz program koşullarına yazın.'},
       ]},
       {h: 'Puan çoktan harcandıysa', blocks: [
-        {p: 'Üye 400 puanın hepsini ertesi gün kullanmış, siz 260 puan geri alacaksınız. Bakiyenin eksiye düşmesine izin verip yeni alışverişlerle kapanana kadar harcamayı durdurabilirsiniz. Ya da bakiyeyi sıfırda bırakır, farkı üstlenirsiniz.'},
-        {p: 'Bu durumu baştan önlemek de mümkün. Kazanılan puanı iade süresi bitene kadar beklemede tutarsınız. İade süreniz 14 günse üye puanını görür, 14 gün sonra harcar. İadenin çok olduğu giyimde işe yarar. Markette ise müşteriyi gereksiz yere bekletir.'},
+        {p: 'Üye 400 puanın hepsini ertesi gün kullanmış, siz 260 puan geri alacaksınız. Bakiyenin eksiye düşmesine izin verip yeni alışverişlerle kapanana kadar harcamayı durdurabilirsiniz. Bir başka seçenek de bakiyeyi sıfırda bırakıp farkı üstlenmek.'},
+        {p: 'Bu durumu baştan önlemek de mümkün. Kazanılan puanı iade süresi bitene kadar beklemede tutabilirsiniz. İade süreniz 14 günse üye puanını hemen görüyor ama ancak 14 gün sonra harcayabiliyor. İadenin çok olduğu giyimde işe yarayan bir yöntem. Markette müşteriyi gereksiz yere bekletmiş olursunuz.'},
       ]},
       {h: 'Müşteri puanla ödediyse', blocks: [
         {p: 'Puanla ödenen kısmı puan olarak, kalanını para olarak iade edin. Puanın geçerlilik tarihine de bakın. İade sürerken tarihi geçtiyse üyeye 30 gün gibi bir ek süre vermek gerekir.'},
         {p: 'Kuponda da benzer bir karar var. Siparişi siz iptal ettiyseniz ya da ürün kusurluysa kuponu geri verin. Müşteri yalnızca vazgeçtiyse birçok program kuponu yeniden vermez.'},
       ]},
-      {h: 'Ino Loyalty bunu nasıl yapıyor?', blocks: [
-        {p: 'Program ayarlarında üç hazır iade politikası var: müşteri dostu, dengeli ve sıkı. Birini seçip ayrıntılarını değiştirebilirsiniz. Varsayılan olan dengeli politika kampanyayı yeniden hesaplar, eksi bakiyeye izin verir, iadeyle dönen ve tarihi geçmiş puana 30 gün ek süre tanır. İsterseniz bir kampanyaya kendi iade kuralını verirsiniz.'},
-        {p: 'Mağazanız ya da kasanız iadeyi tamamlamadan önce sonucu Ino\'ya sorabilir. Çalışan, geri ödenecek tutarı ve puanı müşteri onaylamadan önce ekranda görür.'},
+      {h: 'Ino Loyalty\'de nasıl?', blocks: [
+        {p: 'Program ayarlarında üç hazır iade politikası var: müşteri dostu, dengeli ve sıkı. Birini seçip ayrıntılarını değiştirebilirsiniz. Varsayılan politika dengeli olan. Bunda kampanya yeniden hesaplanıyor, bakiye eksiye düşebiliyor, iadeyle dönen ve tarihi geçmiş puan için 30 gün ek süre var. İsterseniz bir kampanyaya ayrı bir iade kuralı da verebilirsiniz.'},
+        {p: 'İadeyi tamamlamadan önce sonucu mağazanızdan ya da kasanızdan sorgulayabilirsiniz. Böylece çalışanınız geri ödenecek tutarı ve puanı müşteriye onaydan önce söyleyebilir.'},
       ]},
     ],
     faq: [
@@ -172,24 +172,24 @@ export const tr: Record<GuideSlug, Guide> = {
       ]},
       {h: 'Demolardan sonra', blocks: [
         {p: 'Test ortamı isteyin ve programı kullanacak kişiler kendi başlarına bir kampanya kurmayı denesin. Yarım saatlik bu deneme ikinci bir sunumdan daha çok şey gösterir. Firmanın size yakın büyüklükte bir müşterisi varsa onunla konuşun. Yeni bir firmanın böyle bir müşterisi olmayabilir, o zaman sözleşmeye deneme süresi koydurun.'},
-        {p: 'Tek bir online mağazanız ve tek bir puan kuralınız varsa büyük bir platforma ihtiyacınız olmayabilir. E-ticaret altyapınızın uygulama mağazasındaki bir uygulama işinizi görür. Üye ve puan kayıtlarınızı düzenli tutarsanız ileride taşınmak da kolay olur.'},
+        {p: 'Tek bir online mağazanız ve tek bir puan kuralınız varsa büyük bir platforma ihtiyacınız olmayabilir. E-ticaret altyapınızın uygulama mağazasındaki bir uygulama yeterli olabilir. Üye ve puan kayıtlarınızı düzenli tutarsanız ileride taşınmak da kolay olur.'},
       ]},
-      {h: 'Ino Loyalty bu soruların bir kısmına ne cevap veriyor?', blocks: [
+      {h: 'Ino Loyalty\'nin bu soruların bir kısmına cevabı', blocks: [
         {ul: [
-          'Kampanya: Ekibiniz beş adımda kendisi hazırlar ya da fikrini bir cümleyle yazar, taslağı Ino AI çıkarır.',
-          'Deneme: Kampanyayı müşteriler görmeden önce örnek bir sepette denersiniz.',
-          'Onay: Kampanya, onay yetkisi olan biri onayladıktan sonra yayına girer.',
-          'İade: Üç politikadan birini seçer, ayrıntılarını değiştirirsiniz. Müşteride kalan ürünlerin puanı yeniden hesaplanır.',
-          'Bağlantılar: E-ticaret altyapısı, kasa ve pazarlama araçları kendinizin de düzenleyebileceği bir tanım dosyasıyla bağlanır.',
-          'Üye verisi: Tryino\'nun bulutunda ya da kendi Azure hesabınızda durabilir.',
-          'Veri talepleri: Silme ve bilgi talepleri, kalan yasal süreyle birlikte tek ekranda listelenir.',
+          'Kampanya: Ekibiniz beş adımda kendisi hazırlayabilir ya da fikrini bir cümleyle yazıp taslağı Ino AI\'dan isteyebilir.',
+          'Deneme: Kampanyayı müşteriler görmeden önce örnek bir sepette deneyebilirsiniz.',
+          'Onay: Kampanyayı yayına almak için onay yetkisi olan birinin onayı gerekiyor.',
+          'İade: Üç politikadan birini seçip ayrıntılarını değiştirebilirsiniz. Puan, müşteride kalan ürünlere göre yeniden hesaplanıyor.',
+          'Bağlantılar: E-ticaret altyapınızı, kasanızı ve pazarlama araçlarınızı kendinizin de düzenleyebileceği bir tanım dosyasıyla bağlıyorsunuz.',
+          'Üye verisi: Tryino\'nun bulutunu ya da kendi Azure hesabınızı seçebilirsiniz.',
+          'Veri talepleri: Silme ve bilgi talepleri, kalan yasal süreyle birlikte tek ekranda.',
         ]},
       ]},
     ],
     faq: [
-      ['Kendimiz yazsak olmaz mı?', 'Puan kazandırmayı yazmak kısa sürer. Asıl zaman iadelere, süresi dolan puanlara, çakışan kampanyalara, internetsiz kasalara ve veri taleplerine gider. Sonrasında birinin bakımını da yapması gerekir. Bu işe ayıracak bir ekibiniz varsa düşünülebilir.'],
+      ['Kendimiz yazsak olmaz mı?', 'Puan kazandırmayı yazmak kısa sürüyor. Asıl zaman iadelere, süresi dolan puanlara, çakışan kampanyalara, internetsiz kasalara ve veri taleplerine gidiyor. Sonrasında birinin bakımını da yapması gerekecek. Bu işe ayıracak bir ekibiniz varsa düşünülebilir.'],
       ['Programa başlamak ne kadar sürer?', 'En çok bağlantılara ve kurallarda ne kadar çabuk anlaştığınıza bağlı. Firmadan sizin yapmanız gereken işlerin listesini isteyin, gecikme genellikle orada olur.'],
-      ['Ino Loyalty bu sorulara ne cevap veriyor?', 'Listeyi demoya getirin, soruları ekranda tek tek cevaplayalım. Yapamadığımız bir şey varsa onu da söyleriz.'],
+      ['Ino Loyalty bu sorulara ne cevap veriyor?', 'Listeyi demoya getirin, soruları ekranda tek tek cevaplayalım. Yapamadığımız bir şey varsa onu da söyleyeceğiz.'],
     ],
   },
 
@@ -197,17 +197,17 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Yapay zekâ ile sadakat kampanyası nasıl hazırlanır?',
     description: 'Ino Loyalty\'de adım adım örnek: alışverişi bırakan üyeleri bulma, bir cümleden kampanya taslağı çıkarma, sepette deneme, onay ve kontrol grubuyla ölçme.',
     h1: 'Yapay zekâ ile sadakat kampanyası hazırlamak',
-    answer: 'Yapay zekâ müşteri grubu bulurken, fikrinizi kampanya taslağına çevirirken ve sonucu özetlerken işe yarar. Üye sayısı ve maliyet sadakat sisteminizden gelmeli, kampanyayı da bir kişi onaylamalı. Aşağıda bu adımları Ino Loyalty ekranlarında görebilirsiniz.',
+    answer: 'Müşteri grubu bulmak, fikrinizi kampanya taslağına çevirmek ve sonucu özetlemek için yapay zekâdan yararlanabilirsiniz. Üye sayısı ve maliyet sadakat sisteminizden gelmeli, kampanyayı da bir kişi onaylamalı. Aşağıda bu adımları Ino Loyalty ekranlarında görebilirsiniz.',
     sections: [
       {h: '1. Müşteri grubunu bulun', blocks: [
-        {p: 'Ino Console\'da Segmentler ekranını açıp "Ino AI ile keşfet" düğmesine basın. Sistem üyelerin alışverişlerini tarar, Ino AI içlerinden birkaç grup seçer ve her biri için bir kampanya önerir.'},
+        {p: 'Ino Console\'da Segmentler ekranını açıp "Ino AI ile keşfet" düğmesine basın. Üyelerinizin alışverişlerinden çıkan birkaç grup ve her biri için bir kampanya önerisi göreceksiniz.'},
         {shot: 'discover', alt: 'Ino AI\'ın önerdiği müşteri grupları. 90 gündür alışveriş yapmayan yaklaşık 860 düzenli müşteri de listede'},
         {p: 'Demo firmamızda çıkan gruplardan biri "Uzaklaşan sadık üyeler". Son bir yılda en az üç alışveriş yapmış, 90 gündür gelmeyen yaklaşık 860 kişi. Kural kartın üzerinde yazıyor, istediğiniz grubun bu olup olmadığına bakın. Uygunsa segment olarak kaydedin.'},
       ]},
       {h: '2. Ne sunacağınızı yazın', blocks: [
         {p: 'Yeni bir kampanya açıp bir cümleyle anlatın. Örneğin "Hafta sonu Gold üyelere dış giyimde iki kat puan".'},
         {shot: 'campaign-ai', alt: 'Ino AI\'ın bir cümleden çıkardığı kampanya taslağı. Kategori, günler, tarihler ve kademe doldurulmuş'},
-        {p: 'Ino AI kategoriyi, günleri, hedef kitleyi ve ödülü doldurur. Cümlede yazmayan ama kendi seçtiği şeyleri de listeler. Görseldeki örnekte bitiş tarihi verilmediği için kampanyayı 30 günlük kurmuş. Bu listeyi mutlaka okuyun, söylemediğiniz bir tarih kolayca gözden kaçar.'},
+        {p: 'Taslakta kategori, günler, hedef kitle ve ödül doldurulmuş olarak geliyor. Yanında, cümlenizde yazmayan ama Ino AI\'ın kendi seçtiği şeylerin bir listesi var. Görseldeki örnekte bitiş tarihi verilmediği için kampanyayı 30 günlük kurmuş. Bu listeyi mutlaka okuyun, söylemediğiniz bir tarih kolayca gözden kaçar.'},
         {p: 'Cümleye ne kadar bilgi koyarsanız tahmine o kadar az iş kalır. Grubu, ürünleri, ödülü, tarihleri ve bütçeyi yazın.'},
       ]},
       {h: '3. Örnek sepette deneyin', blocks: [
@@ -215,9 +215,9 @@ export const tr: Record<GuideSlug, Guide> = {
         {shot: 'test', alt: 'Ino Console\'da kampanyanın test adımı, örnek sepet ve sonucu'},
       ]},
       {h: '4. Onaya gönderin', blocks: [
-        {p: 'Onaydan önce Ino, son 200 sepeti bu kampanyayla dener. Onaylayacak kişi aylık beklenen maliyeti, kampanyanın kaç sepette geçerli olduğunu ve hangi kampanyalarla çakıştığını kısa bir özetten okur.'},
+        {p: 'Kampanya onaya giderken son 200 sepetle deneniyor. Onaylayacak kişi aylık beklenen maliyeti, kampanyanın kaç sepette geçerli olduğunu ve hangi kampanyalarla çakıştığını kısa bir özetten okuyabilir.'},
         {shot: 'approval', alt: 'Onaylayıcı özeti, beklenen maliyet, bütçe uyarısı ve çakışan kampanyalar'},
-        {p: 'Özetin altındaki uyarılar sistemin kendi hesabından gelir. Üstteki metni Ino AI yazar ve yanılabilir. Onaylayan kişi ikisini de okumalı.'},
+        {p: 'Özetin altındaki uyarılar sistemin kendi hesabı. Üstteki metin Ino AI\'ın, yani yanlış olabilir. Onaylayan kişi ikisini de okumalı.'},
       ]},
       {h: '5. Sonuca bakın', blocks: [
         {p: 'Kampanyayı kurarken bir kontrol grubu ayırın. Bu üyeler tekliften yararlanmaz. Teklif alanların %12\'si, kontrol grubunun %9\'u geri geldiyse kampanyanın getirdiği yaklaşık %3\'tür. Kontrol grubu olmasaydı %12\'nin hepsini kampanyaya yazacaktınız.'},
@@ -225,7 +225,7 @@ export const tr: Record<GuideSlug, Guide> = {
       ]},
     ],
     faq: [
-      ['Ino AI kampanyayı kendisi başlatabilir mi?', 'Hayır. Taslağı hazırlar, kampanyayı onay yetkisi olan bir kişi başlatır.'],
+      ['Ino AI kampanyayı kendisi başlatabilir mi?', 'Hayır. Ino AI\'dan yalnız taslak isteyebilirsiniz. Kampanyayı başlatmak için onay yetkisi olan bir kişi gerekiyor.'],
       ['Taslakta en çok ne yanlış çıkar?', 'Tarih aralığı, fazla geniş seçilmiş kategori ve unutulan üye başına sınır. Örnek sepet ve seçimler listesi bunları yakalamak için var.'],
       ['Kontrol grubu ne kadar büyük olmalı?', 'Yüzde on ile başlanabilir. Birkaç yüz üyelik bir kampanyada sonuç tesadüfen de oynar, bu yüzden yalnız büyük farkları dikkate alın.'],
     ],
@@ -235,7 +235,7 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'E-ticaret sitesini sadakat programına bağlama, adım adım',
     description: 'Online mağazayı tek bir tanım dosyasıyla Ino Loyalty\'ye bağlama örneği: dosyayı oluşturma, yapay zekâ asistanına doldurtma, kontrol ve ilk test siparişleri.',
     h1: 'E-ticaret sitesi sadakat programına nasıl bağlanır?',
-    answer: 'Mağazanızın ödenen siparişleri ve iadeleri sadakat sistemine bildirmesi gerekir. Ino Loyalty\'de bu bildirimleri tek bir tanım dosyasında anlatırsınız. Dosyayı hazır bir iskeletten oluşturur, mağazanızın alan adlarını yazar, bir komutla kontrol edip test ortamına kurarsınız.',
+    answer: 'Mağazanızın ödenen siparişleri ve iadeleri sadakat sistemine bildirmesi gerekir. Ino Loyalty\'de bu bildirimleri tek bir tanım dosyasında anlatıyorsunuz. Hazır bir iskeletle başlayıp mağazanızın alan adlarını yazmanız, sonra dosyayı bir komutla kontrol edip test ortamına kurmanız yeterli.',
     sections: [
       {h: 'Neler gerekiyor?', blocks: [
         {ul: [
@@ -244,25 +244,25 @@ export const tr: Record<GuideSlug, Guide> = {
           'Ino Loyalty test ortamı ve o ortamın API anahtarı',
           'Terminal kullanabilen biri',
         ]},
-        {p: 'Önce Ino Hub\'a bakın. Altyapınız için onaylı bir tanım varsa Ino Console\'dan kurarsınız, bu rehberin çoğuna gerek kalmaz.'},
+        {p: 'Önce Ino Hub\'a bakın. Altyapınız için onaylı bir tanım varsa Ino Console\'dan kurabilirsiniz, bu rehberin çoğuna ihtiyacınız kalmıyor.'},
       ]},
       {h: '1. Dosyayı oluşturun', blocks: [
         {code: 'brew install tryinoteam/tap/ino\nino connector definition new ./magazam --id local_magazam --kind ecommerce'},
-        {p: 'İkinci komut bir klasör açar. İçinde connector.json ve alanları açıklayan RULES.md bulunur. İskelet, Ino\'nun kontrolünden geçen haliyle gelir. Yani çalışan bir dosyayı değiştirerek ilerlersiniz.'},
+        {p: 'İkinci komuttan sonra yeni bir klasörünüz olacak. İçinde connector.json ve alanları açıklayan RULES.md var. İskelet Ino\'nun kontrolünden geçmiş durumda, yani çalışan bir dosyayı değiştirerek ilerliyorsunuz.'},
       ]},
       {h: '2. Mağazanızın alanlarını yazın', blocks: [
-        {p: 'Mağazadan gelen her bildirimin karşısına Ino\'da yapılacak işlem yazılır. Aşağıdaki örnekte ödenen sipariş satışa dönüşüyor, sipariş numarası da order.code alanından okunuyor.'},
+        {p: 'Mağazadan gelen her bildirimin karşısına Ino\'da yapılacak işlemi yazın. Aşağıdaki örnekte ödenen sipariş satışa dönüşüyor, sipariş numarası da order.code alanından okunuyor.'},
         {code: '"routes": [{\n  "topics": ["orders/paid"],\n  "operation": "transaction.create",\n  "payload": {\n    "order_number": { "from": "order.code" }\n  }\n}]'},
-        {p: 'Dosyayı kendiniz doldurabilir ya da bir yapay zekâ asistanına verebilirsiniz. Klasörü Claude Code gibi bir araçta açın, altyapının API belgesini ekleyin ve RULES.md\'ye uyarak connector.json dosyasını tamamlamasını isteyin. Öncesinde ino agent setup komutunu çalıştırırsanız asistan için hazırladığımız talimatlar da kurulur.'},
+        {p: 'Dosyayı kendiniz doldurabilir ya da bir yapay zekâ asistanına verebilirsiniz. Klasörü kullandığınız asistanda açın, altyapının API belgesini ekleyin ve RULES.md\'ye uyarak connector.json dosyasını tamamlamasını isteyin. Öncesinde ino agent setup komutunu çalıştırırsanız asistan için hazırladığımız talimatlar da kurulur.'},
         {p: 'API anahtarını dosyaya yazmayın. Onu kurulum sırasında gireceksiniz.'},
       ]},
       {h: '3. Kontrol edin', blocks: [
         {code: 'ino connector package check ./magazam/connector.json'},
-        {p: 'Komut bütün hataları tek seferde listeler ve dosyanın neresinde olduklarını gösterir. Listeyi asistana geri verin, kontrol geçene kadar tekrarlayın.'},
+        {p: 'Hataların hepsini, dosyadaki yerleriyle birlikte tek listede göreceksiniz. Listeyi asistana geri verin, kontrol geçene kadar tekrarlayın.'},
       ]},
       {h: '4. Test ortamına kurun', blocks: [
         {code: 'ino connector package save ./magazam/connector.json\nino connector package preview local_magazam 1.0.0 \\\n  --set baseUrl=https://test.magazam.com --set channel=WEB'},
-        {p: 'Önizleme, dosyanın hangi adrese bağlanacağını, hangi işlemleri yazacağını ve mağazaya hangi olayları göndereceğini listeler. Listeyi okuduktan sonra önizlemenin verdiği kodla ino connector package install komutunu çalıştırın. Liste değişirse eski kod geçersiz olur, yeniden bakmanız gerekir.'},
+        {p: 'Önizlemede dosyanın hangi adrese bağlanacağı, hangi işlemleri yazacağı ve mağazaya hangi olayları göndereceği yazıyor. Listeyi okuduktan sonra önizlemenin verdiği kodla ino connector package install komutunu çalıştırın. Liste değişirse eski kod geçersiz olur, yeniden bakmanız gerekir.'},
       ]},
       {h: '5. Birkaç sipariş deneyin', blocks: [
         {ul: [
@@ -275,13 +275,13 @@ export const tr: Record<GuideSlug, Guide> = {
         {p: 'Hepsi doğruysa aynı kurulumu canlı ortamda, canlı mağazanın adresi ve anahtarıyla yapın.'},
       ]},
       {h: 'Tanım dosyası yetmezse', blocks: [
-        {p: 'Bazı altyapılara yalnız kendi yazılım kütüphaneleriyle ulaşılır, bazıları da HTTP dışında bir protokol kullanır. Bunlar için sunucunuzda çalışan ve Ino API\'sini çağıran küçük bir bağlayıcı yazılır. Komut satırı aracı Node.js, Python ya da C# ile bir başlangıç projesi oluşturabilir.'},
+        {p: 'Bazı altyapılara yalnız kendi yazılım kütüphaneleriyle ulaşılıyor, bazılarında HTTP dışında bir protokol var. Bu durumda sunucunuzda çalışan ve Ino API\'sini çağıran küçük bir bağlayıcı yazmanız gerekiyor. Komut satırı aracıyla Node.js, Python ya da C# için bir başlangıç projesi oluşturabilirsiniz.'},
       ]},
     ],
     faq: [
-      ['Kendi dosyamızı Ino Console\'dan kurabilir miyiz?', 'Bugün kendi yazdığınız dosyalar komut satırından kuruluyor. Ino Console, Ino Hub\'daki onaylı tanımları kurar.'],
-      ['E-ticaret altyapısı API\'sini değiştirirse ne yaparız?', 'Dosyayı düzeltip sürüm numarasını yükseltir, yeni sürümü önce test ortamına kurarsınız. Puan kurallarınız ve üye kayıtlarınız bundan etkilenmez.'],
-      ['Dosya puan kurallarımızı değiştirebilir mi?', 'Hayır. Dosya sepeti ve siparişi iletir. Puanı ve indirimi, programınızdaki kurallara göre Ino hesaplar.'],
+      ['Kendi dosyamızı Ino Console\'dan kurabilir miyiz?', 'Bugün kendi yazdığınız dosyaları komut satırından kurabiliyorsunuz. Ino Console\'dan Ino Hub\'daki onaylı tanımları kurabilirsiniz.'],
+      ['E-ticaret altyapısı API\'sini değiştirirse ne yaparız?', 'Dosyayı düzeltip sürüm numarasını yükseltin, yeni sürümü önce test ortamına kurun. Puan kurallarınızda ve üye kayıtlarınızda bir değişiklik olmuyor.'],
+      ['Dosya puan kurallarımızı değiştirebilir mi?', 'Hayır. Dosyanın işi sepeti ve siparişi iletmek. Puan ve indirim, programınızdaki kurallara göre Ino\'da hesaplanıyor.'],
     ],
   },
 
@@ -289,12 +289,12 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Sadakat programını Claude ile yönetmek (MCP) · Ino Loyalty',
     description: 'Claude\'u MCP ile Ino Loyalty\'ye bağlayın, kampanya sonuçlarını Türkçe sorun, kampanya taslağı hazırlatın. Kurulum komutları ve örnek sorularla.',
     h1: 'Sadakat programını Claude ile yönetmek',
-    answer: 'Ino Loyalty\'nin bir MCP sunucusu var. MCP, Claude gibi asistanların başka yazılımlara bağlanma yöntemi. Bağlandıktan sonra Claude\'a kampanya sonuçlarını sorabilir, program kurallarınıza baktırabilir, kampanya ve segment taslağı hazırlatabilirsiniz. Kampanyanın başlaması için yine Ino Console\'da onay gerekir.',
+    answer: 'Ino Loyalty\'nin bir MCP sunucusu var. MCP, Claude gibi asistanların başka yazılımlara bağlanma yöntemi. Bağlandıktan sonra Claude\'a kampanya sonuçlarını sorabilir, program kurallarınıza baktırabilir, kampanya ve segment taslağı hazırlatabilirsiniz. Kampanyanın başlaması için yine Ino Console\'da onay gerekiyor.',
     sections: [
       {h: 'Kurulum', blocks: [
         {p: 'Ino komut satırı aracı ve yetkisi olan bir Ino Loyalty kullanıcısı yeterli. İlk denemeyi test ortamında yapın.'},
         {code: 'brew install tryinoteam/tap/ino\nino login --base-url https://api.inoloyalty.com/t/firma-kodunuz\nino agent setup --client claude-desktop --remote'},
-        {p: 'İkinci komut tarayıcıyı açar, iş hesabınızla giriş yaparsınız. Claude da yalnız sizin rolünüzün izin verdiği bilgilere ulaşır. Son komut Ino\'yu Claude\'un ayarlarına ekler ve eski ayarların yedeğini alır. Sohbete API anahtarı yapıştırmanız gerekmez.'},
+        {p: 'İkinci komuttan sonra açılan tarayıcı sayfasında iş hesabınızla giriş yapın. Claude\'un ulaşabildiği bilgiler sizin rolünüzle sınırlı. Son komutla Ino, Claude\'un ayarlarına ekleniyor, eski ayarlarınızın yedeği de duruyor. Sohbete API anahtarı yapıştırmanız gerekmiyor.'},
       ]},
       {h: 'Neler sorabilirsiniz?', blocks: [
         {ul: [
@@ -304,18 +304,18 @@ export const tr: Record<GuideSlug, Guide> = {
           '"İki kez kahve almış ama son 45 gündür almamış üyelerden segment oluştur."',
           '"Bu üyelere sonraki alışverişlerinde 100 puan veren, üç hafta sürecek bir kampanya taslağı hazırla."',
         ]},
-        {p: 'Teknik ekip de kullanabilir. Bir isteğin neden hata verdiğini ya da kupon kullanıldığında hangi olayın gönderildiğini sorduklarında Claude, Ino belgelerine ve kayıtlarına bakıp yanıtlar.'},
+        {p: 'Teknik ekip de kullanabilir. Bir isteğin neden hata verdiğini ya da kupon kullanıldığında hangi olayın gönderildiğini Claude\'a sorabilirler. Yanıtlar Ino belgelerine ve kayıtlarına dayanıyor.'},
       ]},
       {h: 'Bir örnek', blocks: [
         {p: 'Pazartesi toplantısına hazırlandığınızı düşünün. Geçen ayın kampanyalarını istiyorsunuz ve birinin en çok iki mağazada kullanıldığını görüyorsunuz. O üyelerin hangi kademelerde olduğunu soruyorsunuz. Sonra aynı kampanyanın diğer mağazalar için, gelecek cuma başlayacak bir taslağını istiyorsunuz.'},
         {p: 'Taslak Ino Console\'da sizin adınızla açılıyor. Örnek bir sepette deneyip onay için arkadaşınıza gönderiyorsunuz. O onaylamadan müşterilere bir şey yansımıyor.'},
       ]},
-      {h: 'Neleri yapmaz?', blocks: [
+      {h: 'Neleri yapamıyor?', blocks: [
         {ul: [
-          'Kampanya onaylamaz.',
-          'Canlı ortamda yalnız taslak yazar. Diğer değişiklikleri test ortamında yapabilir.',
-          'Üyelerin adını ve iletişim bilgilerini görmez, bu alanlar maskelidir.',
-          'Sadakat verinizle çalışır. Bir mağaza tadilat için bir hafta kapalı kaldıysa satışın neden düştüğünü siz söylemeden bilemez.',
+          'Kampanya onaylayamıyor.',
+          'Canlı ortamda yalnız taslak yazabiliyor. Diğer değişiklikler için test ortamını kullanın.',
+          'Üyelerin adını ve iletişim bilgilerini göremiyor, bu alanlar maskeli.',
+          'Sadakat verinizin dışını bilmiyor. Bir mağaza tadilat için bir hafta kapalı kaldıysa satışın neden düştüğünü sizin söylemeniz gerekiyor.',
         ]},
         {p: 'Üye verisini bir asistanla kullanmadan önce şirketinizin yapay zekâ kurallarına ve asistanın sağlayıcısıyla olan sözleşmenize bakın.'},
       ]},
@@ -334,9 +334,9 @@ export const tr: Record<GuideSlug, Guide> = {
       ]},
     ],
     faq: [
-      ['Başka asistanlarla çalışır mı?', 'MCP destekleyen asistanlarla çalışır. Kurulum komutu Claude Desktop, Claude Code, Cursor ve VS Code için hazır.'],
-      ['Bu bağlantıyı kapatabilir miyiz?', 'Evet. Bağlantı ortam bazında kapatılabilir. Rolü kaldırılan kişi asistan üzerinden de erişemez.'],
-      ['Yazılımcı olmak gerekir mi?', 'Kurulum üç komut. Sonrasında yalnız sohbete yazarsınız.'],
+      ['Başka asistanlarla da kullanabilir miyiz?', 'Evet, MCP destekleyen asistanlarla kullanabilirsiniz. Kurulum komutu Claude Desktop, Claude Code, Cursor ve VS Code için hazır.'],
+      ['Bu bağlantıyı kapatabilir miyiz?', 'Evet, her ortam için ayrı ayrı kapatabilirsiniz. Rolünü kaldırdığınız kişinin asistan üzerinden erişimi de bitiyor.'],
+      ['Yazılımcı olmak gerekir mi?', 'Hayır. Kurulum üç komut, sonrasında yalnız sohbete yazıyorsunuz.'],
     ],
   },
 
@@ -344,7 +344,7 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Sadakat uygulaması mı, platformu mu, kendi yazılımınız mı?',
     description: 'E-ticaret altyapısının modülünü, sadakat uygulamasını, Ino Loyalty gibi bir sadakat platformunu ve kendi yazılımınızı karşılaştırın. Hangisi kime yeter?',
     h1: 'Sadakat uygulaması mı, sadakat platformu mu, kendi yazılımınız mı?',
-    answer: 'Tek bir online mağazanız ve basit bir puan kuralınız varsa e-ticaret altyapınızın modülüyle ya da bir uygulamayla başlayın. Müşteriniz hem mağazadan hem siteden alıyorsa, kampanyalarda onay adımı gerekiyorsa ya da kendi sistemlerinizi bağlayacaksanız sadakat platformuna bakın. Kendi yazılımınızı yazmak, ona yıllarca bakacak bir ekibi olan firmalara uyar. Tryino\'nun geliştirdiği Ino Loyalty bu tür bir platformdur, Shopify mağazaları için ayrı bir Ino Loyalty uygulaması da var.',
+    answer: 'Tek bir online mağazanız ve basit bir puan kuralınız varsa e-ticaret altyapınızın modülüyle ya da bir uygulamayla başlayın. Müşteriniz hem mağazadan hem siteden alıyorsa, kampanyalarda onay adımı gerekiyorsa ya da kendi sistemlerinizi bağlayacaksanız sadakat platformuna bakın. Kendi yazılımınızı yazmak, ona yıllarca bakacak bir ekibiniz varsa düşünülebilir. Tryino\'nun geliştirdiği Ino Loyalty bir sadakat platformu, Shopify mağazaları için ayrı bir Ino Loyalty uygulaması da var.',
     sections: [
       {h: 'Dört seçenek', blocks: [
         {p: 'Biz bir sadakat platformu ve Shopify mağazaları için bir uygulama geliştiriyoruz, yani tablodaki iki satırda tarafız. Tablo ürün türlerini genel olarak anlatıyor. Bir ürün, bulunduğu satırda yazandan fazlasını ya da azını yapabilir, demoda kontrol edin.'},
@@ -365,8 +365,8 @@ export const tr: Record<GuideSlug, Guide> = {
         ]},
       ]},
       {h: 'Kendi yazılımını yazanların unuttukları', blocks: [
-        {p: 'İlk sürüm çabuk çıkar: bir bakiye tablosu ve siparişe puan ekleyen bir kural. Sonra müşteri, bir kısmını puanla ödediği siparişin yarısını iade eder. Puanların süresi dolmaya başlar. Aynı sepete iki kampanya uyar. Bir mağaza öğleden sonrayı internetsiz geçirir. Muhasebe, yıl sonunda kullanılmayan puanların kaç lira ettiğini sorar.'},
-        {p: 'Bunların hepsi çözülür. Kendi yazılımınızı hazır bir ürünün fiyatıyla karşılaştırırken bu işleri de hesaba katın. Üçüncü yılda bakımını kimin yapacağını da yazın.'},
+        {p: 'İlk sürüm çabuk çıkıyor: bir bakiye tablosu ve siparişe puan ekleyen bir kural. Zorluk, bir kısmı puanla ödenmiş bir siparişin yarısı iade edildiğinde ya da aynı sepete iki kampanya uyduğunda başlıyor. Süresi dolan puanlar, öğleden sonrayı internetsiz geçiren bir mağaza ve muhasebenin yıl sonunda kullanılmayan puanların tutarını sorması da listede.'},
+        {p: 'Bunların hepsinin çözümü var. Kendi yazılımınızı hazır bir ürünün fiyatıyla karşılaştırırken bu işleri de hesaba katın. Üçüncü yılda bakımını kimin yapacağını da yazın.'},
       ]},
       {h: 'Sonradan değiştirmek', blocks: [
         {p: 'Küçük başlamakta sorun yok, yeter ki kayıtlarınızı yanınızda götürebilin. Seçmeden önce üyeleri, geçerlilik tarihleriyle puan bakiyelerini ve izin kayıtlarını dışa aktarabildiğinize bakın. Puan kurallarınızı sistemin dışında bir yere de yazın.'},
@@ -387,7 +387,7 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Sadakat platformu kendi Azure hesabınızda mı çalışmalı?',
     description: 'Ortak bulut, size özel kurulum ve kendi bulut hesabınız: üye verisi nerede durur, güncellemeyi kim yapar, fatura kime gelir? Ino Loyalty\'de üç seçenek de var.',
     h1: 'Sadakat platformu kendi bulut hesabınızda mı çalışmalı?',
-    answer: 'Çoğu firma için sağlayıcının bulutu daha kolay, çünkü sunucu, güncelleme ve yedek işi sağlayıcıda kalır. Şirket kuralınız, bir sözleşme ya da bağlı olduğunuz kurum üye verisinin kendi hesabınızda durmasını istiyorsa kurulumu kendi bulut hesabınızda yaptırın. O zaman sunucu faturasını siz ödersiniz, BT\'de de bu hesaba bakacak biri gerekir. Ino Loyalty kendi Azure hesabınıza kurulabilir, bu seçeneğin adı Ino Private.',
+    answer: 'Çoğu firma için sağlayıcının bulutu daha kolay, çünkü sunucu, güncelleme ve yedek işiyle siz uğraşmıyorsunuz. Şirket kuralınız, bir sözleşme ya da bağlı olduğunuz kurum üye verisinin kendi hesabınızda durmasını istiyorsa kurulumu kendi bulut hesabınızda yaptırın. O zaman sunucu faturası size ait, BT\'de de bu hesaba bakacak birine ihtiyacınız var. Ino Loyalty\'yi kendi Azure hesabınıza kurdurabilirsiniz, bu seçeneğin adı Ino Private.',
     sections: [
       {h: 'Üç kurulum şekli', blocks: [
         {table: {head: ['', 'Ortak bulut', 'Size özel kurulum', 'Kendi bulut hesabınız'], rows: [
@@ -426,14 +426,14 @@ export const tr: Record<GuideSlug, Guide> = {
         ]},
       ]},
       {h: 'Ino Private\'ın ilk üç soruya cevabı', blocks: [
-        {p: 'Ino Private\'ta kurulum sizin Azure hesabınızdadır. Üyeler, puanlar, siparişler, kampanyalar ve API anahtarları orada kalır. Tryino\'ya lisans ve sürüm bilgisi, sistemin çalışıp çalışmadığı, ortamların listesi, yönetici kullanıcıların adı, e-postası ve rolü gelir.'},
-        {p: 'Kurulum dışarı doğru tek bir güvenli bağlantı açar, ağınıza giriş izni vermezsiniz. Ino AI da kendi Azure hesabınızdaki dil modelini kullanır.'},
+        {p: 'Ino Private\'ta kurulum sizin Azure hesabınızda. Üyeler, puanlar, siparişler, kampanyalar ve API anahtarları da orada duruyor. Tryino\'ya gelen bilgiler şunlar: lisans ve sürüm, sistemin çalışıp çalışmadığı, ortamların listesi, yönetici kullanıcıların adı, e-postası ve rolü.'},
+        {p: 'Kurulumdan dışarı doğru tek bir güvenli bağlantı var, ağınıza giriş izni vermeniz gerekmiyor. Ino AI için de kendi Azure hesabınızdaki dil modelini kullanıyorsunuz.'},
       ]},
     ],
     faq: [
-      ['Ortak bulut üye verisi için güvenli mi?', 'Olabilir. Her müşterinin veritabanının ayrı olup olmadığını, sağlayıcıda veritabanını kimlerin açabildiğini, erişimlerin nasıl kaydedildiğini ve son güvenlik testinin tarihini sorun. Ino Cloud\'da her firmanın veritabanı ayrıdır.'],
+      ['Ortak bulut üye verisi için güvenli mi?', 'Olabilir. Her müşterinin veritabanının ayrı olup olmadığını, sağlayıcıda veritabanını kimlerin açabildiğini, erişimlerin nasıl kaydedildiğini ve son güvenlik testinin tarihini sorun. Ino Cloud\'da her firmanın veritabanı ayrı.'],
       ['KVKK kendi bulut hesabımızı zorunlu kılar mı?', 'KVKK kişisel verinin nasıl işleneceğine ve yurt dışına aktarılacağına dair koşullar koyar, bunlar her kurulum şeklinde geçerlidir. Sizin durumunuzda belirli bir konumun gerekip gerekmediğini hukukçunuza sorun.'],
-      ['Kendi veri merkezimizde çalışır mı?', 'Ino Loyalty bugün Azure\'a kuruluyor. Başka bir ihtiyacınız varsa yazın, neyin mümkün olduğunu söyleyelim.'],
+      ['Kendi veri merkezimizde çalıştırabilir miyiz?', 'Ino Loyalty bugün Azure\'a kuruluyor. Başka bir ihtiyacınız varsa yazın, neyin mümkün olduğunu söyleyelim.'],
     ],
   },
 
@@ -441,17 +441,17 @@ export const tr: Record<GuideSlug, Guide> = {
     title: 'Sadakat entegrasyonu: hazır bağlantı, özel yazılım, tanım dosyası',
     description: 'Sadakat platformunu e-ticaret altyapısına, kasaya, ERP\'ye ve e-posta aracına bağlamanın üç yolu ve Ino Loyalty\'de tanım dosyasının nasıl çalıştığı.',
     h1: 'Sadakat platformunu sistemlerinize bağlamanın üç yolu',
-    answer: 'Hazır bir bağlantı kurabilir, yazılımcıya özel entegrasyon yazdırabilir ya da bağlantıyı sadakat platformunun çalıştırdığı bir tanım dosyasında tarif edebilirsiniz. Kullandığınız alanları karşılıyorsa hazır bağlantı en kısa yoldur. Özel yazılım her şeyi yapar ama bakım ister. Tanım dosyasını değiştirmek daha kolaydır, karşı sistemin API\'si olması gerekir. Tryino\'nun sadakat platformu Ino Loyalty\'de bağlantılar tanım dosyasıyla kurulur.',
+    answer: 'Hazır bir bağlantı kurabilir, yazılımcıya özel entegrasyon yazdırabilir ya da bağlantıyı sadakat platformunun çalıştırdığı bir tanım dosyasında tarif edebilirsiniz. Kullandığınız alanları karşılıyorsa hazır bağlantıyla başlayın. Çok özel bir ihtiyacınız varsa yazılım yazdırabilirsiniz ama bakımını da üstlenmeniz gerekiyor. Tanım dosyasını değiştirmek daha kolay, bunun için karşı sistemin API\'si olmalı. Tryino\'nun sadakat platformu Ino Loyalty\'de bağlantıları tanım dosyasıyla kuruyorsunuz.',
     sections: [
       {h: 'Üç yolun karşılaştırması', blocks: [
         {table: {head: ['', 'Hazır bağlantı', 'Özel entegrasyon', 'Tanım dosyası'], rows: [
           ['Nedir?', 'Adı belli bir ürün için bitmiş bağlantı', 'Size özel yazılan program', 'Hangi alanın ve olayın ne anlama geldiğini yazan metin dosyası'],
           ['Kim hazırlar?', 'Sağlayıcı ya da bir partner', 'Yazılımcınız ya da ajansınız', 'Ekibiniz, bir partner ya da API belgesini okuyan yapay zekâ asistanı'],
           ['Nerede çalışır?', 'Genellikle sağlayıcıda', 'Sizin baktığınız bir sunucuda', 'Sadakat platformunun içinde'],
-          ['Bir alan değişince?', 'Sağlayıcıyı beklersiniz', 'Yazılımcı kodu değiştirip yayına alır', 'Dosyayı düzenler, yeni sürümü kurarsınız'],
+          ['Bir alan değişince?', 'Sağlayıcının güncellemesini beklemek', 'Yazılımcının kodu değiştirip yayına alması', 'Dosyayı düzenleyip yeni sürümü kurmak'],
           ['Nerede yetmez?', 'Hazırlayanın düşünmediği alan ve akışlarda', 'Yazan kişi ayrıldığında', 'API\'si olmayan ya da kendine özgü protokol kullanan sistemlerde'],
         ]}},
-        {p: 'Ino Loyalty\'de bağlantılar tanım dosyasıyla kurulur, yazıyı bunu bilerek okuyun. Diğer iki yolu da kullanıyoruz: Ino Hub\'da olduğu gibi kurabileceğiniz onaylı tanımlar var, bazı sistemlere de küçük bir bağlayıcı yazmak gerekiyor.'},
+        {p: 'Ino Loyalty\'de tanım dosyasını tercih ettik, yazıyı bunu bilerek okuyun. Diğer iki yolu da kullanıyoruz: Ino Hub\'da olduğu gibi kurabileceğiniz onaylı tanımlar var, bazı sistemlere de küçük bir bağlayıcı yazmak gerekiyor.'},
       ]},
       {h: 'Uzun entegrasyon listesi neden yetmez?', blocks: [
         {p: 'Ürün sayfalarında genellikle onlarca logo görürsünüz. E-ticaret altyapınız bu listede olabilir ama bağlantı iadeleri göndermiyor ya da kampanyalarınızın dayandığı marka alanını atlıyor olabilir. Alanların ve olayların listesini isteyin, size gerekenleri içinde arayın.'},
@@ -477,17 +477,17 @@ export const tr: Record<GuideSlug, Guide> = {
         ]},
       ]},
       {h: 'Bağlantıyı yapay zekâ yazabilir mi?', blocks: [
-        {p: 'Tanım dosyasında işin büyük bölümünü yapabilir, çünkü dosyanın biçimi belli ve kontrol edilebiliyor. Asistana API belgesini ve dosyanın kurallarını verirsiniz, kontrolü çalıştırır, çıkan hataları ona geri iletirsiniz. Dosyanın hangi adreslere bağlandığını ve ne yazdığını yine bir insan okumalı, test siparişleriyle de denenmeli. Online mağaza bağlama rehberimizde bunu adım adım anlattık.'},
+        {p: 'Tanım dosyasında işin büyük bölümünü yapabilir, çünkü dosyanın biçimi belli ve kontrol edilebiliyor. Asistana API belgesini ve dosyanın kurallarını verin, sonra kontrolü çalıştırıp çıkan hataları ona geri iletin. Dosyanın hangi adreslere bağlandığını ve ne yazdığını yine bir insan okumalı, test siparişleriyle de denenmeli. Online mağaza bağlama rehberimizde bunu adım adım anlattık.'},
       ]},
-      {h: 'Ino Loyalty\'de bağlantı nasıl kurulur?', blocks: [
-        {p: 'Ino Hub\'dan onaylı bir tanım seçebilir, bir tanımı kendi alanlarınıza göre değiştirebilir ya da API belgesinden yenisini yazdırabilirsiniz. E-ticaret altyapınız hiçbir listede yoksa tanımını kendiniz yazıp kendi ortamınıza kurarsınız.'},
-        {p: 'Ino Loyalty, dosyanın hangi adrese bağlanacağını ve ne yazacağını kurulumdan önce gösterir. Dosyada program kodu bulunmaz, puanı her zaman Ino Loyalty hesaplar.'},
+      {h: 'Ino Loyalty\'de bağlantı kurmak', blocks: [
+        {p: 'Ino Hub\'dan onaylı bir tanım seçebilir, bir tanımı kendi alanlarınıza göre değiştirebilir ya da API belgesinden yenisini yazdırabilirsiniz. E-ticaret altyapınız hiçbir listede yoksa tanımını kendiniz yazıp kendi ortamınıza kurabilirsiniz.'},
+        {p: 'Dosyanın hangi adrese bağlanacağını ve ne yazacağını kurulumdan önce ekranda görüyorsunuz. Dosyada program kodu yok, puan hesabı her zaman Ino Loyalty\'de.'},
       ]},
     ],
     faq: [
       ['Bir bağlantı ne kadar sürer?', 'Belgelere, test erişimine ve karşı sistemin sahibinin ne kadar çabuk cevap verdiğine bağlı. Firmadan ilk test siparişi için bir tarih isteyin. Bu tarih, bütün proje için verilen tahminden daha çok işinize yarar.'],
       ['Kasa yazılımımız eski ve API\'si yok, ne yapabiliriz?', 'Günün satışlarını dosya olarak verebiliyorsa puanlar her gün o dosyadan yazılabilir. Bu yöntemle müşteri kasada anında puan harcayamaz.'],
-      ['Tanım dosyası kodsuz (no-code) araçlarla aynı şey mi?', 'Benzer yanları var. Kodsuz araçta akışı ekranda çizersiniz. Tanım dosyası ise metindir: iki sürümünü karşılaştırabilir, diğer dosyalarınızla saklayabilir, bir asistana düzelttirebilirsiniz.'],
+      ['Tanım dosyası kodsuz (no-code) araçlarla aynı şey mi?', 'Benzer yanları var. Kodsuz araçta akışı ekranda çiziyorsunuz. Tanım dosyası bir metin olduğu için iki sürümünü karşılaştırabilir, diğer dosyalarınızla saklayabilir ya da asistanınıza düzelttirebilirsiniz.'],
     ],
   },
 };
