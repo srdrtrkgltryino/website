@@ -123,7 +123,6 @@ export const en: Record<GuideSlug, Guide> = {
       {h: 'How members get the card', blocks: [
         {ul: [
           'In the online shop, from the “Add to Apple Wallet” button in the rewards panel.',
-          'Right after joining, from the confirmation page.',
           'In the store, from a link sent by text message to a member who joined at the till.',
         ]},
         {p: 'Offer it when the member has just earned something. A customer who has just heard “you have 120 points” has a reason to save the card.'},

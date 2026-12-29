@@ -123,7 +123,6 @@ export const tr: Record<GuideSlug, Guide> = {
       {h: 'Üye kartı nereden ekliyor?', blocks: [
         {ul: [
           'Online mağazada, ödül panelindeki "Apple Wallet\'a ekle" düğmesinden.',
-          'Üye olur olmaz, onay sayfasından.',
           'Mağazada, kasada üye olan müşteriye SMS ile giden bağlantıdan.',
         ]},
         {p: 'Kartı önermek için en iyi an, müşterinin puan kazandığı an. "120 puanınız oldu" cümlesini yeni duymuş birinin kartı saklamak için sebebi var.'},
