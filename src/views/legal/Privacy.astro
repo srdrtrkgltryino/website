@@ -30,6 +30,7 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
         <thead><tr><th>When</th><th>Data</th><th>Purpose</th><th>Legal basis (KVKK art. 5)</th></tr></thead>
         <tbody>
           <tr><td>You visit the site</td><td>IP address, browser and device type, requested page, time</td><td>Deliver the site securely, prevent abuse</td><td>Legitimate interest; necessary to provide the service</td></tr>
+          <tr><td>You open a page (visit count without cookies)</td><td>Page, the site you came from, browser, device type, country, page load time</td><td>See how many people visit, where they come from and which pages they read</td><td>Legitimate interest</td></tr>
           <tr><td>You allow analytics</td><td>A pseudonymous cookie identifier, pages viewed, device, approximate location (IP is shortened)</td><td>Understand which pages help visitors, improve the site</td><td>Your explicit consent, which you can withdraw at any time</td></tr>
           <tr><td>You ask for a demo or contact us</td><td>Name, company, work e-mail, phone (optional), your message, preferred time</td><td>Reply, arrange a demo, prepare a proposal. The demo form is e-mailed to our team through Cloudflare and Microsoft 365; it is not stored on the website.</td><td>Steps before a contract at your request; legitimate interest</td></tr>
           <tr><td>You become a customer</td><td>Contact details of your team, contract and billing records</td><td>Deliver the service, invoicing, support</td><td>Performance of a contract; legal obligation</td></tr>
@@ -39,14 +40,14 @@ const en: {title: string; description: string; eyebrow: string; h1: string; intr
     {
       id: 'cookies',
       title: 'Cookies and browser storage',
-      html: `<p>We use only what the site needs, plus Google Analytics if you allow it. Details are in the ${link('cookies', 'cookie policy')}; you can change your choice at any time with “Cookie settings” at the bottom of every page.</p>`,
+      html: `<p>In your browser we store only what the site needs, plus Google Analytics cookies if you allow them. Details are in the ${link('cookies', 'cookie policy')}; you can change your choice at any time with “Cookie settings” at the bottom of every page.</p>`,
     },
     {
       id: 'sharing',
       title: 'Who receives your data',
       html: `<p>We share personal data only with service providers that help us run the site and our business, under contracts that limit their use of it:</p>
       <ul>
-        <li><strong>Cloudflare</strong>: hosting and protection of tryino.com.</li>
+        <li><strong>Cloudflare</strong>: hosting and protection of tryino.com, and counting visits without cookies.</li>
         <li><strong>Microsoft</strong> (Microsoft 365): e-mail and our own records of enquiries.</li>
         <li><strong>Google</strong> (Google Analytics): only if you allow analytics.</li>
       </ul>
@@ -125,6 +126,7 @@ const tr: typeof en = {
         <thead><tr><th>Ne zaman</th><th>Veri</th><th>Amaç</th><th>Hukuki sebep (KVKK md. 5)</th></tr></thead>
         <tbody>
           <tr><td>Siteyi ziyaret ettiğinizde</td><td>IP adresi, tarayıcı ve cihaz türü, istenen sayfa, zaman</td><td>Siteyi güvenle sunmak, kötüye kullanımı önlemek</td><td>Meşru menfaat; hizmetin sunulması için zorunluluk</td></tr>
+          <tr><td>Bir sayfayı açtığınızda (çerezsiz ziyaret sayımı)</td><td>Sayfa, hangi siteden geldiğiniz, tarayıcı, cihaz türü, ülke, sayfanın açılış süresi</td><td>Kaç kişinin geldiğini, nereden geldiğini ve hangi sayfaların okunduğunu görmek</td><td>Meşru menfaat</td></tr>
           <tr><td>Analize izin verdiğinizde</td><td>Takma adlı çerez kimliği, görüntülenen sayfalar, cihaz, yaklaşık konum (IP kısaltılır)</td><td>Hangi sayfaların işe yaradığını anlamak, siteyi geliştirmek</td><td>Açık rızanız; dilediğiniz an geri alabilirsiniz</td></tr>
           <tr><td>Demo ya da iletişim talebinde</td><td>Ad, şirket, iş e-postası, telefon (isteğe bağlı), mesajınız, tercih ettiğiniz zaman</td><td>Yanıt vermek, demo planlamak, teklif hazırlamak. Demo formu Cloudflare ve Microsoft 365 üzerinden ekibimize e-postayla iletilir; sitede saklanmaz.</td><td>Talebiniz üzerine sözleşme öncesi adımlar; meşru menfaat</td></tr>
           <tr><td>Müşterimiz olduğunuzda</td><td>Ekibinizin iletişim bilgileri, sözleşme ve fatura kayıtları</td><td>Hizmeti sunmak, faturalama, destek</td><td>Sözleşmenin ifası; hukuki yükümlülük</td></tr>
@@ -134,14 +136,14 @@ const tr: typeof en = {
     {
       id: 'cookies',
       title: 'Çerezler ve tarayıcı depolaması',
-      html: `<p>Yalnızca sitenin ihtiyaç duyduklarını, izin verirseniz de Google Analytics'i kullanırız. Ayrıntılar ${link('cookies', 'çerez politikasında')}; seçiminizi her sayfanın altındaki “Çerez ayarları” ile istediğiniz zaman değiştirebilirsiniz.</p>`,
+      html: `<p>Tarayıcınızda yalnızca sitenin ihtiyaç duyduklarını, izin verirseniz de Google Analytics çerezlerini saklarız. Ayrıntılar ${link('cookies', 'çerez politikasında')}; seçiminizi her sayfanın altındaki “Çerez ayarları” ile istediğiniz zaman değiştirebilirsiniz.</p>`,
     },
     {
       id: 'sharing',
       title: 'Verileriniz kimlere aktarılır',
       html: `<p>Kişisel verileri yalnızca siteyi ve işimizi yürütmemize yardım eden, kullanımı sözleşmeyle sınırlanmış hizmet sağlayıcılarla paylaşırız:</p>
       <ul>
-        <li><strong>Cloudflare</strong>: tryino.com'un barındırılması ve korunması.</li>
+        <li><strong>Cloudflare</strong>: tryino.com'un barındırılması, korunması ve ziyaretlerin çerezsiz sayılması.</li>
         <li><strong>Microsoft</strong> (Microsoft 365): e-posta ve taleplerin kaydı.</li>
         <li><strong>Google</strong> (Google Analytics): yalnızca analize izin verirseniz.</li>
       </ul>
@@ -217,4 +219,4 @@ const related =
       ];
 ---
 
-<LegalDoc lang={lang} {...c} related={related} updated="2026-12-23" />
+<LegalDoc lang={lang} {...c} related={related} updated="2026-12-29" />
