@@ -148,6 +148,7 @@ export const tr: Record<GuideSlug, Guide> = {
         {ol: [
           'Ino Console\'da Ayarlar\'dan Apple Wallet sayfasını açın ve kartı etkinleştirin.',
           'Logonuzu ve arka plan görselinizi yükleyin, renkleri seçin. Önizlemede iOS 27 görünümüne, eski iPhone\'lardaki görünüme ve arka yüze bakabilirsiniz.',
+          'İsterseniz belirli tarihler ya da kademeler için ayrı görseller ekleyin.',
           'Ön yüzde görünecek bilgileri açıp kapatın, isterseniz iki düğme ekleyin.',
           'Kasanızın okuyabildiği kod türünü seçin: karekod, PDF417, Aztec ya da çizgi barkod.',
           'Kaydedin. Üyelerin telefonundaki kartlar da yeni tasarıma geçiyor.',
@@ -160,6 +161,7 @@ export const tr: Record<GuideSlug, Guide> = {
       ['Apple geliştirici hesabı açmamız gerekiyor mu?', 'Ino Loyalty\'yi Tryino barındırıyorsa gerekmiyor. Kartlar bizim sertifikamızla imzalanıyor, üzerinde sizin adınız, logonuz ve renkleriniz var.'],
       ['Android kullanan üyeler ne yapacak?', 'Wallet kartı iPhone için. Diğer üyeler kasada telefon numarasını söyleyebilir, puanlarına da online mağazanızdan bakabilir.'],
       ['Tasarımı sonradan değiştirebilir miyiz?', 'Evet. Telefonlardaki kartlar yeni tasarıma geçtiği için kimsenin kartı yeniden eklemesi gerekmiyor.'],
+      ['Yılbaşında ya da indirim döneminde karta özel görsel koyabilir miyiz?', 'Evet. Görseli yükleyip başlangıç ve bitiş tarihini giriyorsunuz. Dönem bitince kart önceki görseline dönüyor. Kademeler için de ayrı görsel seçebilirsiniz, örneğin Gold üyelerin kartı farklı görünebilir.'],
     ],
   },
 

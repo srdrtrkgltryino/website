@@ -148,6 +148,7 @@ export const en: Record<GuideSlug, Guide> = {
         {ol: [
           'Open Settings, then Apple Wallet in Ino Console and switch the card on.',
           'Upload your logo and background picture and choose the colours. The preview shows the iOS 27 card, the card on older iPhones and the back.',
+          'Add separate pictures for certain dates or for your tiers, if you want them.',
           'Switch the facts on the front on or off, and choose up to two buttons.',
           'Pick the code your tills can read: QR, PDF417, Aztec or a line barcode.',
           'Save. Cards that members already have are renewed on their phones.',
@@ -160,6 +161,7 @@ export const en: Record<GuideSlug, Guide> = {
       ['Do we need an Apple Developer account?', 'Not when Tryino hosts Ino Loyalty for you. The cards are signed with our certificate and carry your name, logo and colours.'],
       ['What about members with an Android phone?', 'The Wallet card is for iPhone. Other members can give their phone number at the till and see their points in your online shop.'],
       ['Can we change the design later?', 'Yes. The cards on members’ phones follow the new design, so nobody has to add the card again.'],
+      ['Can the card have a special picture for the holidays or a sale?', 'Yes. You upload the picture and enter its first and last day. When the period ends, the card goes back to the picture it had before. Tiers can have their own pictures too, so a Gold member’s card can look different.'],
     ],
   },
 
