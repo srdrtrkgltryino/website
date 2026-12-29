@@ -10,9 +10,11 @@ export type Block =
   | {ol: string[]}
   | {code: string}
   | {table: {head: string[]; rows: string[][]}}
-  | {shot: string; alt: string};
+  | {shot: string; alt: string}
+  | {phones: string[]; alt: string}; // iPhone screens from src/assets/wallet
 
 export type Guide = {
+  date?: string; // when it differs from guideDate
   title: string; // <title>
   description: string;
   h1: string;
@@ -24,6 +26,7 @@ export type Guide = {
 export const guideSlugs = [
   'loyalty-program-cost',
   'one-points-balance',
+  'apple-wallet-loyalty-card',
   'points-on-returns',
   'choosing-loyalty-platform',
   'loyalty-app-or-platform',

@@ -22,6 +22,7 @@
 - [Loyalty app, loyalty platform or your own build?](https://www.tryino.com/guides/loyalty-app-or-platform)
 - [Should a loyalty platform run in your own cloud account?](https://www.tryino.com/guides/loyalty-in-your-own-cloud)
 - [Three ways to connect a loyalty platform to your systems](https://www.tryino.com/guides/connecting-loyalty-to-your-systems)
+- [How to make a loyalty card for Apple Wallet](https://www.tryino.com/guides/apple-wallet-loyalty-card)
 - [How to manage a loyalty program from Claude](https://www.tryino.com/guides/loyalty-from-claude)
 
 ## Turkish
