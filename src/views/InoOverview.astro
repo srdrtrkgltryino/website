@@ -60,7 +60,7 @@ const copy = {
     ],
     walletNote: 'The full background picture and the buttons need iOS 27 or later. Older iPhones show the card with a strip picture or a plain colour.',
     walletCta: 'Guide: a loyalty card in Apple Wallet',
-    walletAlt: 'Three example loyalty cards in Apple Wallet, each with its own background picture, logo, points, tier and QR code',
+    walletAlt: 'Three iPhones with a loyalty card open in the Wallet app, each with its own background picture, logo, points, tier and QR code',
     askTitle: 'You can also run the program from your AI assistant',
     askText: [
       'Ino Loyalty has an MCP server. You can connect any AI assistant that supports MCP, signing in with your own work account.',
@@ -129,7 +129,7 @@ const copy = {
     ],
     walletNote: 'Tam arka plan görseli ve düğmeler için iOS 27 ya da üzeri gerekiyor. Daha eski iPhone\'larda kart şerit görselle ya da düz renkle açılıyor.',
     walletCta: 'Rehber: Apple Wallet\'ta sadakat kartı',
-    walletAlt: 'Apple Wallet\'ta üç örnek sadakat kartı; her birinin arka plan görseli, logosu, puanı, kademesi ve karekodu farklı',
+    walletAlt: 'Cüzdan uygulamasında sadakat kartı açık üç iPhone; her kartın arka plan görseli, logosu, puanı, kademesi ve karekodu farklı',
     askTitle: 'Programı yapay zekâ asistanınızdan da yönetebilirsiniz',
     askText: [
       'Ino Loyalty\'nin bir MCP sunucusu var. MCP destekleyen yapay zekâ asistanınızı kendi iş hesabınızla giriş yaparak bağlayabilirsiniz.',
@@ -271,7 +271,7 @@ const v = lang === 'tr' ? 'tr' : 'en';
 
   <section class="band">
     <div class="container shopper-grid">
-      <WalletVisual lang={lang} alt={copy.walletAlt} />
+      <WalletVisual lang={lang} phones={['harbor-pine', 'try-retail', 'fernwood']} alt={copy.walletAlt} stack />
       <div class="shopper-text">
         <h2>{copy.walletTitle}</h2>
         <p>{copy.walletText}</p>
