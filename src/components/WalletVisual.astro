@@ -1,0 +1,93 @@
+---
+// The Apple Wallet card: "cards" shows the three example cards together, "phones" shows iPhone screens side by side.
+// Pictures: signed cards of fictional brands on the iPhone simulator, one set per language (src/assets/wallet).
+import {Image} from 'astro:assets';
+import type {ImageMetadata} from 'astro';
+import type {Lang} from '../i18n';
+
+interface Props {
+  lang: Lang;
+  phones?: string[];
+  alt: string;
+}
+const {lang, phones, alt} = Astro.props;
+const files = import.meta.glob<{default: ImageMetadata}>('../assets/wallet/*/*.png', {eager: true});
+const pic = (name: string) => {
+  const file = files[`../assets/wallet/${lang}/${name}.png`];
+  if (!file) throw new Error(`No Wallet picture "${name}" for ${lang}`);
+  return file.default;
+};
+---
+
+{phones ? (
+  <div class="phones" role="img" aria-label={alt}>
+    {phones.map((p) => <div class="device"><Image src={pic(`phone-${p}`)} alt="" widths={[320, 480, 640]} sizes="(max-width: 700px) 45vw, 290px" /></div>)}
+  </div>
+) : (
+  <div class="cards" role="img" aria-label={alt}>
+    <Image class="side left" src={pic('card-try-retail')} alt="" widths={[300, 500]} sizes="260px" />
+    <Image class="side right" src={pic('card-fernwood')} alt="" widths={[300, 500]} sizes="260px" />
+    <Image class="front" src={pic('card-harbor-pine')} alt="" widths={[400, 700]} sizes="320px" />
+  </div>
+)}
+
+<style>
+  .cards {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .cards > :global(img) {
+    grid-area: 1 / 1;
+    height: auto;
+    border-radius: 14px;
+  }
+  .cards > :global(.front) {
+    width: 56%;
+    max-width: 320px;
+    box-shadow: 0 24px 60px rgba(11, 31, 58, 0.32);
+  }
+  .cards > :global(.side) {
+    width: 46%;
+    max-width: 262px;
+    box-shadow: 0 16px 40px rgba(11, 31, 58, 0.2);
+  }
+  .cards > :global(.left) {
+    justify-self: start;
+  }
+  .cards > :global(.right) {
+    justify-self: end;
+  }
+  .phones {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+  .device {
+    width: min(290px, 47%);
+    padding: 8px;
+    border-radius: 44px;
+    background: #0b1222;
+    box-shadow: 0 24px 60px rgba(11, 31, 58, 0.22);
+  }
+  .device :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 36px;
+  }
+  @media (max-width: 700px) {
+    .phones {
+      gap: 12px;
+    }
+    .device {
+      padding: 5px;
+      border-radius: 28px;
+    }
+    .device :global(img) {
+      border-radius: 23px;
+    }
+  }
+</style>

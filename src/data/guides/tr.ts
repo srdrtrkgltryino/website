@@ -100,6 +100,70 @@ export const tr: Record<GuideSlug, Guide> = {
     ],
   },
 
+  'apple-wallet-loyalty-card': {
+    date: '2026-12-29',
+    title: 'Apple Wallet sadakat kartı nasıl yapılır? · Ino Loyalty',
+    description: 'Apple Wallet sadakat kartında neler olmalı, üye kartı nasıl ekliyor, kasada nasıl okunuyor, puan nasıl güncelleniyor? Ino Loyalty\'den örnek kartlarla.',
+    h1: 'Apple Wallet\'ta sadakat kartı nasıl yapılır?',
+    answer: 'Wallet kartı, iPhone\'un Cüzdan uygulamasında açılan imzalı bir dosya. Üyenin puanı, kademesi ve kasada okutacağı kod bu kartta duruyor, her alışverişten sonra da yenilenebiliyor. Dosyanın hazırlanmasını, imzalanmasını ve güncellenmesini kendi yazılım ekibinize yaptırabilir ya da bunları hazır sunan bir sadakat platformu kullanabilirsiniz. Tryino\'nun sadakat platformu Ino Loyalty\'de kartı bir ayar sayfasında tasarlıyorsunuz, üye de bir düğmeyle telefonuna ekliyor.',
+    sections: [
+      {h: 'Kartta neler olmalı?', blocks: [
+        {p: 'Üye kartı iki şey için açar: kasada kodu göstermek ve kaç puanı olduğuna bakmak. Bu ikisi ilk bakışta bulunsun, kalan alanı da onlara yardımcı olacak bilgilere ayırın.'},
+        {phones: ['harbor-pine', 'try-retail'], alt: 'iPhone Cüzdan uygulamasında iki örnek sadakat kartı: puan, kademe, üyelik tarihi, yakında silinecek puan, karekod ve kartın altındaki düğmeler'},
+        {ul: [
+          'Ön yüzde puan, kademe, kod ve üyenin adı. Yakında silinecek puana da yer ayırmanızı öneririz, üyeye geri gelmek için bir sebep veriyor.',
+          'Kartın altında siparişe ya da tekliflerinize götüren bir düğme.',
+          'Arka yüzde telefon, e-posta, mağaza bulma bağlantısı, çalışma saatleri ve program koşulları.',
+        ]},
+        {p: 'Kod, görselin ortasına geliyor. Ortası kapandığında da güzel duran bir arka plan seçin ve yazıların görselin üstünde okunduğunu kontrol edin. Buradaki kartlar kurgusal markalara ait.'},
+      ]},
+      {h: 'Yeni ve eski iPhone\'lar', blocks: [
+        {p: 'iOS 27 ile birlikte kartın tamamına arka plan görseli, altına da düğme koymak mümkün. Daha eski sürümlerde aynı kart ince bir şerit görselle ya da düz renkle, düğmeler olmadan açılıyor. Üyelerinizde iki tür telefon da olacağı için iki görünümü de hazırlayın.'},
+      ]},
+      {h: 'Üye kartı nereden ekliyor?', blocks: [
+        {ul: [
+          'Online mağazada, ödül panelindeki "Apple Wallet\'a ekle" düğmesinden.',
+          'Üye olur olmaz, onay sayfasından.',
+          'Mağazada, kasada üye olan müşteriye SMS ile giden bağlantıdan.',
+        ]},
+        {p: 'Kartı önermek için en iyi an, müşterinin puan kazandığı an. "120 puanınız oldu" cümlesini yeni duymuş birinin kartı saklamak için sebebi var.'},
+      ]},
+      {h: 'Kasada okutma', blocks: [
+        {p: 'Önce barkod okuyucularınıza bakın. Telefon ekranından karekod okuyabilen modellerde sorun çıkmaz. Eski lazer okuyucuların çoğu yalnız çizgi barkod tanıyor, bazıları ekrandan hiç okuyamıyor. Kod türüne karar vermeden önce kendi okuyucunuzu bir telefonla deneyin.'},
+        {p: 'Telefon numarasıyla üye bulma seçeneği de kalsın. Şarjı biten ya da Android kullanan üyeler için gerekecek.'},
+      ]},
+      {h: 'Kartın güncel kalması', blocks: [
+        {p: 'Alışverişten sonra platform Apple\'a kartın değiştiğini haber veriyor, iPhone da yeni halini indiriyor. Üyenin bir şey yapması gerekmiyor. İsterseniz değişiklik telefonda bildirim olarak da görünebilir, örneğin "Puanınız 2.480 oldu". Hangi değişikliklerde bildirim gideceğini baştan düşünün. Her kahveden sonra gelen bildirimi üyeler kısa sürede kapatıyor.'},
+      ]},
+      {h: 'Kendi ekibinizle yapmak isterseniz', blocks: [
+        {p: 'Kart biçimi Apple\'ın belgelerinde anlatılıyor ve her geliştiriciye açık. Yapılacak işler şunlar:'},
+        {ol: [
+          'Apple geliştirici hesabı ve kartları imzalamak için bir sertifika. Sertifikanın süresi dolmadan yenilenmesi gerekiyor.',
+          'Her üye için kartı oluşturup imzalayan yazılım.',
+          'iPhone\'ların kaydolduğu ve kartın yeni halini indirdiği bir web servisi.',
+          'Bakiye değiştiğinde kartın da değişmesi için puan sisteminizle bağlantı.',
+          'Pazarlama ekibinin yazılımcıya sormadan görünümü değiştirebileceği bir sayfa.',
+        ]},
+      ]},
+      {h: 'Ino Loyalty\'de hazırlamak', blocks: [
+        {ol: [
+          'Ino Console\'da Ayarlar\'dan Apple Wallet sayfasını açın ve kartı etkinleştirin.',
+          'Logonuzu ve arka plan görselinizi yükleyin, renkleri seçin. Önizlemede iOS 27 görünümüne, eski iPhone\'lardaki görünüme ve arka yüze bakabilirsiniz.',
+          'Ön yüzde görünecek bilgileri açıp kapatın, isterseniz iki düğme ekleyin.',
+          'Kasanızın okuyabildiği kod türünü seçin: karekod, PDF417, Aztec ya da çizgi barkod.',
+          'Kaydedin. Üyelerin telefonundaki kartlar da yeni tasarıma geçiyor.',
+        ]},
+        {shot: 'wallet-switches', alt: 'Ino Console\'da Apple Wallet ayarları: ön yüzdeki bilgilerin anahtarları, kartın altındaki iki düğme, kod türü ve canlı önizleme'},
+      ]},
+    ],
+    faq: [
+      ['Üyenin uygulamamızı indirmesi gerekiyor mu?', 'Hayır. Cüzdan uygulaması iPhone\'da hazır geliyor.'],
+      ['Apple geliştirici hesabı açmamız gerekiyor mu?', 'Ino Loyalty\'yi Tryino barındırıyorsa gerekmiyor. Kartlar bizim sertifikamızla imzalanıyor, üzerinde sizin adınız, logonuz ve renkleriniz var.'],
+      ['Android kullanan üyeler ne yapacak?', 'Wallet kartı iPhone için. Diğer üyeler kasada telefon numarasını söyleyebilir, puanlarına da online mağazanızdan bakabilir.'],
+      ['Tasarımı sonradan değiştirebilir miyiz?', 'Evet. Telefonlardaki kartlar yeni tasarıma geçtiği için kimsenin kartı yeniden eklemesi gerekmiyor.'],
+    ],
+  },
+
   'points-on-returns': {
     title: 'İade edilen üründe puan ne olur? Örnekli hesap',
     description: 'Kısmi ve tam iadede puan nasıl geri alınır, harcanmışsa ne yapılır, kampanya puanı nasıl düzeltilir? Örnek hesap ve Ino Loyalty\'deki üç iade politikası.',

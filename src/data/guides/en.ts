@@ -100,6 +100,70 @@ export const en: Record<GuideSlug, Guide> = {
     ],
   },
 
+  'apple-wallet-loyalty-card': {
+    date: '2026-12-29',
+    title: 'How to make a loyalty card for Apple Wallet · Ino Loyalty',
+    description: 'What to put on an Apple Wallet loyalty card, how members add it, how tills read it and how it stays up to date. With example cards from Ino Loyalty.',
+    h1: 'How to make a loyalty card for Apple Wallet',
+    answer: 'A Wallet card is a signed file that the iPhone opens in its Wallet app. It shows the member’s points, tier and a code for the till, and it can be updated after every purchase. You can have the file, the signing and the updates built by your own developers, or use a loyalty platform that has them ready. In Ino Loyalty, made by Tryino, you design the card on a settings page and members add it to their phone from a button.',
+    sections: [
+      {h: 'What to put on the card', blocks: [
+        {p: 'The member opens the card for two reasons: to show the code at the till, and to see how many points there are. Keep those two easy to find and add only what helps with them.'},
+        {phones: ['harbor-pine', 'back'], alt: 'The front of an example loyalty card with points, tier, joining date, expiring points and a QR code, and its back with the member code, invite code, latest reward and contact details'},
+        {ul: [
+          'Front: points, tier, the code and the member’s name. Points that expire soon are worth the space, because they give the member a reason to come back.',
+          'Under the card: a button that leads to ordering or to your offers.',
+          'Back: phone number, e-mail, store finder, opening hours and the terms of the program.',
+        ]},
+        {p: 'The code sits in the middle of the picture. Choose a background that still looks right when its centre is covered, and check that the text is readable on it. The cards here belong to made-up brands.'},
+      ]},
+      {h: 'Newer and older iPhones', blocks: [
+        {p: 'With iOS 27, a card can have a background picture over its whole surface and buttons underneath. Older versions show the same card with a narrower strip picture or a plain colour, and without the buttons. Prepare both looks, since your members will have both kinds of phone.'},
+      ]},
+      {h: 'How members get the card', blocks: [
+        {ul: [
+          'In the online shop, from the “Add to Apple Wallet” button in the rewards panel.',
+          'Right after joining, from the confirmation page.',
+          'In the store, from a link sent by text message to a member who joined at the till.',
+        ]},
+        {p: 'Offer it when the member has just earned something. A customer who has just heard “you have 120 points” has a reason to save the card.'},
+      ]},
+      {h: 'Reading the card at the till', blocks: [
+        {p: 'Check your scanners first. A scanner that reads QR codes from a phone screen has no trouble. Many older laser scanners read only line barcodes, and some of them cannot read a screen at all. Try one of your own scanners with a phone before you choose the code.'},
+        {p: 'Keep the phone number as a second way to find the member. Batteries run out, and some members have an Android phone.'},
+      ]},
+      {h: 'Keeping it up to date', blocks: [
+        {p: 'After a purchase the platform tells Apple that the card has changed, and the iPhone fetches the new version. The member does nothing. You can also let the change appear as a notification, for example “You now have 2,480 points”. Decide which changes deserve one. A message after every coffee gets switched off quickly.'},
+      ]},
+      {h: 'If you build it yourself', blocks: [
+        {p: 'Apple documents the format and it is open to any developer. This is the work involved:'},
+        {ol: [
+          'An Apple Developer account and a certificate for signing the cards. The certificate has to be renewed before it expires.',
+          'Code that creates and signs a card for each member.',
+          'A web service that iPhones contact to register and to fetch new versions.',
+          'A connection to your points system, so that the card changes when the balance does.',
+          'A page where the marketing team can change the look without asking a developer.',
+        ]},
+      ]},
+      {h: 'How it works in Ino Loyalty', blocks: [
+        {ol: [
+          'Open Settings, then Apple Wallet in Ino Console and switch the card on.',
+          'Upload your logo and background picture and choose the colours. The preview shows the iOS 27 card, the card on older iPhones and the back.',
+          'Switch the facts on the front on or off, and choose up to two buttons.',
+          'Pick the code your tills can read: QR, PDF417, Aztec or a line barcode.',
+          'Save. Cards that members already have are renewed on their phones.',
+        ]},
+        {shot: 'wallet-switches', alt: 'Apple Wallet settings in Ino Console: switches for the facts on the front, two buttons under the card, the kind of code, and a live preview'},
+      ]},
+    ],
+    faq: [
+      ['Do members need our app?', 'No. The Wallet app is already on the iPhone.'],
+      ['Do we need an Apple Developer account?', 'Not when Tryino hosts Ino Loyalty for you. The cards are signed with our certificate and carry your name, logo and colours.'],
+      ['What about members with an Android phone?', 'The Wallet card is for iPhone. Other members can give their phone number at the till and see their points in your online shop.'],
+      ['Can we change the design later?', 'Yes. The cards on members’ phones follow the new design, so nobody has to add the card again.'],
+    ],
+  },
+
   'points-on-returns': {
     title: 'What happens to loyalty points when an item is returned?',
     description: 'How to take back points after a full or partial return, and what to do if they are already spent. Worked example and the return policies in Ino Loyalty.',

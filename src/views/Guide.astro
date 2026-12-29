@@ -2,6 +2,7 @@
 // One guide: the short answer first, then sections, questions and the other guides.
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
+import WalletVisual from '../components/WalletVisual.astro';
 import EndCta from '../components/EndCta.astro';
 import {guideDate, guides, guideSlugs, type GuideSlug} from '../data/guides';
 import {consoleShot} from '../lib/shots';
@@ -13,6 +14,7 @@ interface Props {
 }
 const {lang, slug} = Astro.props;
 const g = guides[lang][slug];
+const published = g.date ?? guideDate;
 const site = 'https://www.tryino.com';
 const copy = {
   en: {
@@ -30,7 +32,7 @@ const copy = {
     endText: 'Bu konuyu 30 dakikalık bir demoda kendi işinizden bir örnekle gösterebiliriz.',
   },
 }[lang];
-const date = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(guideDate));
+const date = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(published));
 const others = guideSlugs.filter((s) => s !== slug);
 ---
 
@@ -49,8 +51,8 @@ const others = guideSlugs.filter((s) => s !== slug);
         description: g.description,
         inLanguage: lang,
         about: {'@type': 'SoftwareApplication', name: 'Ino Loyalty', applicationCategory: 'BusinessApplication', url: new URL(href(lang, 'ino'), site).href},
-        datePublished: guideDate,
-        dateModified: guideDate,
+        datePublished: published,
+        dateModified: published,
         mainEntityOfPage: new URL(guideHref(lang, slug), site).href,
         author: {'@type': 'Organization', name: 'Tryino', url: site},
         publisher: {'@type': 'Organization', '@id': `${site}/#organization`, name: 'Tryino', url: site},
@@ -62,7 +64,7 @@ const others = guideSlugs.filter((s) => s !== slug);
   <article class="container guide">
     <a class="back" href={href(lang, 'guides')}>{t(lang).nav.guides}</a>
     <h1>{g.h1}</h1>
-    <p class="date">{copy.updated} <time datetime={guideDate}>{date}</time></p>
+    <p class="date">{copy.updated} <time datetime={published}>{date}</time></p>
     <p class="answer">{g.answer}</p>
     {g.sections.map((s) => (
       <section>
@@ -74,6 +76,7 @@ const others = guideSlugs.filter((s) => s !== slug);
             {'ol' in b && <ol>{b.ol.map((i) => <li>{i}</li>)}</ol>}
             {'code' in b && <pre class="codebox" tabindex="0"><code>{b.code}</code></pre>}
             {'shot' in b && <div class="shot-wrap"><Shot src={consoleShot(lang, b.shot)} alt={b.alt} /></div>}
+            {'phones' in b && <div class="shot-wrap"><WalletVisual lang={lang} phones={b.phones} alt={b.alt} /></div>}
             {'table' in b && (
               <table class="tbl">
                 <thead><tr>{b.table.head.map((h) => (h ? <th scope="col">{h}</th> : <td></td>))}</tr></thead>

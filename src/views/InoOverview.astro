@@ -7,6 +7,7 @@ import VideoStage from '../components/VideoStage.astro';
 import RewardsDemo from '../components/RewardsDemo.astro';
 import Shot from '../components/Shot.astro';
 import Faq from '../components/Faq.astro';
+import WalletVisual from '../components/WalletVisual.astro';
 import EndCta from '../components/EndCta.astro';
 import {consoleShot} from '../lib/shots';
 import {tourDuration, tourText} from '../data/tour';
@@ -47,9 +48,19 @@ const copy = {
     posText: 'A customer who buys shoes in the shop can use the points on an online order that evening. If the till loses its connection, selling goes on. The transactions reach Ino with their original sale time once the connection is back.',
     posCta: 'Guide: one points balance for stores and online',
     shopperTitle: 'Members see your brand',
-    shopperText: 'The balance, the next tier and the rewards a member can use are shown inside your shop, in your colours. The card in Apple Wallet carries your logo.',
+    shopperText: 'The balance, the next tier and the rewards a member can use are shown inside your shop, in your colours.',
     shopperPoints: ['A rewards panel in your online shop', 'Paying with points at checkout', 'An Apple Wallet card that updates when the balance changes'],
     tryIt: 'You can click through this example.',
+    walletTitle: 'Your loyalty card in Apple Wallet',
+    walletText: 'Members add the card to the Wallet app on their iPhone and show its code at the till. You choose the background picture, the logo and the colours. When points or the tier change, the card is updated.',
+    walletPoints: [
+      'On the front, the member’s name, tier, joining date and expiring points, as many of them as you want',
+      'Two buttons under the card, for example to order or to see offers',
+      'On the back, your contact details, opening hours and terms',
+    ],
+    walletNote: 'The full background picture and the buttons need iOS 27 or later. Older iPhones show the card with a strip picture or a plain colour.',
+    walletCta: 'Guide: a loyalty card in Apple Wallet',
+    walletAlt: 'Three example loyalty cards in Apple Wallet, each with its own background picture, logo, points, tier and QR code',
     askTitle: 'You can also run the program from your AI assistant',
     askText: [
       'Ino Loyalty has an MCP server. You can connect any AI assistant that supports MCP, signing in with your own work account.',
@@ -106,9 +117,19 @@ const copy = {
     posText: 'Müşteri mağazadan aldığı ayakkabının puanını akşam online siparişinde kullanabilir. Kasanın bağlantısı kesildiğinde satışa devam edebilirsiniz. Bağlantı geldiğinde işlemler gerçek satış saatiyle Ino\'ya aktarılıyor.',
     posCta: 'Rehber: mağaza ve e-ticarette ortak puan',
     shopperTitle: 'Üyenin karşısında sizin markanız',
-    shopperText: 'Puan bakiyesi, sonraki kademe ve kullanılabilecek ödüller mağazanızın içinde ve sizin renklerinizde. Apple Wallet kartında da sizin logonuz var.',
+    shopperText: 'Puan bakiyesi, sonraki kademe ve kullanılabilecek ödüller mağazanızın içinde ve sizin renklerinizde.',
     shopperPoints: ['Online mağazanızda ödül paneli', 'Ödeme sırasında puan kullanma', 'Bakiye değişince güncellenen Apple Wallet kartı'],
     tryIt: 'Bu örneğe tıklayıp deneyebilirsiniz.',
+    walletTitle: 'Apple Wallet\'ta kendi sadakat kartınız',
+    walletText: 'Üyeleriniz kartı iPhone\'larındaki Cüzdan uygulamasına ekleyip kasada okutabilir. Arka plan görselini, logoyu ve renkleri siz seçiyorsunuz. Puan ya da kademe değiştiğinde karttaki bilgi de yenileniyor.',
+    walletPoints: [
+      'Ön yüzde üyenin adı, kademesi, üyelik tarihi ve yakında silinecek puanı; hangilerinin görüneceği size kalmış',
+      'Kartın altında iki düğme, örneğin sipariş ve teklifler için',
+      'Arka yüzde iletişim bilgileriniz, çalışma saatleriniz ve program koşulları',
+    ],
+    walletNote: 'Tam arka plan görseli ve düğmeler için iOS 27 ya da üzeri gerekiyor. Daha eski iPhone\'larda kart şerit görselle ya da düz renkle açılıyor.',
+    walletCta: 'Rehber: Apple Wallet\'ta sadakat kartı',
+    walletAlt: 'Apple Wallet\'ta üç örnek sadakat kartı; her birinin arka plan görseli, logosu, puanı, kademesi ve karekodu farklı',
     askTitle: 'Programı yapay zekâ asistanınızdan da yönetebilirsiniz',
     askText: [
       'Ino Loyalty\'nin bir MCP sunucusu var. MCP destekleyen yapay zekâ asistanınızı kendi iş hesabınızla giriş yaparak bağlayabilirsiniz.',
@@ -249,6 +270,19 @@ const v = lang === 'tr' ? 'tr' : 'en';
   </section>
 
   <section class="band">
+    <div class="container shopper-grid">
+      <WalletVisual lang={lang} alt={copy.walletAlt} />
+      <div class="shopper-text">
+        <h2>{copy.walletTitle}</h2>
+        <p>{copy.walletText}</p>
+        <ul class="ticks">{copy.walletPoints.map((p) => <li>{p}</li>)}</ul>
+        <p class="note">{copy.walletNote}</p>
+        <a class="text-link flat" href={guideHref(lang, 'apple-wallet-loyalty-card')}>{copy.walletCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
     <div class="container cols two-up plain">
       <div>
         <h2>{copy.askTitle}</h2>
@@ -264,7 +298,7 @@ const v = lang === 'tr' ? 'tr' : 'en';
     </div>
   </section>
 
-  <section class="band white">
+  <section class="band">
     <div class="container split">
       <div class="text">
         <h2>{copy.privacyTitle}</h2>
@@ -352,6 +386,10 @@ const v = lang === 'tr' ? 'tr' : 'en';
     font-size: 14px;
     color: var(--muted);
     text-align: center;
+  }
+  .note {
+    font-size: 15px;
+    color: var(--muted);
   }
   .ticks {
     margin: 0;

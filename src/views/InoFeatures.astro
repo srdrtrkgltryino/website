@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import InoNav from '../components/InoNav.astro';
 import Shot from '../components/Shot.astro';
+import WalletVisual from '../components/WalletVisual.astro';
 import {consoleShot} from '../lib/shots';
-import {href, type Lang} from '../i18n';
+import {guideHref, href, type Lang} from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 const {lang} = Astro.props;
 
-type Section = {id: string; title: string; text: string; points: string[]; img?: string; chips?: string[]};
+type Section = {id: string; title: string; text: string; points: string[]; img?: string; chips?: string[]; phones?: string[]; phonesAlt?: string};
 
 const copy = {
   en: {
@@ -43,9 +44,10 @@ const copy = {
       {id: 'members', title: 'Member page', img: 'member',
         text: 'Your service team sees a member’s points, purchases and permissions on one page.',
         points: ['Balance, tier, lifetime spend and last purchase at the top', 'Tabs for profile, campaigns, transactions, consents, wallet and support', 'Signals such as “no marketing consent” or “new member”', 'SMS-verified sign-up with a welcome message']},
-      {id: 'wallet', title: 'Apple Wallet cards', img: 'wallet',
-        text: 'Members can keep their loyalty card in Apple Wallet, with your logo and colours.',
-        points: ['Your logo, card name and colours, with a live preview', 'The card updates itself when points, tier or vouchers change', 'Optional notifications on the member’s phone']},
+      {id: 'wallet', title: 'Apple Wallet cards', img: 'wallet-switches', phones: ['harbor-pine', 'back'],
+        phonesAlt: 'The front of a loyalty card in the iPhone Wallet app with points, tier and QR code, and its back with the invite code, latest reward and contact details',
+        text: 'Members keep their loyalty card in the Wallet app on their iPhone. You design it in Ino Console and see the result next to the settings.',
+        points: ['Background picture, logo, card name and colours of your own', 'Name, tier, joining date and expiring points on the front, each with its own switch', 'Up to two buttons under the card: order, shop, offers, appointment, balance or call', 'Contact details, links, opening hours and terms on the back', 'QR, PDF417, Aztec or a line barcode, whichever your tills can read', 'The card is updated when points, tier or vouchers change, with a notification if you want one']},
       {id: 'returns', title: 'Return policies',
         text: 'You set what happens to discounts, points and vouchers when an order is returned or cancelled.',
         points: ['Three ready policies: customer friendly, balanced and strict', 'The details of each policy can be changed', 'Earned points taken back, spent points given back, vouchers handled by the same policy']},
@@ -59,6 +61,7 @@ const copy = {
         text: 'API keys, webhooks, request logs and the change history for your IT team.',
         points: ['API keys per channel, limited to IP addresses and revocable without a deployment', 'Webhook endpoints with event filters and test deliveries', 'Request and delivery logs, and who changed what']},
     ] as Section[],
+    walletGuide: 'Guide: a loyalty card in Apple Wallet',
     devLink: 'Read the developer docs',
   },
   tr: {
@@ -91,9 +94,10 @@ const copy = {
       {id: 'members', title: 'Üye sayfası', img: 'member',
         text: 'Müşteri hizmetleri ekibiniz üyenin puanına, alışverişlerine ve izinlerine tek sayfadan bakabilir.',
         points: ['Üstte bakiye, kademe, toplam harcama ve son alışveriş', 'Profil, kampanyalar, alışverişler, izinler, cüzdan ve destek sekmeleri', '"Pazarlama izni yok" ya da "yeni üye" gibi sinyaller', 'Hoş geldin mesajıyla SMS doğrulamalı kayıt']},
-      {id: 'wallet', title: 'Apple Wallet kartları', img: 'wallet',
-        text: 'Üyeler sadakat kartlarını sizin logonuz ve renklerinizle Apple Wallet\'ta taşıyabilir.',
-        points: ['Logonuz, kart adınız ve renkleriniz; canlı önizlemeyle', 'Puan, kademe ya da kupon değişince kendiliğinden güncellenen kart', 'İsteğe bağlı olarak üyenin telefonuna bildirim']},
+      {id: 'wallet', title: 'Apple Wallet kartları', img: 'wallet-switches', phones: ['harbor-pine', 'try-retail'],
+        phonesAlt: 'iPhone Cüzdan uygulamasında iki sadakat kartı: puan, kademe, karekod ve kartın altında sipariş ve teklif düğmeleri',
+        text: 'Üyeleriniz sadakat kartını iPhone\'larındaki Cüzdan uygulamasında taşıyor. Kartı Ino Console\'da tasarlarken nasıl görüneceğini ayarların yanında izleyebilirsiniz.',
+        points: ['Kendi arka plan görseliniz, logonuz, kart adınız ve renkleriniz', 'Ön yüzde ad, kademe, üyelik tarihi ve yakında silinecek puan; her birini ayrı ayrı açıp kapatabilirsiniz', 'Kartın altında en fazla iki düğme: sipariş, alışveriş, teklifler, randevu, bakiye ya da arama', 'Arka yüzde iletişim bilgileri, bağlantılar, çalışma saatleri ve koşullar', 'Karekod, PDF417, Aztec ya da çizgi barkod; kasanız hangisini okuyorsa', 'Puan, kademe ya da kupon değiştiğinde yenilenen kart ve isterseniz bildirim']},
       {id: 'returns', title: 'İade politikaları',
         text: 'Sipariş iade ya da iptal edildiğinde indirimin, puanın ve kuponun ne olacağına burada karar veriyorsunuz.',
         points: ['Üç hazır politika: müşteri dostu, dengeli ve sıkı', 'Ayrıntılarını değiştirebileceğiniz politikalar', 'Kazanılan puan, harcanan puan ve kuponlar için ortak politika']},
@@ -107,6 +111,7 @@ const copy = {
         text: 'BT ekibiniz için API anahtarları, webhook\'lar, istek kayıtları ve değişiklik geçmişi.',
         points: ['Kanal başına, IP adresiyle sınırlanabilen ve istendiğinde iptal edilebilen API anahtarları', 'Olay filtreli webhook uçları ve test gönderimleri', 'İstek ve gönderim kayıtları, kimin neyi değiştirdiği']},
     ] as Section[],
+    walletGuide: 'Rehber: Apple Wallet\'ta sadakat kartı',
     devLink: 'Geliştirici belgelerini okuyun',
   },
 }[lang];
@@ -143,6 +148,11 @@ const copy = {
           <ul class="f-points" data-reveal>
             {s.points.map((p) => <li>{p}</li>)}
           </ul>
+          {s.phones && (
+            <div data-reveal>
+              <WalletVisual lang={lang} phones={s.phones} alt={s.phonesAlt!} />
+            </div>
+          )}
           {s.img && (
             <div data-reveal>
               <Shot src={consoleShot(lang, s.img)} alt={s.title} />
@@ -153,6 +163,7 @@ const copy = {
               {s.chips.map((c) => <span class="code">{c}</span>)}
             </div>
           )}
+          {s.id === 'wallet' && <a class="text-link" href={guideHref(lang, 'apple-wallet-loyalty-card')}>{copy.walletGuide}</a>}
           {s.id === 'developers' && (
             <a class="btn btn-dark dev-link" href={href(lang, 'developers')}>{copy.devLink} <span class="arrow">→</span></a>
           )}
