@@ -109,7 +109,7 @@ export const tr: Record<GuideSlug, Guide> = {
     sections: [
       {h: 'Kartta neler olmalı?', blocks: [
         {p: 'Üye kartı iki şey için açar: kasada kodu göstermek ve kaç puanı olduğuna bakmak. Bu ikisi ilk bakışta bulunsun, kalan alanı da onlara yardımcı olacak bilgilere ayırın.'},
-        {phones: ['harbor-pine', 'try-retail'], alt: 'iPhone Cüzdan uygulamasında iki örnek sadakat kartı: puan, kademe, üyelik tarihi, yakında silinecek puan, karekod ve kartın altındaki düğmeler'},
+        {phones: ['try-retail', 'back'], alt: 'Bir sadakat kartının iPhone Cüzdan uygulamasındaki ön yüzü: puan, kademe, üyelik tarihi, yakında silinecek puan ve karekod. Yanında arka yüzü: üye kodu, davet kodu, son ödül ve iletişim bilgileri'},
         {ul: [
           'Ön yüzde puan, kademe, kod ve üyenin adı. Yakında silinecek puana da yer ayırmanızı öneririz, üyeye geri gelmek için bir sebep veriyor.',
           'Kartın altında siparişe ya da tekliflerinize götüren bir düğme.',
