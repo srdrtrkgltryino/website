@@ -52,9 +52,11 @@ const copy = {
     tryIt: 'You can click through this example.',
     askTitle: 'You can also run the program from your AI assistant',
     askText: [
-      'Connect your own AI assistant to Ino Loyalty and ask it to show how last month’s campaigns did, or to prepare a draft. Starting a campaign in the live environment still needs a person with approval rights.',
+      'Ino Loyalty has an MCP server. You can connect any AI assistant that supports MCP, signing in with your own work account.',
+      'Ask it how last month’s campaigns did, or have it prepare a campaign or segment draft. Starting a campaign in the live environment still needs a person with approval rights.',
       'Your developers can keep tiers, rules and channels in files and set them up from the command line. They see a list of changes before anything is applied.',
     ],
+    askGuide: 'Guide: connect an assistant with MCP',
     askCta: 'For developers',
     deployTitle: 'Our cloud or your own Azure account',
     deployText: 'Ino Loyalty runs in the cloud we manage, in an installation only you use, or in your own Azure account.',
@@ -62,11 +64,13 @@ const copy = {
     privacyTitle: 'KVKK and GDPR requests',
     privacyText: 'E-mail, SMS and call permissions are recorded with their dates. Deletion and information requests are listed in Ino Console, each with the days left until the legal deadline.',
     privacyAlt: 'Privacy requests in Ino Console with the days left for each',
+    mcpFeature: 'MCP server for AI assistants',
     faqTitle: 'Questions about Ino Loyalty',
     faq: [
       ['What is Ino Loyalty?', 'It is a loyalty platform for retailers and online shops, made by Tryino in Istanbul. You can use it to run points, tiers, vouchers and campaigns for all your sales channels from one place.'],
       ['Which systems does it connect to?', 'Online shops, tills and marketing tools that have an API or can export a sales file. The connection is described in a definition file. There is a separate app for Shopify stores.'],
       ['Can we host it ourselves?', 'Yes, in your own Azure account. We call this option Ino Private.'],
+      ['Does Ino Loyalty have an MCP server?', 'Yes. From an AI assistant that supports MCP you can ask about campaign results, look up your program rules and prepare campaign and segment drafts. In the live environment the assistant can only write drafts, and members’ names and contact details are hidden from it.'],
       ['Is Ino AI an extra module?', 'No. It is part of every plan and comes with a monthly credit allowance.'],
       ['Which languages can the team work in?', 'Ino Console is available in English, Turkish, German and French.'],
     ],
@@ -107,9 +111,11 @@ const copy = {
     tryIt: 'Bu örneğe tıklayıp deneyebilirsiniz.',
     askTitle: 'Programı yapay zekâ asistanınızdan da yönetebilirsiniz',
     askText: [
-      'Kendi yapay zekâ asistanınızı Ino Loyalty\'ye bağlayıp geçen ayki kampanyaların sonucunu sorabilir ya da yeni bir taslak hazırlatabilirsiniz. Canlı ortamda bir kampanyanın başlaması için yine yetkili birinin onayı gerekir.',
+      'Ino Loyalty\'nin bir MCP sunucusu var. MCP destekleyen yapay zekâ asistanınızı kendi iş hesabınızla giriş yaparak bağlayabilirsiniz.',
+      'Asistanınıza geçen ayki kampanyaların sonucunu sorabilir, kampanya ya da segment taslağı hazırlatabilirsiniz. Canlı ortamda bir kampanyanın başlaması için yine yetkili birinin onayı gerekiyor.',
       'Yazılım ekibiniz kademeleri, kuralları ve kanalları dosyalarda tutup komut satırından kurabilir. Değişikliği uygulamadan önce neyin değişeceğini liste halinde görüyorlar.',
     ],
+    askGuide: 'Rehber: asistanınızı MCP ile bağlayın',
     askCta: 'Geliştiriciler için',
     deployTitle: 'Bizim bulutumuzda ya da kendi Azure hesabınızda',
     deployText: 'Ino Loyalty\'yi bizim yönettiğimiz bulutta, yalnız size ait bir kurulumda ya da kendi Azure hesabınızda kullanabilirsiniz.',
@@ -117,11 +123,13 @@ const copy = {
     privacyTitle: 'KVKK ve GDPR talepleri',
     privacyText: 'Üyenin e-posta, SMS ve arama izinlerini tarihiyle birlikte Ino Console\'da bulabilirsiniz. Silme ve bilgi talepleri de orada, yasal sürenin bitmesine kaç gün kaldığı her talebin yanında yazıyor.',
     privacyAlt: 'Ino Console\'da gizlilik talepleri ve kalan süreler',
+    mcpFeature: 'Yapay zekâ asistanları için MCP sunucusu',
     faqTitle: 'Ino Loyalty hakkında sorular',
     faq: [
       ['Ino Loyalty nedir?', 'Tryino\'nun İstanbul\'da, perakende ve e-ticaret firmaları için geliştirdiği sadakat platformu. Bütün satış kanallarınızın puan, kademe, kupon ve kampanyalarını tek yerden yönetmek için kullanabilirsiniz.'],
       ['Hangi sistemleri bağlayabiliriz?', 'API\'si olan ya da satışlarını dosya olarak verebilen online mağaza, kasa ve pazarlama araçlarını bir tanım dosyasıyla bağlayabilirsiniz. Shopify mağazaları için ayrı bir uygulamamız var.'],
       ['Kendi sunucumuzda çalıştırabilir miyiz?', 'Kendi Azure hesabınıza kurabiliriz. Bu seçeneğin adı Ino Private.'],
+      ['Ino Loyalty\'nin MCP sunucusu var mı?', 'Evet. MCP destekleyen bir yapay zekâ asistanına kampanya sonuçlarını sorabilir, program kurallarınıza baktırabilir, kampanya ve segment taslağı hazırlatabilirsiniz. Asistan canlı ortamda yalnız taslak yazabiliyor, üyelerin adını ve iletişim bilgilerini göremiyor.'],
       ['Ino AI ayrıca satın alınan bir modül mü?', 'Hayır. Her pakette var, aylık kullanım kredisi de pakete dahil.'],
       ['Ekibimiz hangi dilde çalışabilir?', 'Ino Console\'u Türkçe, İngilizce, Almanca ve Fransızca kullanabilirsiniz.'],
     ],
@@ -150,7 +158,7 @@ const v = lang === 'tr' ? 'tr' : 'en';
         description: copy.description,
         url,
         image: 'https://www.tryino.com/og/ino-loyalty.png',
-        featureList: copy.aiPoints,
+        featureList: [...copy.aiPoints, copy.mcpFeature],
         sameAs: ['https://hub.inoloyalty.com', 'https://apps.shopify.com/ino-loyalty'],
         publisher: {'@type': 'Organization', '@id': 'https://www.tryino.com/#organization', name: 'Tryino', url: 'https://www.tryino.com'},
       },
@@ -245,6 +253,7 @@ const v = lang === 'tr' ? 'tr' : 'en';
       <div>
         <h2>{copy.askTitle}</h2>
         {copy.askText.map((p) => <p>{p}</p>)}
+        <a class="text-link" href={guideHref(lang, 'loyalty-from-claude')}>{copy.askGuide}</a>
         <a class="text-link" href={href(lang, 'developers')}>{copy.askCta}</a>
       </div>
       <div>
